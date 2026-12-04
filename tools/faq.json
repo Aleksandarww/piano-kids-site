@@ -1,0 +1,494 @@
+{
+ "fr": {
+  "intro": [
+   "Une question ou un problème ? Écrivez-nous : {email}",
+   "Indiquez si possible le modèle d’iPhone ou d’iPad, la version d’iOS et la version de l’application (visible en bas de l’Espace parents)."
+  ],
+  "items": [
+   {
+    "id": "start",
+    "q": "Par où commencer ?",
+    "blocks": [
+     {
+      "p": "Après la configuration par l’adulte, une courte visite guidée montre l’écran d’accueil (le narrateur la lit à voix haute ; si l’enfant touche ▶ « Jouer », il joue tout de suite, sans visite) ; on peut la passer à tout moment. Ordre conseillé, de gauche à droite : 1) La maison des notes (si l’enfant ne connaît pas encore les notes), 2) Apprendre (leçon après leçon), 3) Chansons, puis Ma mélodie, Jeu, Duo et Doigts. Un cercle doré entoure l’activité conseillée maintenant ; il disparaît quand l’enfant a tout essayé. Pour revoir la visite : Espace parents → « Aide – questions fréquentes » → « Revoir la visite guidée »."
+     }
+    ]
+   },
+   {
+    "id": "parents",
+    "q": "Ouvrir l’Espace parents",
+    "blocks": [
+     {
+      "p": "Sur l’écran d’accueil, touchez le petit cadenas en haut à droite (à gauche de l’oreille). Maintenez le grand bouton rond 3 secondes : l’anneau se remplit, puis l’Espace parents s’ouvre. Si vous lâchez avant, rien ne s’ouvre. Avec VoiceOver : touchez deux fois le bouton, puis encore deux fois pour confirmer."
+     }
+    ]
+   },
+   {
+    "id": "sound",
+    "q": "Pas de son",
+    "blocks": [
+     {
+      "ul": [
+       {
+        "t": "Montez le volume de l’appareil. Si un haut-parleur barré apparaît sur l’écran d’accueil, le son de l’application est coupé : touchez-le, maintenez le bouton 3 secondes, puis activez « Son » dans les réglages."
+       },
+       {
+        "t": "Espace parents → « Vérifier le son » → « Tester le son ». Si rien ne se passe, touchez « Redémarrer le son »."
+       },
+       {
+        "t": "Avec un casque Bluetooth, le son peut arriver en retard : pour jouer en rythme, préférez le haut-parleur ou un casque filaire."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "voice",
+    "q": "La voix du narrateur",
+    "blocks": [
+     {
+      "p": "Le narrateur parle avec une voix enregistrée, incluse dans l’application (sans Internet). Pour la couper : Espace parents → Réglages → « Voix du narrateur ». Pour choisir la voix : Espace parents → « Voix » → « Voix féminine » ou « Voix masculine ». Un toucher sur l’oreille répète seulement la consigne : la voix se choisit uniquement dans l’Espace parents. Le narrateur parle toujours avec la voix choisie ; les rares phrases sans enregistrement s’affichent seulement en sous-titre (la voix de l’appareil n’est jamais utilisée)."
+     }
+    ]
+   },
+   {
+    "id": "locked",
+    "q": "Une chanson est verrouillée",
+    "blocks": [
+     {
+      "p": "Les chansons s’ouvrent au fil des leçons : le cadenas indique la leçon après laquelle la chanson s’ouvre. Pour tout ouvrir d’un coup : Espace parents → « Tout débloquer ». Un cadenas sans numéro (« Version complète ») signifie que ce contenu fait partie de l’abonnement (« L’essentiel » ou « Tout le piano ») : touchez-le et les offres s’ouvrent. L’achat se confirme toujours dans la fenêtre d’Apple (Face ID, Touch ID ou mot de passe du compte Apple)."
+     }
+    ]
+   },
+   {
+    "id": "language",
+    "q": "Changer la langue",
+    "blocks": [
+     {
+      "p": "Au premier lancement, l’application demande la langue (français, anglais ou serbe ; par défaut celle de l’appareil). Pour la changer ensuite : Espace parents → « Langue », tout en haut."
+     }
+    ]
+   },
+   {
+    "id": "keys",
+    "q": "Touches trop petites ou trop grandes",
+    "blocks": [
+     {
+      "p": "Utilisez les boutons − et + en haut de l’écran (ou Espace parents → « Taille des touches »)."
+     }
+    ]
+   },
+   {
+    "id": "notes",
+    "q": "Do Ré Mi ou C D E ?",
+    "blocks": [
+     {
+      "p": "Ce sont les mêmes notes, avec deux façons de les nommer : Do = C, Ré = D, Mi = E, Fa = F, Sol = G, La = A, Si = B (H en allemand et en serbe). Pour choisir l’affichage : Espace parents → « Noms des notes » (Do Ré Mi, C D E ou les deux)."
+     }
+    ]
+   },
+   {
+    "id": "restart",
+    "q": "Recommencer depuis le début",
+    "blocks": [
+     {
+      "p": "Espace parents → « Effacer les progrès ». Les réglages sont conservés."
+     }
+    ]
+   },
+   {
+    "id": "offline",
+    "q": "Internet, compte, achats",
+    "blocks": [
+     {
+      "p": "Aucun besoin d’Internet ni de compte pour jouer (seul l’abonnement passe par l’App Store d’Apple, qui demande une connexion). Aucune publicité, et l’application ne collecte aucune donnée. Voir la politique de confidentialité.",
+      "link": "politique de confidentialité"
+     }
+    ]
+   },
+   {
+    "id": "subscription",
+    "q": "Abonnement : « L’essentiel » ou « Tout le piano »",
+    "blocks": [
+     {
+      "p": "Gratuit pour toujours : leçons 1 à 9, La maison des notes (chapitres 1 et 2), 4 chansons et 1 chanson de Noël, jeu niveaux 1 à 3, doigts main droite, duo 1 à 3, Ma mélodie niveau 1."
+     },
+     {
+      "ul": [
+       {
+        "b": "L’essentiel",
+        "t": "(mensuel ou annuel) : tout le parcours, les 17 chansons, le jeu et les doigts (sans le duo niveaux 4 à 10 ni Ma mélodie niveaux 2 et 3) ; La maison des notes : chapitres 1 et 2 (gratuits)."
+       },
+       {
+        "b": "Tout le piano",
+        "t": "(mensuel ou annuel) : tout L’essentiel, plus le duo complet (niveaux 4 à 10) et Ma mélodie niveaux 2 et 3, et La maison des notes en entier."
+       }
+      ]
+     },
+     {
+      "p": "Les prix sont affichés dans l’App Store, dans votre devise. De nouvelles chansons et leçons sont ajoutées régulièrement."
+     },
+     {
+      "p": "7 jours d’essai gratuit sur les formules annuelles (un essai par compte Apple). Les offres s’ouvrent depuis l’Espace parents → « Abonnement » ou en touchant un cadenas « Version complète ». L’achat se confirme dans la fenêtre d’Apple, avec le compte Apple de l’appareil. Pour qu’un enfant ne puisse pas acheter seul : activez « Autorisation d’achat » (Partage familial) ou limitez les achats intégrés dans « Temps d’écran » (Réglages de l’iPhone/iPad)."
+     },
+     {
+      "ul": [
+       {
+        "b": "Changer de formule",
+        "t": " : Espace parents → Abonnement. Passer à « Tout le piano » est immédiat (Apple rembourse la part non utilisée) ; passer à « L’essentiel » prend effet au prochain renouvellement."
+       },
+       {
+        "b": "Fin de l’abonnement",
+        "t": " : les étoiles et les progrès sont gardés, et le morceau en cours reste ouvert jusqu’à ce que l’enfant le termine."
+       },
+       {
+        "b": "Résilier",
+        "t": " : Espace parents → Abonnement → « Gérer l’abonnement », ou Réglages de l’iPhone/iPad → votre nom → Abonnements. La résiliation prend effet à la fin de la période en cours."
+       },
+       {
+        "b": "Nouvel appareil ou réinstallation",
+        "t": " : « Restaurer les achats » avec le même compte Apple. iOS peut demander le mot de passe du compte Apple : c’est une fenêtre d’Apple, à remplir ou fermer avant de rendre l’appareil à l’enfant."
+       },
+       {
+        "b": "Remboursement",
+        "t": " : c’est Apple qui gère les paiements et les remboursements (reportaproblem.apple.com)."
+       },
+       {
+        "b": "Partage familial",
+        "t": " : l’abonnement peut être partagé avec votre famille (jusqu’à 6 personnes). Avec « Autorisation d’achat », la demande de l’enfant attend la validation du parent (« En attente de validation »)."
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "en": {
+  "intro": [
+   "A question or a problem? Write to us: {email}",
+   "If you can, include your iPhone or iPad model, the iOS version and the app version (shown at the bottom of the Parents area)."
+  ],
+  "items": [
+   {
+    "id": "start",
+    "q": "Where to start?",
+    "blocks": [
+     {
+      "p": "After the grown-up’s setup, a short guided tour shows the home screen (the narrator reads it aloud; if your child taps ▶ “Play”, they start playing right away, without the tour); it can be skipped at any time. Recommended order, left to right: 1) The Note House (if your child doesn’t know the notes yet), 2) Learn (one lesson at a time), 3) Songs, then My melody, Game, Duo and Fingers. A golden ring marks the activity recommended now; it disappears once your child has tried everything. To see the tour again: Parents area → “Help – FAQ” → “Show the tour again”."
+     }
+    ]
+   },
+   {
+    "id": "parents",
+    "q": "Opening the Parents area",
+    "blocks": [
+     {
+      "p": "On the home screen, tap the small padlock in the top right corner (left of the ear). Hold the big round button for 3 seconds: the ring fills, then the Parents area opens. If you let go earlier, nothing opens. With VoiceOver: double-tap the button, then double-tap again to confirm."
+     }
+    ]
+   },
+   {
+    "id": "sound",
+    "q": "No sound",
+    "blocks": [
+     {
+      "ul": [
+       {
+        "t": "Turn the device volume up. If a crossed-out speaker shows on the home screen, the app sound is off: tap it, hold the button for 3 seconds, then turn on “Sound” in Settings."
+       },
+       {
+        "t": "Parents area → “Sound check” → “Test sound”. If nothing happens, tap “Restart sound”."
+       },
+       {
+        "t": "Bluetooth headphones can add a delay: to play in time, use the speaker or wired headphones."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "voice",
+    "q": "The narrator voice",
+    "blocks": [
+     {
+      "p": "The narrator uses a recorded voice built into the app (no internet needed). To turn it off: Parents area → Settings → “Narrator voice”. To choose the voice: Parents area → “Voice” → “Female voice” or “Male voice”. Tapping the ear only repeats the instruction: the voice is chosen only in the Parents area. The narrator always speaks in the chosen voice; the rare sentences without a recording show as subtitles only (the device voice is never used)."
+     }
+    ]
+   },
+   {
+    "id": "locked",
+    "q": "A song is locked",
+    "blocks": [
+     {
+      "p": "Songs open as your child plays the lessons: the padlock shows the lesson after which the song opens. To open everything at once: Parents area → “Unlock all”. A padlock with no number (“Full version”) means the content is part of the subscription (“L’essentiel” or “Tout le piano”): tap it and the offers open. Every purchase is confirmed in Apple’s window (Face ID, Touch ID or the Apple Account password)."
+     }
+    ]
+   },
+   {
+    "id": "language",
+    "q": "Changing the language",
+    "blocks": [
+     {
+      "p": "On first launch, the app asks for the language (French, English or Serbian; the device language is preselected). To change it later: Parents area → “Language”, at the very top."
+     }
+    ]
+   },
+   {
+    "id": "keys",
+    "q": "Keys too small or too big",
+    "blocks": [
+     {
+      "p": "Use the − and + buttons at the top of the screen (or Parents area → “Key size”)."
+     }
+    ]
+   },
+   {
+    "id": "notes",
+    "q": "Do Re Mi or C D E?",
+    "blocks": [
+     {
+      "p": "They are the same notes, named in two ways: Do = C, Re = D, Mi = E, Fa = F, Sol = G, La = A, Ti = B (Si in French; H in German and Serbian). To choose what is shown: Parents area → “Note names” (Do Re Mi, C D E or both)."
+     }
+    ]
+   },
+   {
+    "id": "restart",
+    "q": "Starting over",
+    "blocks": [
+     {
+      "p": "Parents area → “Erase progress”. Your settings are kept."
+     }
+    ]
+   },
+   {
+    "id": "offline",
+    "q": "Internet, account, purchases",
+    "blocks": [
+     {
+      "p": "No internet connection or account needed to play (only the subscription goes through Apple’s App Store, which needs a connection). No ads, and the app collects no data. See the privacy policy.",
+      "link": "privacy policy"
+     }
+    ]
+   },
+   {
+    "id": "subscription",
+    "q": "Subscription: “L’essentiel” or “Tout le piano”",
+    "blocks": [
+     {
+      "p": "Free forever: lessons 1 to 9, The Note House (chapters 1 and 2), 4 songs and 1 Christmas song, game levels 1 to 3, right-hand fingers, duo 1 to 3, My melody level 1."
+     },
+     {
+      "ul": [
+       {
+        "b": "L’essentiel",
+        "t": "(monthly or yearly): the whole path, all 17 songs, the game and the fingers (not Duo levels 4 to 10 or My melody levels 2 and 3); The Note House: chapters 1 and 2 (free)."
+       },
+       {
+        "b": "Tout le piano",
+        "t": "(monthly or yearly): everything in L’essentiel, plus the full Duo (levels 4 to 10) and My melody levels 2 and 3, and the whole Note House."
+       }
+      ]
+     },
+     {
+      "p": "Prices are shown in the App Store in your local currency. New songs and lessons are added regularly."
+     },
+     {
+      "p": "7-day free trial on the annual plans (one trial per Apple Account). The offers open from Parents area → “Subscription” or by tapping a “Full version” padlock. Purchases are confirmed in Apple’s window, with the device’s Apple Account. To stop a child from buying on their own: turn on Ask to Buy (Family Sharing) or restrict in-app purchases in Screen Time (iPhone/iPad Settings)."
+     },
+     {
+      "ul": [
+       {
+        "b": "Change plan",
+        "t": ": Parents area → Subscription. Switching to “Tout le piano” is immediate (Apple refunds the unused part); switching to “L’essentiel” takes effect at the next renewal."
+       },
+       {
+        "b": "When the subscription ends",
+        "t": ": stars and progress are kept, and the piece your child is learning stays open until it is finished."
+       },
+       {
+        "b": "Cancel",
+        "t": ": Parents area → Subscription → “Manage subscription”, or iPhone/iPad Settings → your name → Subscriptions. Cancellation takes effect at the end of the current period."
+       },
+       {
+        "b": "New device or reinstall",
+        "t": ": “Restore purchases” with the same Apple Account. iOS may ask for the Apple Account password: this is an Apple window — fill it in or close it before handing the device back to your child."
+       },
+       {
+        "b": "Refunds",
+        "t": ": Apple handles payments and refunds (reportaproblem.apple.com)."
+       },
+       {
+        "b": "Family Sharing",
+        "t": ": the subscription can be shared with your family (up to 6 people). With Ask to Buy, the child’s request waits for the parent’s approval (“Waiting for approval”)."
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "sr": {
+  "intro": [
+   "Pitanje ili problem? Pišite nam: {email}",
+   "Ako možete, navedite model iPhone-a ili iPad-a, verziju iOS-a i verziju aplikacije (na dnu dela Za roditelje)."
+  ],
+  "items": [
+   {
+    "id": "start",
+    "q": "Odakle početi?",
+    "blocks": [
+     {
+      "p": "Posle podešavanja odraslog kratak obilazak pokazuje početni ekran (narator ga čita naglas; ako dete dodirne ▶ „Sviraj“, odmah svira, bez obilaska); može se preskočiti u svakom trenutku. Preporučen redosled, sleva nadesno: 1) Kuća nota (ako dete još ne zna note), 2) Nauči (lekciju po lekciju), 3) Pesmice, pa Moja melodija, Igra, Duo i Prsti. Zlatni krug pokazuje šta je preporučeno sada; nestaje kad dete sve isproba. Obilazak ponovo: Za roditelje → „Pomoć – česta pitanja“ → „Ponovi obilazak“."
+     }
+    ]
+   },
+   {
+    "id": "parents",
+    "q": "Ulaz u deo Za roditelje",
+    "blocks": [
+     {
+      "p": "Na početnom ekranu dodirnite mali katanac gore desno (levo od uha). Držite veliko okruglo dugme 3 sekunde: krug se popuni i otvori se deo Za roditelje. Ako pustite ranije, ništa se ne otvara. Uz VoiceOver: dodirnite dugme dvaput, pa još dvaput da potvrdite."
+     }
+    ]
+   },
+   {
+    "id": "sound",
+    "q": "Nema zvuka",
+    "blocks": [
+     {
+      "ul": [
+       {
+        "t": "Pojačajte zvuk uređaja. Ako se na početnom ekranu vidi precrtan zvučnik, zvuk aplikacije je isključen: dodirnite ga, držite dugme 3 sekunde i uključite „Zvuk“ u podešavanjima."
+       },
+       {
+        "t": "Za roditelje → „Provera zvuka“ → „Testiraj zvuk“. Ako se ništa ne čuje, dodirnite „Ponovo pokreni zvuk“."
+       },
+       {
+        "t": "Bluetooth slušalice mogu da kasne: za sviranje u ritmu koristite zvučnik ili slušalice sa kablom."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "voice",
+    "q": "Glas naratora",
+    "blocks": [
+     {
+      "p": "Narator govori snimljenim glasom ugrađenim u aplikaciju (bez interneta). Izbor glasa: Za roditelje → „Glas“ → „Ženski glas“ ili „Muški glas“. Isključivanje: Za roditelje → Podešavanja → „Glas naratora“. Dodir na uho samo ponavlja uputstvo: glas se bira samo u delu Za roditelje. Narator uvek govori izabranim glasom; retka rečenica bez snimka ostaje samo titl (glas uređaja se nikad ne koristi)."
+     }
+    ]
+   },
+   {
+    "id": "locked",
+    "q": "Pesmica je zaključana",
+    "blocks": [
+     {
+      "p": "Pesmice se otvaraju kako dete prelazi lekcije: na katancu piše posle koje lekcije se pesmica otvara. Da otvorite sve odjednom: Za roditelje → „Otključaj sve“. Katanac bez broja („Puna verzija“) znači da je to deo pretplate („L’essentiel“ ili „Tout le piano“): dodirnite ga i otvoriće se ponuda. Svaka kupovina se potvrđuje u Apple prozoru (Face ID, Touch ID ili lozinka Apple naloga)."
+     }
+    ]
+   },
+   {
+    "id": "language",
+    "q": "Promena jezika",
+    "blocks": [
+     {
+      "p": "Pri prvom pokretanju aplikacija pita za jezik (francuski, engleski ili srpski; unapred je izabran jezik uređaja). Kasnije: Za roditelje → „Jezik“, sasvim gore."
+     }
+    ]
+   },
+   {
+    "id": "keys",
+    "q": "Dirke su premale ili prevelike",
+    "blocks": [
+     {
+      "p": "Koristite dugmad − i + na vrhu ekrana (ili Za roditelje → „Veličina dirki“)."
+     }
+    ]
+   },
+   {
+    "id": "notes",
+    "q": "Do Re Mi ili C D E?",
+    "blocks": [
+     {
+      "p": "To su iste note, sa dva načina imenovanja: Do = C, Re = D, Mi = E, Fa = F, Sol = G, La = A, Si = H (na engleskom = B). Šta se prikazuje birate u: Za roditelje → „Nazivi nota“ (Do Re Mi, C D E ili oba)."
+     }
+    ]
+   },
+   {
+    "id": "restart",
+    "q": "Ispočetka",
+    "blocks": [
+     {
+      "p": "Za roditelje → „Obriši napredak“. Podešavanja ostaju."
+     }
+    ]
+   },
+   {
+    "id": "offline",
+    "q": "Internet, nalog, kupovina",
+    "blocks": [
+     {
+      "p": "Za sviranje nisu potrebni ni internet ni nalog (samo pretplata ide preko Apple App Store-a, kome treba veza). Bez reklama, i aplikacija ne prikuplja nikakve podatke. Pogledajte politiku privatnosti.",
+      "link": "politiku privatnosti"
+     }
+    ]
+   },
+   {
+    "id": "subscription",
+    "q": "Pretplata: „L’essentiel“ ili „Tout le piano“",
+    "blocks": [
+     {
+      "p": "Zauvek besplatno: lekcije 1 do 9, Kuća nota (poglavlja 1 i 2), 4 pesmice i 1 božićna, igra nivoi 1 do 3, prsti desne ruke, duo 1 do 3, Moja melodija nivo 1."
+     },
+     {
+      "ul": [
+       {
+        "b": "L’essentiel",
+        "t": "(mesečno ili godišnje): cela staza, svih 15 pesmica, igra i prsti (bez dua (nivoi 4–10) i bez Moje melodije (nivoi 2 i 3)); Kuća nota: poglavlja 1 i 2 (besplatna)."
+       },
+       {
+        "b": "Tout le piano",
+        "t": "(mesečno ili godišnje): sve iz L’essentiel, plus ceo duo (nivoi 4 do 10) i Moja melodija nivoi 2 i 3, i cela Kuća nota."
+       }
+      ]
+     },
+     {
+      "p": "Cene su prikazane u App Store-u, u vašoj valuti. Nove pesmice i lekcije se redovno dodaju."
+     },
+     {
+      "p": "7 dana besplatne probe na godišnjim paketima (jedna proba po Apple nalogu). Ponuda se otvara iz dela Za roditelje → „Pretplata“ ili dodirom na katanac „Puna verzija“. Kupovina se potvrđuje u Apple prozoru, preko Apple naloga na uređaju. Da dete ne bi samo kupovalo: uključite „Ask to Buy“ (Deljenje sa porodicom) ili ograničite kupovine u aplikacijama u „Screen Time“ (Podešavanja na iPhone-u/iPad-u)."
+     },
+     {
+      "ul": [
+       {
+        "b": "Promena paketa",
+        "t": ": Za roditelje → Pretplata. Prelazak na „Tout le piano“ važi odmah (Apple vraća neiskorišćeni deo); prelazak na „L’essentiel“ važi od sledeće obnove."
+       },
+       {
+        "b": "Kad pretplata istekne",
+        "t": ": zvezde i napredak ostaju, a komad koji dete uči ostaje otvoren dok ga ne završi."
+       },
+       {
+        "b": "Otkazivanje",
+        "t": ": Za roditelje → Pretplata → „Upravljajte pretplatom“, ili Podešavanja na iPhone-u/iPad-u → vaše ime → Pretplate. Otkazivanje važi od kraja tekućeg perioda."
+       },
+       {
+        "b": "Novi uređaj ili ponovna instalacija",
+        "t": ": „Vratite kupovinu“ sa istim Apple nalogom. iOS može da zatraži lozinku Apple naloga: to je Apple-ov prozor — popunite ga ili zatvorite pre nego što uređaj vratite detetu."
+       },
+       {
+        "b": "Povraćaj novca",
+        "t": ": plaćanja i povraćaj vodi Apple (reportaproblem.apple.com)."
+       },
+       {
+        "b": "Deljenje sa porodicom",
+        "t": ": pretplata može da se deli sa porodicom (do 6 osoba). Uz „Ask to Buy“ zahtev deteta čeka odobrenje roditelja („Čeka se odobrenje“)."
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}
