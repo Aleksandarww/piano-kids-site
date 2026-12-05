@@ -125,9 +125,20 @@ def page(lang):
         img = (shot(sh) + ' loading="lazy"></picture>') if sh else ''
         cls = ' class="has-img"' if sh else ''
         cards += f'<li{cls} style="--c:{KEY[ci]}">{img}<div class="in"><h3>{E(h)}</h3><p>{E(p)}</p></div></li>'
+    PER = {'fr': ('Par an', 'Par mois', 'par an', 'par mois', '7 jours d’essai gratuit', 'Sans engagement, résiliable chaque mois'),
+           'en': ('Yearly', 'Monthly', 'per year', 'per month', '7 days free trial', 'No commitment, cancel any month'),
+           'sr': ('Godišnje', 'Mesečno', 'godišnje', 'mesečno', '7 dana besplatno', 'Bez obaveze, otkazuje se svakog meseca')}[lang]
+    AMT = (('27,99 €', '2,99 €'), ('34,99 €', '4,99 €'))
     plans = ''
-    for (name, _, price, desc), ci in zip(t['plans'][1:], (2, 0)):
-        plans += (f'<div class="plan" style="--c:{KEY[ci]}"><h3>{E(name)}</h3><div class="p">{price}</div><p>{E(desc)}</p></div>')
+    for (name, _, price, desc), ci, (yr, mo) in zip(t['plans'][1:], (2, 0), AMT):
+        plans += (f'<div class="plan" style="--c:{KEY[ci]}"><h3>{E(name)}</h3>'
+                  f'<div class="p yr">{yr} <small>{E(PER[2])}</small><span class="tag">{E(PER[4])}</span></div>'
+                  f'<div class="p mo">{mo} <small>{E(PER[3])}</small><span class="tag">{E(PER[5])}</span></div>'
+                  f'<p>{E(desc)}</p></div>')
+    plans = (f'<input type="radio" name="per" id="per-y" class="per-in" checked>'
+             f'<input type="radio" name="per" id="per-m" class="per-in">'
+             f'<div class="per" role="group"><label for="per-y">{E(PER[0])}</label><label for="per-m">{E(PER[1])}</label></div>'
+             f'<div class="plans">{plans}</div>')
     free = t['plans'][0]
     plan_free = f'<p class="free"><strong>{E(free[0])}, {E(free[1])}.</strong> {E(free[3])}</p>'
     respect = ''.join(f'<p>{E(x)}</p>' for x in t['respect'][1:])
@@ -174,7 +185,7 @@ def page(lang):
 <section class="sec how"><div class="wrap"><h2>{E(n['how_h'])}</h2><ol class="cols3">{how}</ol></div></section>
 <section class="sec inside"><div class="wrap"><h2>{E(t['feat_h'])}</h2><ul class="cards">{cards}</ul></div></section>
 <section class="sec price" id="prix"><div class="wrap"><h2>{E(t['price_h'])}</h2>
-<div class="plans">{plans}</div>
+{plans}
 {plan_free}
 <p class="note">{t['price_note']}</p>
 <p class="cancel"><strong>{E(t['cancel_b'])}.</strong> {E(t['cancel'])}</p>

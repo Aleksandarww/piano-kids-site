@@ -134,3 +134,12 @@ footer.site a { color: #fff; }
 
 .hero::before { content: ""; position: absolute; inset: 0; background: url("../assets/stars.svg") repeat; opacity: .55; pointer-events: none; }
 .hero > * { position: relative; }
+
+.per-in{position:absolute;opacity:0;pointer-events:none}
+.per{display:inline-flex;background:#ece7f6;border-radius:99px;padding:4px;margin:0 0 16px}
+.per label{padding:8px 18px;border-radius:99px;font-weight:800;cursor:pointer;color:var(--muted)}
+#per-y:checked~.per label[for=per-y],#per-m:checked~.per label[for=per-m]{background:#fff;color:#1d1240;box-shadow:0 1px 3px rgba(0,0,0,.12)}
+#per-y:focus-visible~.per label[for=per-y],#per-m:focus-visible~.per label[for=per-m]{outline:2px solid #1d1240}
+.plan .mo{display:none}
+#per-m:checked~.plans .mo{display:block}#per-m:checked~.plans .yr{display:none}
+.plan .tag{display:block;font-size:.85rem;font-weight:700;color:var(--muted);margin-top:6px}
