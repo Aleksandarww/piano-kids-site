@@ -2,9 +2,16 @@
 """Pravi PREGLED sajta v2 u podfolderu v2/ (v2/, v2/en/, v2/sr/). Ne dira postojeće stranice ni sitemap.
 Tekst, cene i pravni podaci dolaze iz tools/build.py (T). Pokretanje iz korena repoa: python3 tools/build_v2.py
 """
-import html, math, os, sys
+import html, json, math, os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import build as B
+import v2_guides as G
+
+# ====== JEDNA PROMENLJIVA ZA ADRESU SAJTA: zameniti ovde kad domen pianoluna.app bude kupljen ======
+BASE_URL = 'https://aleksandarww.github.io/piano-kids-site'
+# v2 je pregled: dok vlasnik ne kaže "objavi", stranice imaju noindex. Pri objavi: NOINDEX = False i ponovo pokrenuti.
+NOINDEX = True
+DATE = '2026-12-05'
 
 E = html.escape
 T, APP_URL, EMAIL = B.T, B.APP_URL, B.EMAIL
@@ -52,6 +59,229 @@ N = {
   device_alt='Piano Luna na iPhone-u',
   nav_aria='Meni'),
 }
+
+# ---- v2.4: SEO tekstovi (about rečenica, meta, FAQ, besplatno)
+ABOUT = {
+ 'fr': 'Piano Luna est une application pour apprendre le piano sur iPhone et iPad, dès 4 ans avec un parent, et pour les adultes débutants. Leçons progressives, chansons et jeux musicaux ; sans publicité, sans compte, même sans Internet.',
+ 'en': 'Piano Luna is an app for learning piano on iPhone and iPad, from age 4 with a parent, and for adult beginners. Progressive lessons, songs and music games; no ads, no account, even without internet.',
+ 'sr': 'Piano Luna je aplikacija za učenje klavira na iPhone-u i iPad-u, od 4 godine uz roditelja, i za odrasle početnike. Postepene lekcije, pesmice i muzičke igre; bez reklama, bez naloga, čak i bez interneta.',
+}
+SEO = {
+ 'fr': dict(title='Piano Luna : apprendre le piano sur iPhone et iPad',
+            desc='Piano Luna : apprendre le piano sur iPhone et iPad, dès 4 ans avec un parent et pour les adultes débutants. Gratuit pour commencer, sans publicité, sans compte.',
+            free_h='Gratuit pour commencer', free_p='Sans payer, pour toujours :', faq_h='Questions fréquentes', faq_all='Toutes les questions', guides='Guides'),
+ 'en': dict(title='Piano Luna: learn piano on iPhone and iPad',
+            desc='Piano Luna: learn piano on iPhone and iPad, from age 4 with a parent and for adult beginners. Free to start, no ads, no account, works offline.',
+            free_h='Free to start', free_p='Without paying, forever:', faq_h='Frequently asked questions', faq_all='All questions', guides='Guides (in French)'),
+ 'sr': dict(title='Piano Luna: uči klavir na iPhone-u i iPad-u',
+            desc='Piano Luna: uči klavir na iPhone-u i iPad-u, od 4 godine uz roditelja i za odrasle početnike. Besplatno za početak, bez reklama i naloga, radi bez interneta.',
+            free_h='Besplatno za početak', free_p='Bez plaćanja, zauvek:', faq_h='Česta pitanja', faq_all='Sva pitanja', guides='Vodiči (na francuskom)'),
+}
+# FAQ: (pitanje, odgovor, slug vodiča za link — samo FR, oznaka linka)
+FAQ = {
+ 'fr': [
+  ('À partir de quel âge peut-on utiliser Piano Luna ?', 'Dès 4 ans, avec un parent. Piano Luna s’adresse aussi aux adultes débutants : la progression est la même, de la touche qui s’allume jusqu’à la lecture des notes.', 'piano-enfant-4-ans', 'Commencer à 4 ans'),
+  ('Piano Luna est-elle gratuite ?', 'On peut commencer gratuitement : leçons 1 à 9, 4 chansons, jeu niveaux 1 à 3, doigts de la main droite, duo niveaux 1 à 3, Ma mélodie niveau 1 et maison des notes chapitres 1 et 2. Cette partie reste gratuite. Un abonnement facultatif ouvre le reste.', 'application-piano-gratuite', 'Ce qui est gratuit'),
+  ('L’application contient-elle de la publicité ?', 'Non. Piano Luna ne contient aucune publicité ni outil de suivi.', 'application-piano-sans-publicite', 'Sans publicité, sans compte'),
+  ('Faut-il créer un compte ?', 'Non. Il n’y a ni inscription ni connexion. Seul l’achat d’un abonnement passe par l’App Store d’Apple.', None, None),
+  ('Fonctionne-t-elle sans Internet ?', 'Oui. Tout le contenu est inclus dans l’application, qui fonctionne en mode avion. Seul l’achat ou la restauration d’un abonnement demande une connexion.', None, None),
+  ('Peut-on jouer à deux, parent et enfant ?', 'Oui. Le duo « Écho à deux » compte 10 niveaux : l’un joue une courte phrase, l’autre la répète, puis on change les rôles. Les niveaux 1 à 3 sont gratuits.', 'piano-parent-enfant', 'Jouer à deux'),
+  ('Combien coûte l’abonnement ?', '« L’essentiel » : 27,99 € par an ou 2,99 € par mois. « Tout le piano » : 34,99 € par an ou 4,99 € par mois. 7 jours d’essai gratuit sur les formules annuelles, renouvellement automatique, résiliable à tout moment. Prix pour la France ; l’App Store affiche le prix dans votre devise.', None, None),
+ ],
+ 'en': [
+  ('How old do you have to be to use Piano Luna?', 'From age 4, with a parent. Piano Luna is also for adult beginners: the path is the same, from the key that lights up to reading the notes.', None, None),
+  ('Is Piano Luna free?', 'You can start for free: lessons 1 to 9, 4 songs, game levels 1 to 3, right-hand fingers, duet levels 1 to 3, My melody level 1 and Note House chapters 1 and 2. This part stays free. An optional subscription opens the rest.', None, None),
+  ('Does the app contain ads?', 'No. Piano Luna has no ads and no tracking tools.', None, None),
+  ('Do I need to create an account?', 'No. There is no sign-up and no login. Only buying a subscription goes through Apple’s App Store.', None, None),
+  ('Does it work without internet?', 'Yes. All the content is inside the app, which works in airplane mode. Only buying or restoring a subscription needs a connection.', None, None),
+  ('Can a parent and a child play together?', 'Yes. The “Echo for two” duet has 10 levels: one plays a short phrase, the other repeats it, then you swap roles. Levels 1 to 3 are free.', None, None),
+  ('How much does the subscription cost?', '“L’essentiel”: €27.99 a year or €2.99 a month. “Tout le piano”: €34.99 a year or €4.99 a month. 7 days free trial on the annual plans, automatic renewal, cancel at any time. Prices for France; the App Store shows the price in your currency.', None, None),
+ ],
+ 'sr': [
+  ('Od koliko godina se može koristiti Piano Luna?', 'Od 4 godine, uz roditelja. Piano Luna je i za odrasle početnike: put je isti, od dirke koja zasvetli do čitanja nota.', None, None),
+  ('Da li je Piano Luna besplatna?', 'Može se početi besplatno: lekcije 1 do 9, 4 pesmice, igra nivoi 1 do 3, prsti desne ruke, duo nivoi 1 do 3, Moja melodija nivo 1 i Kuća nota poglavlja 1 i 2. Taj deo ostaje besplatan. Neobavezna pretplata otvara ostatak.', None, None),
+  ('Da li aplikacija ima reklame?', 'Ne. Piano Luna nema reklame ni alate za praćenje.', None, None),
+  ('Da li treba napraviti nalog?', 'Ne. Nema registracije ni prijave. Samo kupovina pretplate ide preko Apple App Store-a.', None, None),
+  ('Radi li bez interneta?', 'Da. Sav sadržaj je u aplikaciji, koja radi i u režimu rada u avionu. Samo kupovina ili vraćanje pretplate traži vezu.', None, None),
+  ('Može li se svirati udvoje, roditelj i dete?', 'Da. Duo „Eho za dvoje“ ima 10 nivoa: jedan svira kratku frazu, drugi je ponovi, pa zamene uloge. Nivoi 1 do 3 su besplatni.', None, None),
+  ('Koliko košta pretplata?', '„L’essentiel“: 27,99 € godišnje ili 2,99 € mesečno. „Tout le piano“: 34,99 € godišnje ili 4,99 € mesečno. 7 dana besplatne probe na godišnjim paketima, automatsko obnavljanje, otkazivanje bilo kada. Cene važe za Francusku; App Store prikazuje cenu u vašoj valuti.', None, None),
+ ],
+}
+
+ORG = {'@type': 'Organization', '@id': BASE_URL + '/#organization', 'name': 'TopArtParis',
+       'email': B.EMAIL, 'address': {'@type': 'PostalAddress', 'addressLocality': 'Levallois-Perret', 'addressCountry': 'FR'}}
+
+
+def canon(lang):
+    d = B.DIR[lang]
+    return BASE_URL + '/' + (d + '/' if d else '')
+
+
+def ld(obj):
+    s = json.dumps(obj, ensure_ascii=False)
+    json.loads(s)  # provera
+    return '<script type="application/ld+json">' + s.replace('</', '<\\/') + '</script>\n'
+
+
+def robots():
+    return '<meta name="robots" content="noindex, nofollow">\n' if NOINDEX else '<meta name="robots" content="index, follow, max-image-preview:large">\n'
+
+
+def og_block(title, desc, url, locale, alt, typ='website'):
+    return (f'<meta property="og:type" content="{typ}">\n<meta property="og:site_name" content="Piano Luna">\n'
+            f'<meta property="og:title" content="{E(title)}">\n<meta property="og:description" content="{E(desc)}">\n'
+            f'<meta property="og:url" content="{url}">\n<meta property="og:locale" content="{locale}">\n'
+            f'<meta property="og:image" content="{BASE_URL}/assets/og.jpg">\n<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">\n'
+            f'<meta property="og:image:alt" content="{E(alt)}">\n<meta name="twitter:card" content="summary_large_image">\n'
+            f'<meta name="twitter:title" content="{E(title)}">\n<meta name="twitter:description" content="{E(desc)}">\n<meta name="twitter:image" content="{BASE_URL}/assets/og.jpg">\n')
+
+
+OG_ALT = 'Luna, la lune du piano, au-dessus d’un clavier / Luna above a piano keyboard'
+
+
+def home_jsonld(lang):
+    names = {'fr': ('Gratuit', 'L’essentiel (annuel)', 'L’essentiel (mensuel)', 'Tout le piano (annuel)', 'Tout le piano (mensuel)'),
+             'en': ('Free', 'L’essentiel (yearly)', 'L’essentiel (monthly)', 'Tout le piano (yearly)', 'Tout le piano (monthly)'),
+             'sr': ('Besplatno', 'L’essentiel (godišnje)', 'L’essentiel (mesečno)', 'Tout le piano (godišnje)', 'Tout le piano (mesečno)')}[lang]
+    offers = [{'@type': 'Offer', 'name': names[0], 'price': '0', 'priceCurrency': 'EUR', 'url': APP_URL}]
+    for nm, pr in zip(names[1:], [('27.99', 'P1Y', 'ANN'), ('2.99', 'P1M', 'MON'), ('34.99', 'P1Y', 'ANN'), ('4.99', 'P1M', 'MON')]):
+        offers.append({'@type': 'Offer', 'name': nm, 'price': pr[0], 'priceCurrency': 'EUR', 'url': APP_URL,
+                       'priceSpecification': {'@type': 'UnitPriceSpecification', 'price': pr[0], 'priceCurrency': 'EUR', 'billingDuration': pr[1], 'unitCode': pr[2]}})
+    app = {'@context': 'https://schema.org', '@type': 'MobileApplication', 'name': 'Piano Luna',
+           'description': ABOUT[lang], 'url': canon(lang), 'installUrl': APP_URL, 'downloadUrl': APP_URL, 'sameAs': [APP_URL],
+           'operatingSystem': 'iOS', 'applicationCategory': 'EducationalApplication',
+           'inLanguage': ['fr', 'en', 'sr-Latn'], 'image': BASE_URL + '/assets/og.jpg',
+           'audience': [{'@type': 'PeopleAudience', 'suggestedMinAge': 4, 'audienceType': {'fr': 'Enfants dès 4 ans avec un parent', 'en': 'Children from age 4 with a parent', 'sr': 'Deca od 4 godine uz roditelja'}[lang]},
+                        {'@type': 'Audience', 'audienceType': {'fr': 'Adultes débutants', 'en': 'Adult beginners', 'sr': 'Odrasli početnici'}[lang]}],
+           'offers': offers, 'publisher': ORG}
+    org = dict(ORG, **{'@context': 'https://schema.org'})
+    faq = {'@context': 'https://schema.org', '@type': 'FAQPage', 'inLanguage': B.HREFLANG[lang],
+           'mainEntity': [{'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': a}} for q, a, _, _ in FAQ[lang]]}
+    return ld(app) + ld(org) + ld(faq)
+
+
+def guides_nav(prefix, lang='fr'):
+    sc = SEO[lang]
+    links = ''.join(f'<a href="{prefix}{g["slug"]}/" hreflang="fr" lang="fr">{E(g["short"])}</a>' for g in G.GUIDES)
+    return f'<nav class="guides" aria-label="{E(sc["guides"])}"><b>{E(sc["guides"])}</b>{links}</nav>'
+
+
+def guide_page(g):
+    fr = N['fr']
+    a = '../../assets/'
+    url = f'{BASE_URL}/{g["slug"]}/'
+    free_html = f'Gratuit pour commencer : {E(G.FREE)}.'
+
+    def render(items):
+        out = ''
+        for x in items:
+            if x == 'FREE':
+                out += free_html
+            elif x.startswith('LINK:'):
+                sl = x[5:]
+                tgt = next(h for h in G.GUIDES if h['slug'] == sl)
+                out += f'<a href="../{sl}/">{E(tgt["short"])}</a>'
+            elif x.startswith('LINKV1:'):
+                path, label = x[7:].split('|')
+                out += f'<a href="../../{path}">{E(label)}</a>'
+            else:
+                out += E(x)
+        return out
+    secs = ''.join(f'<section><h2>{E(h)}</h2><p>{render(ps)}</p></section>' for h, ps in g['secs'])
+    w, h = g['size']
+    bn = '../../' + g['img']
+    fig = (f'<figure><picture><source srcset="{bn}.webp" type="image/webp"><img src="{bn}.jpg" width="{w}" height="{h}" alt="{E(g["alt"])}" loading="lazy"></picture>'
+           f'<figcaption>{E(g["cap"])}</figcaption></figure>')
+    rel = ''.join(f'<li><a href="../{x["slug"]}/">{E(x["short"])}</a></li>' for x in G.GUIDES if x['slug'] != g['slug'])
+    badge = (f'<a class="badge" href="{APP_URL}" aria-label="{E(fr["badge_aria"])}"><span class="b1">{E(fr["badge"][0])}</span><span class="b2">{E(fr["badge"][1])}</span></a>')
+    t = T['fr']
+    fnav = ''.join(f'<a href="../../{s}/">{E(x)}</a>' for s, x in t['foot_nav'])
+    nav = ''.join(f'<a href="../../{s}/">{E(x)}</a>' for s, x in t['nav'])
+    art = {'@context': 'https://schema.org', '@type': 'Article', 'headline': g['h1'], 'description': g['desc'], 'inLanguage': 'fr',
+           'datePublished': DATE, 'dateModified': DATE, 'mainEntityOfPage': url, 'image': BASE_URL + '/assets/og.jpg',
+           'author': ORG, 'publisher': ORG}
+    crumbs = {'@context': 'https://schema.org', '@type': 'BreadcrumbList', 'itemListElement': [
+        {'@type': 'ListItem', 'position': 1, 'name': 'Piano Luna', 'item': canon('fr')},
+        {'@type': 'ListItem', 'position': 2, 'name': g['short'], 'item': url}]}
+    return f'''<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+{robots()}<title>{E(g['title'])}</title>
+<meta name="description" content="{E(g['desc'])}">
+<link rel="canonical" href="{url}">
+<meta name="theme-color" content="#1d1240">
+{og_block(g['title'], g['desc'], url, 'fr_FR', OG_ALT, 'article')}<link rel="icon" href="{a}favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="{a}favicon-32.png">
+<link rel="apple-touch-icon" href="{a}apple-touch-icon.png">
+<link rel="preload" href="../fonts/nunito-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../v2.css">
+{ld(art)}{ld(crumbs)}</head>
+<body>
+<a class="skip" href="#main">{E(t['skip'])}</a>
+<div class="hero mini">
+<header class="top wrap">
+<a class="brand" href="../"><img src="{a}icon-192.png" width="32" height="32" alt="">Piano Luna</a>
+<nav aria-label="Menu">{nav}</nav>
+</header>
+<div class="wrap"><p class="crumb"><a href="../">Piano Luna</a> &rsaquo; Guides</p><h1>{E(g['h1'])}</h1><p class="sub">{E(g['lead'])}</p></div>
+</div>
+<main id="main" class="wrap article">
+{fig}
+{secs}
+<aside class="about-box"><p>{E(ABOUT['fr'])}</p><div class="cta">{badge}</div>
+<p class="priceline2"><strong>Gratuit pour commencer</strong> : {E(G.FREE)}. Abonnement facultatif.</p></aside>
+<section class="related"><h2>À lire aussi</h2><ul>{rel}</ul><p><a href="../">Piano Luna : présentation</a> · <a href="../../faq/">Questions fréquentes</a></p></section>
+</main>
+<footer class="site"><div class="wrap">
+{guides_nav('../')}
+<nav aria-label="Piano Luna">{fnav}</nav>
+<p>{E(t['legal'])}</p>
+<p>{E(t['host'])}</p>
+<p>© 2026 TopArtParis · <a href="mailto:{EMAIL}">{EMAIL}</a></p>
+</div></footer>
+</body>
+</html>
+'''
+
+
+def llms():
+    pl = lambda s: f'{BASE_URL}/{s}/'
+    L = ['# Piano Luna', '', '> ' + ABOUT['fr'], '', '## En bref', '',
+         '- Plateforme : iPhone et iPad (iOS). App Store : ' + APP_URL,
+         '- Public : enfants dès 4 ans avec un parent ; adultes débutants.',
+         '- Langues de l’application : français, anglais, serbe.',
+         '- Contenu : 20 leçons ; 17 chansons à 5 niveaux ; jeu de constellations en 10 niveaux ; 24 niveaux de doigts ; duo « Écho à deux » en 10 niveaux ; la maison des notes ; Ma mélodie.',
+         '- Sans publicité, sans compte, aucune donnée collectée ; fonctionne sans Internet (seul l’achat d’un abonnement demande une connexion).', '',
+         '## Prix', '', '- Gratuit pour commencer : ' + G.FREE + '.',
+         '- L’essentiel : 27,99 € par an ou 2,99 € par mois.',
+         '- Tout le piano : 34,99 € par an ou 4,99 € par mois.',
+         '- 7 jours d’essai gratuit sur les formules annuelles ; renouvellement automatique ; résiliable à tout moment (prix pour la France).', '',
+         '## Pages', '',
+         f'- [Accueil (français)]({BASE_URL}/) · [English]({BASE_URL}/en/) · [Srpski]({BASE_URL}/sr/)',
+         f'- [Questions fréquentes]({BASE_URL}/faq/)', f'- [Confidentialité et mentions légales]({BASE_URL}/privacy/)', f'- [Assistance]({BASE_URL}/support/)', '',
+         '## Guides', '']
+    L += [f'- [{x["short"]}]({pl(x["slug"])}) : {x["desc"]}' for x in G.GUIDES]
+    L += ['', '## Contact', '', f'- Assistance : {B.EMAIL} ({BASE_URL}/support/)',
+          '- Éditeur : TopArtParis, micro-entreprise, Levallois-Perret, France.', '',
+          'Piano Luna est une initiation ludique ; elle ne remplace pas un professeur de piano.', '']
+    return '\n'.join(L)
+
+
+def sitemap():
+    urls = []
+    u = lambda l, slug: BASE_URL + B.canon(l, slug)[len(B.BASE):]
+    for slug in B.SLUGS:
+        alts = ''.join(f'<xhtml:link rel="alternate" hreflang="{B.HREFLANG[l]}" href="{u(l, slug)}"/>' for l in B.LANGS)
+        alts += f'<xhtml:link rel="alternate" hreflang="x-default" href="{u("fr", slug)}"/>'
+        for l in B.LANGS:
+            urls.append(f'<url><loc>{u(l, slug)}</loc>{alts}</url>')
+    urls += [f'<url><loc>{BASE_URL}/{x["slug"]}/</loc></url>' for x in G.GUIDES]
+    return ('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'
+            + '\n'.join(urls) + '\n</urlset>\n')
+
+
 # kartice "Šta je unutra": indeksi u T[lang]['feat'] i snimak ekrana (None = bez slike)
 # feat redosled: 0 Kuća nota, 1 Lekcije, 2 Pesme, 3 Sazvežđa, 4 Prsti, 5 Duo
 _OLD = [(1, '03', 4), (2, None, 5), (0, None, 1), (4, None, 6), (3, None, 2), (5, '05', 0)]  # (feat idx, shot, boja)
@@ -151,21 +381,33 @@ def page(lang):
     luna = (f'<picture><source srcset="{a}luna-hello.webp" type="image/webp"><img class="luna" src="{a}luna-hello.png" '
             f'width="431" height="480" alt="{E(t["luna_alt"])}"></picture>')
     device = ('<div class="device"><div class="frame">' + shot('01') + ' fetchpriority="high"></picture></div></div>')
+    hreflangs = ''.join(f'<link rel="alternate" hreflang="{B.HREFLANG[l]}" href="{canon(l)}">\n' for l in B.LANGS) + f'<link rel="alternate" hreflang="x-default" href="{canon("fr")}">\n'
+    sc = SEO[lang]
+    gp = '' if lang == 'fr' else '../'
+    def faq_item(q, a, sl, lab):
+        link = f' <a href="{gp}{sl}/">{E(lab)}</a>' if (sl and lang == 'fr') else ''
+        return f'<details><summary>{E(q)}</summary><p>{E(a)}{link}</p></details>'
+    faq_html = (f'<section class="sec faq" id="faq"><div class="wrap"><h2>{E(sc["faq_h"])}</h2>'
+                + ''.join(faq_item(*x) for x in FAQ[lang]) + f'<p class="all"><a href="{pth(lang, "faq")}">{E(sc["faq_all"])}</a></p></div></section>')
+    about_html = f'<section class="sec about"><div class="wrap"><p>{E(ABOUT[lang])}</p></div></section>'
+    free_box = f'<div class="freebox"><h3>{E(sc["free_h"])}</h3><p>{E(sc["free_p"])} {E(T[lang]["plans"][0][3])}</p></div>'
+    guides_html = guides_nav(gp, lang)
     return f'''<!doctype html>
 <html lang="{B.HREFLANG[lang]}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex, nofollow">
-<title>{E(t['home_title'])}</title>
-<meta name="description" content="{E(t['home_desc'])}">
-<meta name="theme-color" content="#1d1240">
-<link rel="icon" href="{a}favicon.ico" sizes="any">
+{robots()}<title>{E(SEO[lang]['title'])}</title>
+<meta name="description" content="{E(SEO[lang]['desc'])}">
+<link rel="canonical" href="{canon(lang)}">
+{hreflangs}<meta name="theme-color" content="#1d1240">
+<meta name="apple-itunes-app" content="app-id={B.APP_ID}">
+{og_block(SEO[lang]['title'], SEO[lang]['desc'], canon(lang), B.LOCALE[lang], OG_ALT)}<link rel="icon" href="{a}favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="{a}favicon-32.png">
 <link rel="apple-touch-icon" href="{a}apple-touch-icon.png">
 <link rel="preload" href="{up}v2/fonts/nunito-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{css}">
-</head>
+{home_jsonld(lang)}</head>
 <body>
 <a class="skip" href="#main">{E(t['skip'])}</a>
 <div class="hero">
@@ -185,18 +427,21 @@ def page(lang):
 </div>
 </div>
 <main id="main">
+{about_html}
 <section class="sec trust"><div class="wrap"><h2>{E(n['trust_h'])}</h2><p class="lead">{E(n['trust_sub'])}</p><ul class="cols4">{trust}</ul></div></section>
 <section class="sec how"><div class="wrap"><h2>{E(n['how_h'])}</h2><p class="lead">{E(n['how_sub'])}</p><ol class="cols3">{how}</ol></div></section>
 <section class="sec inside"><div class="wrap"><h2>{E(t['feat_h'])}</h2><ul class="cards">{cards}</ul></div></section>
 <section class="sec price" id="prix"><div class="wrap"><h2>{E(t['price_h'])}</h2>
+{free_box}
 {plans}
-{plan_free}
 {trial}
 <div class="cta cta-b">{badge}</div>
 </div></section>
+{faq_html}
 <section class="sec small"><div class="wrap">{fine}</div></section>
 </main>
 <footer class="site"><div class="wrap">
+{guides_html}
 <nav aria-label="Piano Luna">{fnav}</nav>
 <p>{E(t['legal'])}</p>
 <p>{E(t['host'])}</p>
@@ -212,6 +457,12 @@ def main():
         d = os.path.join(B.ROOT, 'v2', B.DIR[lang])
         os.makedirs(d, exist_ok=True)
         open(os.path.join(d, 'index.html'), 'w', encoding='utf-8').write(page(lang))
+    for g in G.GUIDES:
+        d = os.path.join(B.ROOT, 'v2', g['slug'])
+        os.makedirs(d, exist_ok=True)
+        open(os.path.join(d, 'index.html'), 'w', encoding='utf-8').write(guide_page(g))
+    open(os.path.join(B.ROOT, 'v2', 'llms.txt'), 'w', encoding='utf-8').write(llms())
+    open(os.path.join(B.ROOT, 'v2', 'sitemap.xml'), 'w', encoding='utf-8').write(sitemap())
     print('ok v2')
 
 

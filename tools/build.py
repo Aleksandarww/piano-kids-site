@@ -8,7 +8,8 @@ Konstante za izmenu na jednom mestu: BASE, APP_ID, EMAIL.
 """
 import html, json, os, re
 
-BASE = 'https://pianoluna.app'          # promeniti kad domen bude kupljen
+BASE = 'https://pianoluna.app'          # promeniti kad domen bude kupljen (canonical u v1 stranicama)
+SITEMAP_BASE = 'https://aleksandarww.github.io/piano-kids-site'  # sitemap.xml i robots.txt: adresa koja STVARNO postoji; zameniti jednim redom kad domen proradi
 APP_ID = '6817922269'                   # App Store ID (src/diploma/model.ts u aplikaciji)
 APP_URL = f'https://apps.apple.com/app/id{APP_ID}'
 EMAIL = 'contact@topartparis.com'       # kasnije contact@pianoluna.app
@@ -527,14 +528,16 @@ def main():
         write(page_dir(lang, 'privacy') + '/index.html', privacy(lang, secs))
     write('privacy-policy.html', patch_legacy('privacy-policy.html', 'privacy-source.html'))
     write('support.html', patch_legacy('support.html', 'support-source.html'))
-    # sitemap sa hreflang
+    # sitemap sa hreflang (adrese koje stvarno postoje: SITEMAP_BASE)
+    sm = lambda l, slug: SITEMAP_BASE + canon(l, slug)[len(BASE):]
     for slug in SLUGS:
-        alts = ''.join(f'<xhtml:link rel="alternate" hreflang="{HREFLANG[l]}" href="{canon(l, slug)}"/>' for l in LANGS)
-        alts += f'<xhtml:link rel="alternate" hreflang="x-default" href="{canon("fr", slug)}"/>'
+        alts = ''.join(f'<xhtml:link rel="alternate" hreflang="{HREFLANG[l]}" href="{sm(l, slug)}"/>' for l in LANGS)
+        alts += f'<xhtml:link rel="alternate" hreflang="x-default" href="{sm("fr", slug)}"/>'
         for l in LANGS:
-            urls.append(f'<url><loc>{canon(l, slug)}</loc>{alts}</url>')
+            urls.append(f'<url><loc>{sm(l, slug)}</loc>{alts}</url>')
     write('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' + '\n'.join(urls) + '\n</urlset>\n')
-    write('robots.txt', f'User-agent: *\nAllow: /\n\nSitemap: {BASE}/sitemap.xml\n')
+    bots = ['OAI-SearchBot', 'ChatGPT-User', 'GPTBot', 'ClaudeBot', 'Claude-SearchBot', 'PerplexityBot', 'Googlebot', 'Bingbot']
+    write('robots.txt', ''.join(f'User-agent: {b}\nAllow: /\n\n' for b in bots) + f'User-agent: *\nAllow: /\n\nSitemap: {SITEMAP_BASE}/sitemap.xml\n')
     write('CNAME.sledeci', 'pianoluna.app\n')
     print('ok')
 

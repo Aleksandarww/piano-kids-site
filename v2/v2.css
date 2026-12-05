@@ -174,3 +174,26 @@ footer.site a { color: #fff; }
  .how .cols3{max-width:860px;margin-inline:auto;padding:8px 28px}
  .how li{grid-template-columns:320px 1fr;column-gap:28px}
 }
+
+/* v2.4: SEO dodaci: o aplikaciji, besplatno, FAQ, vodiči */
+.about{padding-top:84px}.about p{max-width:40em;margin:0 auto;text-align:center;font-size:1.05rem;line-height:1.6;color:var(--ink)}
+.freebox{background:#fff;border:2px solid #1c7a4a;border-radius:16px;padding:16px 20px;margin-bottom:22px}
+.freebox h3{font-size:1.2rem;font-weight:900;color:#1c7a4a}.freebox p{margin-top:4px;color:var(--ink);font-size:.98rem;line-height:1.5}
+.faq .wrap{max-width:760px}
+.faq details{border-bottom:1px solid var(--line);padding:14px 0}
+.faq summary{cursor:pointer;font-weight:800;font-size:1.05rem;list-style:none;display:flex;justify-content:space-between;gap:12px;align-items:center}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-size:1.5rem;font-weight:400;color:var(--link);flex:none}
+.faq details[open] summary::after{content:"\2212"}
+.faq details p{margin-top:8px;color:var(--muted);line-height:1.55}
+.faq .all{margin-top:18px;text-align:center}
+footer.site nav.guides{align-items:baseline}footer.site nav.guides b{color:rgba(255,255,255,.75);font-weight:800}
+.hero.mini{padding-bottom:36px}.hero.mini .sub{max-width:40em}.hero.mini h1{font-size:clamp(1.6rem,6.4vw,2.4rem);font-weight:900}
+.crumb{margin:18px 0 10px;font-size:.85rem;color:rgba(255,255,255,.7)}.crumb a{color:#fff}
+.article{max-width:760px;padding-top:28px;padding-bottom:20px}
+.article figure{margin:0 0 8px}.article figure img{display:block;width:100%;height:auto;border-radius:16px;background:var(--night);box-shadow:0 8px 24px rgba(29,18,64,.16)}
+.article figcaption{margin-top:8px;font-size:.88rem;color:var(--muted)}
+.article section{margin-top:28px}.article h2{font-size:1.35rem;font-weight:900;margin-bottom:8px}.article p{line-height:1.65}
+.about-box{margin-top:36px;background:var(--band);border-radius:16px;padding:20px}.about-box .cta{margin-top:14px}
+.about-box .priceline2{margin-top:12px;font-size:.92rem;color:var(--muted)}
+.related ul{list-style:disc;padding-left:20px;margin-bottom:12px}.related li{margin:4px 0}
