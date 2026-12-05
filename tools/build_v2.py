@@ -14,10 +14,11 @@ KEY = B.KEYCOL  # Fa..Mi (7 boja)
 N = {
  'fr': dict(
   badge=('Télécharger dans', 'l’App Store'), badge_aria='Télécharger dans l’App Store',
-  trust_h='Pensé pour les enfants',
-  trust=['Sans publicité', 'Sans discussion', 'Espace parents', 'Données privées'],
-  how_h='Comment ça marche',
-  how=[('La touche s’allume', 'Elle brille sur le clavier.'), ('On appuie', 'La note sonne, le doigt est indiqué.'), ('L’aide diminue', 'Jusqu’à lire les notes.')],
+  trust_h='Grandir en musique, en toute confiance.', trust_sub='Un environnement conçu pour apprendre sereinement.',
+  trust=[('Sans publicité', 'Toute l’attention reste sur la musique.'), ('Un espace parents dédié', 'Gardez le contrôle des réglages.'), ('Sans compte', 'Pas de chat ni de messagerie.'), ('Même sans Internet', 'Apprenez où que vous soyez.')],
+  how_h='De la première touche à la lecture des notes.', how_sub='Une méthode progressive, au rythme de votre enfant.',
+  how=[('Observer', 'La touche à jouer s’allume.'), ('Jouer', 'Le doigt est indiqué. La note prend vie.'), ('Comprendre', 'L’aide disparaît progressivement, jusqu’à lire les notes.')],
+  how_alt=['Le clavier : la touche Do est allumée', 'Le clavier : les doigts 5 et 3 sont indiqués, la note sonne', 'La portée en clé de sol, avec les notes à jouer'],
   sub_s='Pour iPhone et iPad. La touche à jouer s’allume : on appuie. Dès 4 ans avec un parent, et pour les adultes.',
   blocks=[('Apprendre', '20 leçons, la maison des notes et 24 niveaux de doigts : une touche à la fois.'), ('Jouer', '17 chansons à 5 niveaux, et 10 niveaux de constellations à allumer.'), ('À deux', 'Le duo en 10 niveaux : l’un joue, l’autre répète.')],
   free_s='Gratuit pour toujours : leçons 1 à 9, 4 chansons et les premiers niveaux de chaque activité.', trial_s='7 jours d’essai sur l’annuel, renouvellement automatique, résiliable à tout moment.', cancel_l='Comment résilier ?', fine='Ce site n’utilise ni cookies, ni outil de mesure d’audience. Piano Luna est une initiation ludique ; elle ne remplace pas un professeur de piano.',
@@ -26,10 +27,11 @@ N = {
   nav_aria='Menu'),
  'en': dict(
   badge=('Download on the', 'App Store'), badge_aria='Download on the App Store',
-  trust_h='Made for children',
-  trust=['No ads', 'No chat', 'Parent area', 'Private data'],
-  how_h='How it works',
-  how=[('The key lights up', 'It glows on the keyboard.'), ('Press it', 'The note sounds, the finger is shown.'), ('The help fades', 'Until you read the notes.')],
+  trust_h='Growing up with music, with peace of mind.', trust_sub='A space designed for calm learning.',
+  trust=[('No ads', 'All the attention stays on the music.'), ('A dedicated parent area', 'Stay in control of the settings.'), ('No account', 'No chat, no messaging.'), ('Even offline', 'Learn wherever you are.')],
+  how_h='From the first key to reading music.', how_sub='A step-by-step method, at your child’s pace.',
+  how=[('Watch', 'The key to play lights up.'), ('Play', 'The finger is shown. The note comes alive.'), ('Understand', 'The help fades step by step, until your child reads the notes.')],
+  how_alt=['The keyboard: the C key is lit', 'The keyboard: fingers 5 and 3 are shown, the note sounds', 'The treble clef staff with the notes to play'],
   sub_s='For iPhone and iPad. The key to play lights up: you press it. From age 4 with a parent, and for adults.',
   blocks=[('Learn', '20 lessons, the Note House and 24 finger levels: one key at a time.'), ('Play', '17 songs with 5 levels each, and 10 constellation levels to light up.'), ('Together', 'A 10-level duet: one plays, the other repeats.')],
   free_s='Free forever: lessons 1 to 9, 4 songs and the first levels of every activity.', trial_s='7-day trial on the annual plan, automatic renewal, cancel any time.', cancel_l='How to cancel?', fine='This website uses no cookies and no analytics. Piano Luna is a playful introduction; it does not replace a piano teacher.',
@@ -38,10 +40,11 @@ N = {
   nav_aria='Menu'),
  'sr': dict(
   badge=('Preuzmi u', 'App Store-u'), badge_aria='Preuzmi u App Store-u',
-  trust_h='Pravljeno za decu',
-  trust=['Bez reklama', 'Bez dopisivanja', 'Roditeljski deo', 'Privatni podaci'],
-  how_h='Kako radi',
-  how=[('Dirka zasvetli', 'Sija na klavijaturi.'), ('Pritisneš', 'Nota zazvuči, prst je pokazan.'), ('Pomoć se smanjuje', 'Sve do čitanja nota.')],
+  trust_h='Rasti uz muziku, bez brige.', trust_sub='Okruženje napravljeno za mirno učenje.',
+  trust=[('Bez reklama', 'Sva pažnja ostaje na muzici.'), ('Poseban roditeljski deo', 'Vi upravljate podešavanjima.'), ('Bez naloga', 'Bez četa i poruka.'), ('I bez interneta', 'Učite gde god da ste.')],
+  how_h='Od prve dirke do čitanja nota.', how_sub='Postepena metoda, tempom vašeg deteta.',
+  how=[('Posmatraj', 'Dirka koju treba svirati zasvetli.'), ('Sviraj', 'Prst je označen. Nota oživi.'), ('Razumi', 'Pomoć postepeno nestaje, dok dete ne počne da čita note.')],
+  how_alt=['Klavijatura: dirka Do je upaljena', 'Klavijatura: prsti 5 i 3 su označeni, nota svira', 'Notni sistem sa ključem sol i notama za sviranje'],
   sub_s='Za iPhone i iPad. Dirka koju treba odsvirati zasvetli: pritisneš je. Od 4 godine uz roditelja i za odrasle.',
   blocks=[('Učenje', '20 lekcija, Kuća nota i 24 nivoa za prste: jedna po jedna dirka.'), ('Igra', '17 pesmica sa po 5 nivoa i 10 nivoa sazvežđa koja se pale.'), ('Udvoje', 'Duo sa 10 nivoa: jedan svira, drugi ponavlja.')],
   free_s='Besplatno zauvek: lekcije 1 do 9, 4 pesmice i prvi nivoi svake aktivnosti.', trial_s='7 dana probe na godišnjem paketu, automatsko obnavljanje, otkazivanje bilo kada.', cancel_l='Kako otkazati?', fine='Ovaj sajt ne koristi kolačiće ni analitiku. Piano Luna je zabavan uvod u sviranje; ne zamenjuje učitelja klavira.',
@@ -53,30 +56,19 @@ N = {
 # feat redosled: 0 Kuća nota, 1 Lekcije, 2 Pesme, 3 Sazvežđa, 4 Prsti, 5 Duo
 _OLD = [(1, '03', 4), (2, None, 5), (0, None, 1), (4, None, 6), (3, None, 2), (5, '05', 0)]  # (feat idx, shot, boja)
 
-ICONS = {
- 'ads': '<circle cx="16" cy="16" r="11"/><path d="M8.5 23.5l15-15"/>',
- 'strangers': '<circle cx="16" cy="12" r="4.5"/><path d="M7 26c1-5 4.6-7.5 9-7.5s8 2.5 9 7.5"/><path d="M5 5l22 22"/>',
- 'lock': '<rect x="7" y="14" width="18" height="12" rx="2.5"/><path d="M11 14v-3.5a5 5 0 0 1 10 0V14"/><circle cx="16" cy="20" r="1.2"/>',
- 'data': '<path d="M16 4l10 4v7c0 6-4.2 10.5-10 13-5.8-2.5-10-7-10-13V8z"/><path d="M11.5 16l3.2 3.2 5.8-6"/>',
-}
-
-STEP_SVG = [
- # 1: touche allumée
- '<svg viewBox="0 0 150 64" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.5">'
- '<rect x="2" y="2" width="28" height="60" rx="5"/><rect x="32" y="2" width="28" height="60" rx="5" fill="{c}" fill-opacity=".28" stroke="{c}"/>'
- '<rect x="62" y="2" width="28" height="60" rx="5"/><rect x="92" y="2" width="28" height="60" rx="5"/><rect x="122" y="2" width="26" height="60" rx="5"/></g></svg>',
- # 2: appui
- '<svg viewBox="0 0 150 64" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.5">'
- '<rect x="2" y="2" width="28" height="60" rx="5"/><rect x="32" y="2" width="28" height="60" rx="5" fill="{c}" fill-opacity=".6" stroke="{c}"/>'
- '<rect x="62" y="2" width="28" height="60" rx="5"/><rect x="92" y="2" width="28" height="60" rx="5"/><rect x="122" y="2" width="26" height="60" rx="5"/>'
- '<circle cx="46" cy="40" r="9" stroke="{c}"/><circle cx="46" cy="40" r="3.5" fill="{c}" stroke="none"/></g></svg>',
- # 3: portée
- '<svg viewBox="0 0 150 64" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.5">'
- '<path d="M4 14h142M4 24h142M4 34h142M4 44h142M4 54h142" stroke-opacity=".55"/>'
- '<ellipse cx="40" cy="39" rx="7" ry="5" transform="rotate(-20 40 39)" fill="{c}" stroke="{c}"/><path d="M46 37V12" stroke="{c}"/>'
- '<ellipse cx="82" cy="29" rx="7" ry="5" transform="rotate(-20 82 29)"/><path d="M88 27V4"/>'
- '<ellipse cx="124" cy="24" rx="7" ry="5" transform="rotate(-20 124 24)"/><path d="M130 22V1"/></g></svg>',
+# Ikonice: 48x48, stroke 1.75, zaobljeni potezi. Telo u boji ink (currentColor), jedan tanak akcenat u boji dirke ({a}).
+ICONS = [
+ # bez reklama: baner sa precrtanom linijom
+ ('<rect x="6" y="12" width="36" height="24" rx="5"/><path d="M13 21h10M13 27h16"/><path d="M10 40L38 8" stroke="{a}"/>', KEY[4]),
+ # roditeljski deo: tri klizača
+ ('<path d="M8 14h32M8 24h32M8 34h32"/><circle cx="17" cy="14" r="3.5" fill="#fffdf8"/><circle cx="31" cy="24" r="3.5" fill="#fffdf8" stroke="{a}"/><circle cx="21" cy="34" r="3.5" fill="#fffdf8"/>', KEY[1]),
+ # bez naloga: osoba sa precrtanom linijom
+ ('<circle cx="24" cy="17" r="7"/><path d="M10 40c1.5-8 7-12 14-12s12.5 4 14 12"/><path d="M9 41L39 7" stroke="{a}"/>', KEY[2]),
+ # bez interneta: lukovi mreže sa tačkom i precrtanom linijom
+ ('<path d="M7 20c9.5-8.5 24.5-8.5 34 0M13 27c6-5.2 16-5.2 22 0M19 34c3-2.4 7-2.4 10 0"/><circle cx="24" cy="40" r="1.6" fill="currentColor"/><path d="M9 41L39 7" stroke="{a}"/>', KEY[0]),
 ]
+
+STEP_IMG = ['step-1', 'step-2', 'step-3']  # v2/img/<ime>-<fr|en>.webp/.jpg (isečci pravih snimaka)
 
 
 def pth(lang, sub):
@@ -107,11 +99,15 @@ def page(lang):
     badge = (f'<a class="badge" href="{APP_URL}" aria-label="{E(n["badge_aria"])}">'
              f'<span class="b1">{E(n["badge"][0])}</span><span class="b2">{E(n["badge"][1])}</span></a>')
     trust = ''.join(
-        f'<li><svg viewBox="0 0 32 32" width="30" height="30" fill="none" stroke="currentColor" '
-        f'stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{ICONS[ic]}</svg>'
-        f'<h3>{E(h)}</h3></li>' for h, ic in zip(n['trust'], ('ads', 'strangers', 'lock', 'data')))
-    how = ''.join(f'<li><div class="vis">{STEP_SVG[i].replace("{c}", KEY[[0, 5, 4][i]])}</div>'
-                  f'<h3>{E(h)}</h3><p>{E(p)}</p></li>' for i, (h, p) in enumerate(n['how']))
+        f'<li><svg viewBox="0 0 48 48" width="44" height="44" fill="none" stroke="currentColor" '
+        f'stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{body.replace("{a}", col)}</svg>'
+        f'<h3>{E(h)}</h3><p>{E(d)}</p></li>' for (h, d), (body, col) in zip(n['trust'], ICONS))
+    sl = 'en' if lang == 'en' else 'fr'   # sr koristi fr snimke (Do Re Mi)
+    how = ''.join(
+        f'<li><span class="num" aria-hidden="true">0{i + 1}</span>'
+        f'<picture><source srcset="{up}v2/img/{STEP_IMG[i]}-{sl}.webp" type="image/webp">'
+        f'<img src="{up}v2/img/{STEP_IMG[i]}-{sl}.jpg" width="880" height="660" loading="lazy" alt="{E(n["how_alt"][i])}"></picture>'
+        f'<h3>{E(h)}</h3><p>{E(p)}</p></li>' for i, (h, p) in enumerate(n['how']))
     # tri bloka: (snimak ili None, indeks alt teksta u t['shots'])
     cards = ''
     for (h, p), (sh, ai) in zip(n['blocks'], (('03', 1), (None, 0), ('05', 2))):
@@ -189,8 +185,8 @@ def page(lang):
 </div>
 </div>
 <main id="main">
-<section class="sec trust"><div class="wrap"><h2>{E(n['trust_h'])}</h2><ul class="cols4">{trust}</ul></div></section>
-<section class="sec how"><div class="wrap"><h2>{E(n['how_h'])}</h2><ol class="cols3">{how}</ol></div></section>
+<section class="sec trust"><div class="wrap"><h2>{E(n['trust_h'])}</h2><p class="lead">{E(n['trust_sub'])}</p><ul class="cols4">{trust}</ul></div></section>
+<section class="sec how"><div class="wrap"><h2>{E(n['how_h'])}</h2><p class="lead">{E(n['how_sub'])}</p><ol class="cols3">{how}</ol></div></section>
 <section class="sec inside"><div class="wrap"><h2>{E(t['feat_h'])}</h2><ul class="cards">{cards}</ul></div></section>
 <section class="sec price" id="prix"><div class="wrap"><h2>{E(t['price_h'])}</h2>
 {plans}

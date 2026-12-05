@@ -69,19 +69,23 @@ p { margin: 0; }
 ul, ol { margin: 0; padding: 0; list-style: none; }
 h3 { font-size: 1.05rem; font-weight: 800; }
 
-/* poverenje: 2x2, bez okvira */
-.cols4 { display: grid; grid-template-columns: 1fr 1fr; gap: 22px 12px; }
+/* poverenje: 2x2 na telefonu, 4 u redu na desktopu */
+.sec h2 { margin-bottom: 10px; }
+.lead { text-align: center; color: var(--muted); max-width: 32em; margin: 0 auto 30px; }
+.cols4 { display: grid; grid-template-columns: 1fr 1fr; gap: 30px 16px; }
 .trust li { text-align: center; }
-.trust svg { display: block; margin: 0 auto 8px; color: var(--ink); }
-.trust h3 { font-size: .98rem; }
+.trust svg { display: block; width: 44px; height: 44px; margin: 0 auto 10px; color: var(--night); }
+.trust h3 { font-size: 1rem; }
+.trust p { margin-top: 4px; color: var(--muted); font-size: .9rem; line-height: 1.45; }
 
-/* kako radi: 3 koraka u jednom redu */
-.cols3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
-.how li { text-align: center; }
-.how .vis { color: #8d87a3; margin: 0 auto 10px; max-width: 150px; }
-.how .vis svg { display: block; width: 100%; height: auto; }
-.how h3 { font-size: .92rem; }
-.how p { margin-top: 4px; color: var(--muted); font-size: .85rem; line-height: 1.4; }
+/* metoda: tri koraka, vizuel preko cele širine kolone */
+.cols3 { display: grid; grid-template-columns: 1fr; gap: 38px; }
+.how li { text-align: left; }
+.how .num { display: block; font-size: 2.6rem; font-weight: 200; line-height: 1; letter-spacing: .02em; color: #a8a2bd; margin-bottom: 10px; }
+.how picture { display: block; }
+.how img { display: block; width: 100%; height: auto; border-radius: 16px; background: var(--night); box-shadow: 0 8px 24px rgba(29,18,64,.16); margin-bottom: 14px; }
+.how h3 { font-size: 1.25rem; font-weight: 900; }
+.how p { margin-top: 4px; color: var(--muted); font-size: 1rem; line-height: 1.5; }
 
 /* šta je unutra: tri bloka */
 .cards { display: grid; gap: 44px; }
@@ -127,10 +131,8 @@ footer.site a { color: #fff; }
   .device { margin: 0; width: 100%; }
   .hero + main .sec:first-child { padding-top: 88px; }
   .sec { padding-top: 88px; }
-  .cols4 { grid-template-columns: repeat(4, 1fr); max-width: 760px; margin: 0 auto; }
-  .cols3 { gap: 40px; max-width: 760px; margin: 0 auto; }
-  .how .vis { max-width: 190px; }
-  .how h3 { font-size: 1.05rem; } .how p { font-size: .95rem; }
+  .cols4 { grid-template-columns: repeat(4, 1fr); gap: 28px; }
+  .cols3 { grid-template-columns: repeat(3, 1fr); gap: 36px; }
   .cards { gap: 72px; }
   .cards li { display: grid; grid-template-columns: 1.35fr 1fr; gap: 48px; align-items: center; }
   .cards li:nth-child(even) { grid-template-columns: 1fr 1.35fr; }
