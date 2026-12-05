@@ -59,13 +59,13 @@ _OLD = [(1, '03', 4), (2, None, 5), (0, None, 1), (4, None, 6), (3, None, 2), (5
 # Ikonice: 48x48, stroke 1.75, zaobljeni potezi. Telo u boji ink (currentColor), jedan tanak akcenat u boji dirke ({a}).
 ICONS = [
  # bez reklama: baner sa precrtanom linijom
- ('<rect x="6" y="12" width="36" height="24" rx="5"/><path d="M13 21h10M13 27h16"/><path d="M10 40L38 8" stroke="{a}"/>', KEY[4]),
+ ('<rect x="6" y="12" width="36" height="24" rx="5"/><path d="M13 21h10M13 27h16"/><path d="M10 40L38 8" stroke="#fff" stroke-width="5"/><path d="M10 40L38 8" stroke="{a}"/>', KEY[4]),
  # roditeljski deo: tri klizača
  ('<path d="M8 14h32M8 24h32M8 34h32"/><circle cx="17" cy="14" r="3.5" fill="#fffdf8"/><circle cx="31" cy="24" r="3.5" fill="#fffdf8" stroke="{a}"/><circle cx="21" cy="34" r="3.5" fill="#fffdf8"/>', KEY[1]),
- # bez naloga: telefon (sve ostaje na uređaju)
- ('<rect x="15" y="6" width="18" height="36" rx="4"/><path d="M21 11h6"/><circle cx="24" cy="36" r="1.4" fill="{a}" stroke="{a}"/>', KEY[2]),
+ # bez naloga: čovečuljak u krugu, precrtan sa procepom (iOS stil)
+ ('<circle cx="24" cy="24" r="17"/><circle cx="24" cy="20" r="5.2"/><path d="M14.5 35.5c1.8-4.6 5.2-6.8 9.5-6.8s7.7 2.2 9.5 6.8"/><path d="M12.5 35.5L35.5 12.5" stroke="#fff" stroke-width="5"/><path d="M12.5 35.5L35.5 12.5" stroke="{a}"/>', KEY[2]),
  # bez interneta: lukovi mreže sa tačkom i precrtanom linijom
- ('<path d="M7 20c9.5-8.5 24.5-8.5 34 0M13 27c6-5.2 16-5.2 22 0M19 34c3-2.4 7-2.4 10 0"/><circle cx="24" cy="40" r="1.6" fill="currentColor"/><path d="M9 41L39 7" stroke="{a}"/>', KEY[0]),
+ ('<path d="M7 20c9.5-8.5 24.5-8.5 34 0M13 27c6-5.2 16-5.2 22 0M19 34c3-2.4 7-2.4 10 0"/><circle cx="24" cy="40" r="1.6" fill="currentColor"/><path d="M9 41L39 7" stroke="#fff" stroke-width="5"/><path d="M9 41L39 7" stroke="{a}"/>', KEY[0]),
 ]
 
 STEP_IMG = ['step-1', 'step-2', 'step-3']  # v2/img/<ime>-<fr|en>.webp/.jpg (isečci pravih snimaka)
