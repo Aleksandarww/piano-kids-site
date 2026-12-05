@@ -62,8 +62,8 @@ ICONS = [
  ('<rect x="6" y="12" width="36" height="24" rx="5"/><path d="M13 21h10M13 27h16"/><path d="M10 40L38 8" stroke="{a}"/>', KEY[4]),
  # roditeljski deo: tri klizača
  ('<path d="M8 14h32M8 24h32M8 34h32"/><circle cx="17" cy="14" r="3.5" fill="#fffdf8"/><circle cx="31" cy="24" r="3.5" fill="#fffdf8" stroke="{a}"/><circle cx="21" cy="34" r="3.5" fill="#fffdf8"/>', KEY[1]),
- # bez naloga: kućica sa srcem (sve ostaje kod kuće)
- ('<path d="M8 22L24 9l16 13"/><path d="M12 19v20h24V19"/><path d="M24 35c-4-3-6.5-5.3-6.5-8 0-2 1.5-3.5 3.3-3.5 1.4 0 2.6.8 3.2 2 .6-1.2 1.8-2 3.2-2 1.8 0 3.3 1.5 3.3 3.5 0 2.7-2.5 5-6.5 8z" stroke="{a}"/>', KEY[2]),
+ # bez naloga: telefon (sve ostaje na uređaju)
+ ('<rect x="15" y="6" width="18" height="36" rx="4"/><path d="M21 11h6"/><circle cx="24" cy="36" r="1.4" fill="{a}" stroke="{a}"/>', KEY[2]),
  # bez interneta: lukovi mreže sa tačkom i precrtanom linijom
  ('<path d="M7 20c9.5-8.5 24.5-8.5 34 0M13 27c6-5.2 16-5.2 22 0M19 34c3-2.4 7-2.4 10 0"/><circle cx="24" cy="40" r="1.6" fill="currentColor"/><path d="M9 41L39 7" stroke="{a}"/>', KEY[0]),
 ]

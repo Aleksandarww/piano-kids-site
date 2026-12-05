@@ -152,3 +152,25 @@ footer.site a { color: #fff; }
 .plan .mo{display:none}
 #per-m:checked~.plans .mo{display:block}#per-m:checked~.plans .yr{display:none}
 .plan .tag{display:block;font-size:.85rem;font-weight:700;color:var(--muted);margin-top:2px}
+
+/* v2.3: poverenje kao lista u kartici, metoda kao redovi slika|tekst */
+.trust .cols4{display:block;background:#fff;border:1px solid var(--line);border-radius:18px;padding:6px 18px;margin-top:22px}
+.trust li{display:grid;grid-template-columns:40px 1fr;column-gap:14px;align-items:start;text-align:left;padding:16px 0;border-top:1px solid var(--line)}
+.trust li:first-child{border-top:0}
+.trust li svg{grid-row:span 2;width:34px;height:34px;margin:2px 0 0}
+.trust li h3{font-size:1.02rem;margin:0}
+.trust li p{margin:2px 0 0;font-size:.92rem}
+.how .cols3{display:block;background:#fff;border:1px solid var(--line);border-radius:18px;padding:4px 16px;margin-top:22px}
+.how li{display:grid;grid-template-columns:44% 1fr;column-gap:16px;align-items:center;padding:18px 0;border-top:1px solid var(--line)}
+.how li:first-child{border-top:0}
+.how li picture{grid-column:1;grid-row:1 / span 3}
+.how li img{margin:0;box-shadow:none;border-radius:12px}
+.how .num{grid-column:2;font-size:.9rem;font-weight:700;color:var(--muted);margin:0 0 2px;letter-spacing:.04em}
+.how li h3{grid-column:2;font-size:1.15rem}
+.how li p{grid-column:2;font-size:.95rem}
+@media(min-width:760px){
+ .trust .cols4{display:grid;grid-template-columns:1fr 1fr;column-gap:32px;max-width:860px;margin-inline:auto}
+ .trust li:nth-child(2){border-top:0}
+ .how .cols3{max-width:860px;margin-inline:auto;padding:8px 28px}
+ .how li{grid-template-columns:320px 1fr;column-gap:28px}
+}
