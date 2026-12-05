@@ -150,11 +150,3 @@ footer.site a { color: #fff; }
 .plan .mo{display:none}
 #per-m:checked~.plans .mo{display:block}#per-m:checked~.plans .yr{display:none}
 .plan .tag{display:block;font-size:.85rem;font-weight:700;color:var(--muted);margin-top:2px}
-
-.photo figure{margin:0}
-.photo img{display:block;width:100%;height:auto;border-radius:18px;aspect-ratio:auto}
-.photo figcaption{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-top:10px}
-.photo figcaption span{font-weight:800;font-size:1.15rem}
-.photo figcaption small{color:var(--muted);font-size:.75rem;white-space:nowrap}
-@media(min-width:900px){.photo img{max-height:520px;object-fit:cover}}
-@media(max-width:600px){.photo figcaption{flex-direction:column;gap:2px}}

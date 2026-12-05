@@ -14,8 +14,6 @@ KEY = B.KEYCOL  # Fa..Mi (7 boja)
 N = {
  'fr': dict(
   badge=('Télécharger dans', 'l’App Store'), badge_aria='Télécharger dans l’App Store',
-  photo_t='Apprendre ensemble, dès 4 ans.',
-  photo_alt='Une maman et son enfant jouent du piano ensemble',
   trust_h='Pensé pour les enfants',
   trust=['Sans publicité', 'Sans discussion', 'Espace parents', 'Données privées'],
   how_h='Comment ça marche',
@@ -28,8 +26,6 @@ N = {
   nav_aria='Menu'),
  'en': dict(
   badge=('Download on the', 'App Store'), badge_aria='Download on the App Store',
-  photo_t='Learning together, from age 4.',
-  photo_alt='A mother and her child playing the piano together',
   trust_h='Made for children',
   trust=['No ads', 'No chat', 'Parent area', 'Private data'],
   how_h='How it works',
@@ -42,8 +38,6 @@ N = {
   nav_aria='Menu'),
  'sr': dict(
   badge=('Preuzmi u', 'App Store-u'), badge_aria='Preuzmi u App Store-u',
-  photo_t='Učimo zajedno, od 4. godine.',
-  photo_alt='Mama i dete zajedno sviraju klavir',
   trust_h='Pravljeno za decu',
   trust=['Bez reklama', 'Bez dopisivanja', 'Roditeljski deo', 'Privatni podaci'],
   how_h='Kako radi',
@@ -100,8 +94,6 @@ def v2rel(frm, to):
 
 def page(lang):
     t, n = T[lang], N[lang]
-    IMG = 'img/' if lang == 'fr' else '../img/'
-    PW, PH = 928, 886
     up = '../' if lang == 'fr' else '../../'      # do korena repoa
     css = 'v2.css' if lang == 'fr' else '../v2.css'
     a = up + 'assets/'
@@ -197,7 +189,6 @@ def page(lang):
 </div>
 </div>
 <main id="main">
-<section class="sec photo"><div class="wrap"><figure><picture><source srcset="{IMG}ensemble.webp" type="image/webp"><img src="{IMG}ensemble.jpg" width="{PW}" height="{PH}" alt="{E(n['photo_alt'])}" loading="lazy"></picture><figcaption><span>{E(n['photo_t'])}</span><small>Photo : Paige Cody / Unsplash</small></figcaption></figure></div></section>
 <section class="sec trust"><div class="wrap"><h2>{E(n['trust_h'])}</h2><ul class="cols4">{trust}</ul></div></section>
 <section class="sec how"><div class="wrap"><h2>{E(n['how_h'])}</h2><ol class="cols3">{how}</ol></div></section>
 <section class="sec inside"><div class="wrap"><h2>{E(t['feat_h'])}</h2><ul class="cards">{cards}</ul></div></section>
