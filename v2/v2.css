@@ -1,0 +1,136 @@
+/* Piano Luna v2 (pregled). Nunito je lokalni fajl (OFL), bez spoljnih zahteva. */
+@font-face { font-family: "Nunito"; font-weight: 200 1000; font-display: swap;
+  src: url("fonts/nunito-latin-ext-wght-normal.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Nunito"; font-weight: 200 1000; font-display: swap;
+  src: url("fonts/nunito-latin-wght-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+
+:root {
+  --night: #1d1240;
+  --paper: #fffdf8;
+  --band: #f6f2ea;
+  --ink: #231c3b;
+  --muted: #655f78;
+  --line: #e6e0d4;
+  --link: #5b36c4;
+  --font: "Nunito", ui-rounded, "SF Pro Rounded", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 400 17px/1.6 var(--font); }
+img, svg { max-width: 100%; }
+a { color: var(--link); }
+a:focus-visible { outline: 3px solid #ffc93c; outline-offset: 3px; border-radius: 6px; }
+.wrap { width: 100%; max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+h1, h2, h3 { margin: 0; line-height: 1.15; text-wrap: balance; }
+p { margin: 0; }
+.skip { position: absolute; left: -9999px; top: 8px; background: #fff; color: var(--ink); padding: 8px 14px; border-radius: 8px; font-weight: 800; z-index: 10; }
+.skip:focus { left: 8px; }
+
+/* Gore: noćno nebo */
+.hero { background: var(--night); color: #fff; padding-bottom: 56px; position: relative; z-index: 1; }
+.top { display: flex; align-items: center; gap: 8px 22px; padding-top: 16px; padding-bottom: 8px; }
+.brand { display: flex; align-items: center; gap: 9px; color: #fff; text-decoration: none; font-weight: 800; font-size: 1.1rem; margin-right: auto; }
+.brand img { border-radius: 8px; }
+.top nav { display: none; gap: 22px; font-size: .95rem; }
+.top nav a { color: rgba(255,255,255,.78); text-decoration: none; }
+.top nav a:hover { color: #fff; text-decoration: underline; text-underline-offset: 4px; }
+.langs { display: flex; gap: 4px; }
+.langs a { padding: 4px 9px; border: 1px solid rgba(255,255,255,.28); border-radius: 8px; color: rgba(255,255,255,.85); text-decoration: none; font-weight: 700; font-size: .8rem; }
+.langs a[aria-current] { background: #fff; color: var(--night); border-color: #fff; }
+
+.hero-in { padding-top: 28px; }
+.titlerow { display: flex; align-items: center; gap: 14px; }
+.luna { display: block; width: 58px; height: auto; flex: none; }
+.hero h1 { font-size: clamp(1.75rem, 7.4vw, 2.9rem); font-weight: 900; letter-spacing: -.01em; }
+.sub { margin-top: 18px; color: rgba(255,255,255,.8); max-width: 33em; }
+.cta { margin-top: 24px; }
+.priceline { margin-top: 16px; font-weight: 700; font-size: .95rem; max-width: 30em; }
+.priceline span { font-weight: 400; color: rgba(255,255,255,.72); }
+
+/* Dugme: crno, u stilu Apple bedža (bez logotipa) */
+.badge { display: inline-flex; flex-direction: column; justify-content: center; min-width: 184px; height: 52px; padding: 0 22px; background: #000; color: #fff; text-decoration: none; border: 1px solid #a6a6a6; border-radius: 10px; line-height: 1.05; }
+.badge .b1 { font-size: .7rem; font-weight: 600; letter-spacing: .01em; }
+.badge .b2 { font-size: 1.4rem; font-weight: 700; letter-spacing: -.01em; }
+.hero .badge:focus-visible { outline-color: #fff; }
+
+/* iPhone okvir (CSS), na ivici neba i svetle strane */
+.device { margin: 34px auto -100px; width: min(100%, 440px); position: relative; }
+.frame { position: relative; background: #0a0814; padding: 9px; border-radius: 34px; box-shadow: 0 0 0 1.5px #4a4466, 0 18px 40px rgba(10,6,30,.35); }
+.frame::before { content: ""; position: absolute; left: 14px; top: 50%; width: 9px; height: 52px; margin-top: -26px; background: #000; border-radius: 6px; z-index: 2; }
+.frame::after { content: ""; position: absolute; right: -4px; top: 22%; width: 3px; height: 14%; background: #4a4466; border-radius: 0 3px 3px 0; }
+.frame img { display: block; width: 100%; height: auto; border-radius: 26px; }
+
+/* Odeljci */
+.sec { padding: 64px 0 8px; }
+.hero + main .sec:first-child { padding-top: 104px; }
+.sec h2 { font-size: clamp(1.45rem, 5.4vw, 2rem); font-weight: 900; margin-bottom: 26px; }
+ul, ol { margin: 0; padding: 0; list-style: none; }
+h3 { font-size: 1.05rem; font-weight: 800; }
+
+.cols4 { display: grid; gap: 14px; }
+.trust li { border: 1px solid var(--line); border-radius: 14px; padding: 20px; background: #fff; position: relative; }
+.trust li::before { content: ""; position: absolute; left: 20px; top: -1px; width: 26px; height: 3px; background: var(--c); border-radius: 0 0 3px 3px; }
+.trust svg { display: block; margin-bottom: 12px; color: var(--ink); }
+.trust p { margin-top: 6px; color: var(--muted); font-size: .95rem; line-height: 1.5; }
+
+.cols3 { display: grid; gap: 28px; counter-reset: s; }
+.how .vis { color: #8d87a3; margin-bottom: 14px; max-width: 190px; }
+.how .vis svg { display: block; width: 100%; height: auto; }
+.how .num { display: block; font-size: .8rem; font-weight: 800; color: var(--muted); letter-spacing: .08em; margin-bottom: 4px; }
+.how p { margin-top: 6px; color: var(--muted); max-width: 22em; }
+
+.cards { display: grid; gap: 16px; align-items: start; }
+.cards li { border: 1px solid var(--line); border-radius: 14px; background: #fff; overflow: hidden; border-top: 3px solid var(--c); }
+.cards li img { display: block; width: 100%; height: auto; border-bottom: 1px solid var(--line); background: var(--night); }
+.cards .in { padding: 18px 20px 20px; }
+.cards p { margin-top: 6px; color: var(--muted); font-size: .95rem; line-height: 1.5; }
+
+.price { background: var(--band); margin-top: 64px; padding-bottom: 56px; }
+.plans { display: grid; gap: 14px; }
+.plan { background: #fff; border: 1px solid var(--line); border-top: 3px solid var(--c); border-radius: 14px; padding: 22px 22px 24px; }
+.plan .p { margin: 10px 0 12px; font-size: 1.9rem; font-weight: 900; line-height: 1.1; }
+.plan .p small { font-size: .9rem; font-weight: 600; color: var(--muted); }
+.plan p { color: var(--muted); font-size: .95rem; line-height: 1.5; }
+.free { margin-top: 18px; color: var(--muted); font-size: .95rem; line-height: 1.5; }
+.free strong { color: var(--ink); }
+.note { margin-top: 12px; color: var(--muted); font-size: .92rem; line-height: 1.5; }
+.note strong { color: var(--ink); }
+.cancel { margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--line); font-size: .95rem; line-height: 1.5; }
+.cta-b { margin-top: 28px; }
+.price .badge { background: #000; }
+
+.small { padding-top: 40px; }
+.small p { color: var(--muted); font-size: .92rem; max-width: 42em; margin-bottom: 8px; }
+
+footer.site { margin-top: 56px; background: var(--night); color: rgba(255,255,255,.75); padding: 30px 0 44px; font-size: .88rem; line-height: 1.55; }
+footer.site p { margin-bottom: 8px; }
+footer.site nav { display: flex; flex-wrap: wrap; gap: 6px 22px; margin-bottom: 14px; }
+footer.site a { color: #fff; }
+
+@media (min-width: 640px) {
+  .cols4 { grid-template-columns: 1fr 1fr; }
+  .cards { grid-template-columns: 1fr 1fr; }
+  .plans { grid-template-columns: 1fr 1fr; gap: 18px; }
+}
+@media (min-width: 880px) {
+  body { font-size: 18px; }
+  .wrap { padding: 0 32px; }
+  .top nav { display: flex; }
+  .hero-in { display: grid; grid-template-columns: 1fr 1.05fr; gap: 56px; align-items: center; padding-top: 56px; }
+  .luna { width: 76px; }
+  .hero h1 { font-size: 3rem; }
+  .hero { padding-bottom: 72px; }
+  .device { margin: 0; width: 100%; }
+
+  .hero + main .sec:first-child { padding-top: 88px; }
+  .cols4 { grid-template-columns: repeat(4, 1fr); }
+  .cols3 { grid-template-columns: repeat(3, 1fr); gap: 40px; }
+  .cards { grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .sec { padding-top: 88px; }
+  .price { margin-top: 88px; }
+}
+
+.hero::before { content: ""; position: absolute; inset: 0; background: url("../assets/stars.svg") repeat; opacity: .55; pointer-events: none; }
+.hero > * { position: relative; }
