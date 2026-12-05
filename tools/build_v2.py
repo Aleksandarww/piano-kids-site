@@ -2,7 +2,7 @@
 """Pravi PREGLED sajta v2 u podfolderu v2/ (v2/, v2/en/, v2/sr/). Ne dira postojeće stranice ni sitemap.
 Tekst, cene i pravni podaci dolaze iz tools/build.py (T). Pokretanje iz korena repoa: python3 tools/build_v2.py
 """
-import html, os, sys
+import html, math, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import build as B
 
@@ -15,49 +15,43 @@ N = {
  'fr': dict(
   badge=('Télécharger dans', 'l’App Store'), badge_aria='Télécharger dans l’App Store',
   trust_h='Pensé pour les enfants',
-  trust=[('Sans publicité', 'Aucune publicité, nulle part dans l’application.'),
-         ('Pas de discussion avec des inconnus', 'Aucun compte, aucun contact avec d’autres utilisateurs.'),
-         ('Espace parents verrouillé', 'Réglages et abonnement derrière un appui de 3 secondes.'),
-         ('Données chez personne', 'Aucune donnée collectée : la progression reste sur l’appareil.')],
+  trust=['Sans publicité', 'Sans discussion', 'Espace parents', 'Données privées'],
   how_h='Comment ça marche',
-  how=[('La touche s’allume', 'Sur le clavier, la touche à jouer brille.'),
-       ('L’enfant appuie', 'Un appui, et la note sonne. Le doigt à utiliser est indiqué.'),
-       ('L’aide diminue', 'Peu à peu, les touches s’éteignent, jusqu’à la lecture des notes.')],
+  how=[('La touche s’allume', 'Elle brille sur le clavier.'), ('On appuie', 'La note sonne, le doigt est indiqué.'), ('L’aide diminue', 'Jusqu’à lire les notes.')],
+  sub_s='Pour iPhone et iPad. La touche à jouer s’allume : on appuie. Dès 4 ans avec un parent, et pour les adultes.',
+  blocks=[('Apprendre', '20 leçons, la maison des notes et 24 niveaux de doigts : une touche à la fois.'), ('Jouer', '17 chansons à 5 niveaux, et 10 niveaux de constellations à allumer.'), ('À deux', 'Le duo en 10 niveaux : l’un joue, l’autre répète.')],
+  free_s='Gratuit pour toujours : leçons 1 à 9, 4 chansons et les premiers niveaux de chaque activité.', trial_s='7 jours d’essai sur l’annuel, renouvellement automatique, résiliable à tout moment.', cancel_l='Comment résilier ?', fine='Ce site n’utilise ni cookies, ni outil de mesure d’audience. Piano Luna est une initiation ludique ; elle ne remplace pas un professeur de piano.',
   free_k='Gratuit', plan_trial='7 jours d’essai gratuit sur les formules annuelles',
   device_alt='Piano Luna sur un iPhone',
   nav_aria='Menu'),
  'en': dict(
   badge=('Download on the', 'App Store'), badge_aria='Download on the App Store',
   trust_h='Made for children',
-  trust=[('No ads', 'No advertising, anywhere in the app.'),
-         ('No talking to strangers', 'No account, no contact with other users.'),
-         ('Parents area locked', 'Settings and subscription sit behind a 3-second press.'),
-         ('Data goes nowhere', 'No data collected: progress stays on the device.')],
+  trust=['No ads', 'No chat', 'Parent area', 'Private data'],
   how_h='How it works',
-  how=[('The key lights up', 'On the keyboard, the key to play glows.'),
-       ('The child presses it', 'One press and the note sounds. The finger to use is shown.'),
-       ('The help fades', 'Little by little the keys go dark, until you read the notes.')],
+  how=[('The key lights up', 'It glows on the keyboard.'), ('Press it', 'The note sounds, the finger is shown.'), ('The help fades', 'Until you read the notes.')],
+  sub_s='For iPhone and iPad. The key to play lights up: you press it. From age 4 with a parent, and for adults.',
+  blocks=[('Learn', '20 lessons, the Note House and 24 finger levels: one key at a time.'), ('Play', '17 songs with 5 levels each, and 10 constellation levels to light up.'), ('Together', 'A 10-level duet: one plays, the other repeats.')],
+  free_s='Free forever: lessons 1 to 9, 4 songs and the first levels of every activity.', trial_s='7-day trial on the annual plan, automatic renewal, cancel any time.', cancel_l='How to cancel?', fine='This website uses no cookies and no analytics. Piano Luna is a playful introduction; it does not replace a piano teacher.',
   free_k='Free', plan_trial='7 days free trial on the annual plans',
   device_alt='Piano Luna on an iPhone',
   nav_aria='Menu'),
  'sr': dict(
   badge=('Preuzmi u', 'App Store-u'), badge_aria='Preuzmi u App Store-u',
   trust_h='Pravljeno za decu',
-  trust=[('Bez reklama', 'Nema reklama nigde u aplikaciji.'),
-         ('Bez razgovora sa nepoznatima', 'Nema naloga ni kontakta sa drugim korisnicima.'),
-         ('Deo za roditelje je zaključan', 'Podešavanja i pretplata iza pritiska od 3 sekunde.'),
-         ('Podaci ne idu nikome', 'Podaci se ne prikupljaju: napredak ostaje na uređaju.')],
+  trust=['Bez reklama', 'Bez dopisivanja', 'Roditeljski deo', 'Privatni podaci'],
   how_h='Kako radi',
-  how=[('Dirka zasvetli', 'Na klavijaturi svetli dirka koju treba odsvirati.'),
-       ('Dete pritisne', 'Jedan pritisak i nota zazvuči. Pokazan je prst kojim se svira.'),
-       ('Pomoć se smanjuje', 'Polako se dirke gase, sve do čitanja nota.')],
+  how=[('Dirka zasvetli', 'Sija na klavijaturi.'), ('Pritisneš', 'Nota zazvuči, prst je pokazan.'), ('Pomoć se smanjuje', 'Sve do čitanja nota.')],
+  sub_s='Za iPhone i iPad. Dirka koju treba odsvirati zasvetli: pritisneš je. Od 4 godine uz roditelja i za odrasle.',
+  blocks=[('Učenje', '20 lekcija, Kuća nota i 24 nivoa za prste: jedna po jedna dirka.'), ('Igra', '17 pesmica sa po 5 nivoa i 10 nivoa sazvežđa koja se pale.'), ('Udvoje', 'Duo sa 10 nivoa: jedan svira, drugi ponavlja.')],
+  free_s='Besplatno zauvek: lekcije 1 do 9, 4 pesmice i prvi nivoi svake aktivnosti.', trial_s='7 dana probe na godišnjem paketu, automatsko obnavljanje, otkazivanje bilo kada.', cancel_l='Kako otkazati?', fine='Ovaj sajt ne koristi kolačiće ni analitiku. Piano Luna je zabavan uvod u sviranje; ne zamenjuje učitelja klavira.',
   free_k='Besplatno', plan_trial='7 dana besplatno na godišnjim paketima',
   device_alt='Piano Luna na iPhone-u',
   nav_aria='Meni'),
 }
 # kartice "Šta je unutra": indeksi u T[lang]['feat'] i snimak ekrana (None = bez slike)
 # feat redosled: 0 Kuća nota, 1 Lekcije, 2 Pesme, 3 Sazvežđa, 4 Prsti, 5 Duo
-CARDS = [(1, '03', 4), (2, None, 5), (0, None, 1), (4, None, 6), (3, None, 2), (5, '05', 0)]  # (feat idx, shot, boja)
+_OLD = [(1, '03', 4), (2, None, 5), (0, None, 1), (4, None, 6), (3, None, 2), (5, '05', 0)]  # (feat idx, shot, boja)
 
 ICONS = {
  'ads': '<circle cx="16" cy="16" r="11"/><path d="M8.5 23.5l15-15"/>',
@@ -112,36 +106,50 @@ def page(lang):
     nav = ''.join(f'<a href="{pth(lang, s)}">{E(x)}</a>' for s, x in t['nav'])
     badge = (f'<a class="badge" href="{APP_URL}" aria-label="{E(n["badge_aria"])}">'
              f'<span class="b1">{E(n["badge"][0])}</span><span class="b2">{E(n["badge"][1])}</span></a>')
-    trust = ''
-    for i, ((h, p), ic) in enumerate(zip(n['trust'], ('ads', 'strangers', 'lock', 'data'))):
-        trust += (f'<li style="--c:{KEY[[0, 4, 5, 3][i]]}"><svg viewBox="0 0 32 32" width="32" height="32" fill="none" stroke="currentColor" '
-                  f'stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{ICONS[ic]}</svg>'
-                  f'<h3>{E(h)}</h3><p>{E(p)}</p></li>')
-    how = ''.join(f'<li style="--c:{KEY[[0, 5, 4][i]]}"><div class="vis">{STEP_SVG[i].replace("{c}", KEY[[0, 5, 4][i]])}</div>'
-                  f'<span class="num">{i + 1}</span><h3>{E(h)}</h3><p>{E(p)}</p></li>' for i, (h, p) in enumerate(n['how']))
+    trust = ''.join(
+        f'<li><svg viewBox="0 0 32 32" width="30" height="30" fill="none" stroke="currentColor" '
+        f'stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{ICONS[ic]}</svg>'
+        f'<h3>{E(h)}</h3></li>' for h, ic in zip(n['trust'], ('ads', 'strangers', 'lock', 'data')))
+    how = ''.join(f'<li><div class="vis">{STEP_SVG[i].replace("{c}", KEY[[0, 5, 4][i]])}</div>'
+                  f'<h3>{E(h)}</h3><p>{E(p)}</p></li>' for i, (h, p) in enumerate(n['how']))
+    # tri bloka: (snimak ili None, indeks alt teksta u t['shots'])
     cards = ''
-    for fi, sh, ci in CARDS:
-        h, p = t['feat'][fi]
+    for (h, p), (sh, ai) in zip(n['blocks'], (('03', 1), (None, 0), ('05', 2))):
         img = (shot(sh) + ' loading="lazy"></picture>') if sh else ''
-        cls = ' class="has-img"' if sh else ''
-        cards += f'<li{cls} style="--c:{KEY[ci]}">{img}<div class="in"><h3>{E(h)}</h3><p>{E(p)}</p></div></li>'
-    PER = {'fr': ('Par an', 'Par mois', 'par an', 'par mois', '7 jours d’essai gratuit', 'Sans engagement, résiliable chaque mois'),
-           'en': ('Yearly', 'Monthly', 'per year', 'per month', '7 days free trial', 'No commitment, cancel any month'),
-           'sr': ('Godišnje', 'Mesečno', 'godišnje', 'mesečno', '7 dana besplatno', 'Bez obaveze, otkazuje se svakog meseca')}[lang]
-    AMT = (('27,99 €', '2,99 €'), ('34,99 €', '4,99 €'))
+        cards += (f'<li class="{"has-img" if sh else "no-img"}">{img}<div class="in"><h3>{E(h)}</h3><p>{E(p)}</p></div></li>')
+    # cene: sve se računa u kodu (godišnje/12 na 2 decimale; ušteda zaokružena NADOLE na ceo procenat)
+    PLAN_EUR = ((27.99, 2.99), (34.99, 4.99))
+    def eur(x):
+        v = f'{x:.2f}'
+        return f'€{v}' if lang == 'en' else v.replace('.', ',') + ' €'
+    PER = {'fr': dict(y='Par an', m='Par mois', mo='/ mois', billed='{p} facturés une fois par an', save='−{s} % par rapport au mensuel',
+                      trial='7 jours d’essai gratuit', nocommit='Sans engagement', best='Le plus complet'),
+           'en': dict(y='Yearly', m='Monthly', mo='/ mo', billed='{p} billed once a year', save='−{s} % compared with monthly',
+                      trial='7 days free trial', nocommit='No commitment', best='Most complete'),
+           'sr': dict(y='Godišnje', m='Mesečno', mo='/ mes.', billed='{p} naplaćuje se jednom godišnje', save='−{s} % u odnosu na mesečno',
+                      trial='7 dana besplatno', nocommit='Bez obaveze', best='Najpotpuniji')}[lang]
     plans = ''
-    for (name, _, price, desc), ci, (yr, mo) in zip(t['plans'][1:], (2, 0), AMT):
-        plans += (f'<div class="plan" style="--c:{KEY[ci]}"><h3>{E(name)}</h3>'
-                  f'<div class="p yr">{yr} <small>{E(PER[2])}</small><span class="tag">{E(PER[4])}</span></div>'
-                  f'<div class="p mo">{mo} <small>{E(PER[3])}</small><span class="tag">{E(PER[5])}</span></div>'
+    saves = []
+    for i, ((name, _, price, desc), (yr, mo)) in enumerate(zip(t['plans'][1:], PLAN_EUR)):
+        sv = math.floor((1 - yr / (mo * 12)) * 100)
+        saves.append(sv)
+        best = i == 1
+        plans += (f'<div class="plan{" best" if best else ""}">' + (f'<span class="ribbon">{E(PER["best"])}</span>' if best else '') +
+                  f'<h3>{E(name)}</h3>'
+                  f'<div class="yr"><div class="p">{eur(round(yr / 12, 2))} <small>{E(PER["mo"])}</small>'
+                  f'<span class="save">{E(PER["save"].format(s=sv))}</span></div>'
+                  f'<span class="tag">{E(PER["billed"].format(p=eur(yr)))} · {E(PER["trial"])}</span></div>'
+                  f'<div class="mo"><div class="p">{eur(mo)} <small>{E(PER["mo"])}</small></div>'
+                  f'<span class="tag">{E(PER["nocommit"])}</span></div>'
                   f'<p>{E(desc)}</p></div>')
     plans = (f'<input type="radio" name="per" id="per-y" class="per-in" checked>'
              f'<input type="radio" name="per" id="per-m" class="per-in">'
-             f'<div class="per" role="group"><label for="per-y">{E(PER[0])}</label><label for="per-m">{E(PER[1])}</label></div>'
+             f'<div class="per" role="group"><label for="per-y">{E(PER["y"])} <em>−{max(saves)} %</em></label><label for="per-m">{E(PER["m"])}</label></div>'
              f'<div class="plans">{plans}</div>')
-    free = t['plans'][0]
-    plan_free = f'<p class="free"><strong>{E(free[0])}, {E(free[1])}.</strong> {E(free[3])}</p>'
-    respect = ''.join(f'<p>{E(x)}</p>' for x in t['respect'][1:])
+    print(lang, 'ušteda', saves, [round(y / 12, 2) for y, _ in PLAN_EUR])
+    plan_free = f'<p class="free">{E(n["free_s"])}</p>'
+    trial = f'<p class="note">{E(n["trial_s"])} <a href="{pth(lang, "faq")}#subscription">{E(n["cancel_l"])}</a></p>'
+    fine = f'<p>{E(n["fine"])}</p>'
     links = ''.join(f'<a href="{pth(lang, s)}">{E(x)}</a>' for s, x in t['more_links'])
     fnav = ''.join(f'<a href="{pth(lang, s)}">{E(x)}</a>' for s, x in t['foot_nav'])
     luna = (f'<picture><source srcset="{a}luna-hello.webp" type="image/webp"><img class="luna" src="{a}luna-hello.png" '
@@ -173,7 +181,7 @@ def page(lang):
 <div class="wrap hero-in">
 <div class="txt">
 <div class="titlerow">{luna}<h1>{E(t['h1'])}</h1></div>
-<p class="sub">{E(t['sub'])}</p>
+<p class="sub">{E(n['sub_s'])}</p>
 <div class="cta">{badge}</div>
 <p class="priceline">{t['priceline']}</p>
 </div>
@@ -187,16 +195,15 @@ def page(lang):
 <section class="sec price" id="prix"><div class="wrap"><h2>{E(t['price_h'])}</h2>
 {plans}
 {plan_free}
-<p class="note">{t['price_note']}</p>
-<p class="cancel"><strong>{E(t['cancel_b'])}.</strong> {E(t['cancel'])}</p>
+{trial}
 <div class="cta cta-b">{badge}</div>
 </div></section>
-<section class="sec small"><div class="wrap">{respect}</div></section>
+<section class="sec small"><div class="wrap">{fine}</div></section>
 </main>
 <footer class="site"><div class="wrap">
 <nav aria-label="Piano Luna">{fnav}</nav>
 <p>{E(t['legal'])}</p>
-<p>{E(t['host'])} {E(t['nocookie'])}</p>
+<p>{E(t['host'])}</p>
 <p>© 2026 TopArtParis · <a href="mailto:{EMAIL}">{EMAIL}</a></p>
 </div></footer>
 </body>
