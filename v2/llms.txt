@@ -19,24 +19,24 @@
 
 ## Pages
 
-- [Accueil (français)](https://aleksandarww.github.io/piano-kids-site/) · [English](https://aleksandarww.github.io/piano-kids-site/en/) · [Srpski](https://aleksandarww.github.io/piano-kids-site/sr/)
-- [Questions fréquentes](https://aleksandarww.github.io/piano-kids-site/faq/)
-- [Confidentialité et mentions légales](https://aleksandarww.github.io/piano-kids-site/privacy/)
-- [Assistance](https://aleksandarww.github.io/piano-kids-site/support/)
+- [Accueil (français)](https://pianoluna.app/) · [English](https://pianoluna.app/en/) · [Srpski](https://pianoluna.app/sr/)
+- [Questions fréquentes](https://pianoluna.app/faq/)
+- [Confidentialité et mentions légales](https://pianoluna.app/privacy/)
+- [Assistance](https://pianoluna.app/support/)
 
 ## Guides
 
-- [Apprendre le piano à un enfant](https://aleksandarww.github.io/piano-kids-site/piano-enfant/) : Conseils simples pour apprendre le piano à un enfant : séances courtes, une touche à la fois, doigts puis notes, rôle du parent. Avec ou sans Piano Luna.
-- [Commencer le piano à 4 ans](https://aleksandarww.github.io/piano-kids-site/piano-enfant-4-ans/) : Commencer le piano à 4 ans avec un parent : durée des séances, façon de s’y prendre, ce qu’on peut attendre et ce qu’il vaut mieux ne pas exiger.
-- [Piano pour débutants, adultes compris](https://aleksandarww.github.io/piano-kids-site/piano-debutant/) : Apprendre le piano en débutant à tout âge : un plan simple en quatre étapes, des séances courtes, et comment Piano Luna accompagne aussi les adultes.
-- [Jouer à deux, parent et enfant](https://aleksandarww.github.io/piano-kids-site/piano-parent-enfant/) : Jouer du piano à deux, parent et enfant : jeu d’écho, rôles, difficulté croissante et conseils pour garder le plaisir. Avec le duo de Piano Luna.
-- [Apprendre les notes : portée et clé de sol](https://aleksandarww.github.io/piano-kids-site/apprendre-les-notes/) : Comprendre la portée, la clé de sol, les notes sur les lignes et entre les lignes, et la durée des notes. Un guide simple pour débutants et enfants.
-- [Application de piano sans publicité](https://aleksandarww.github.io/piano-kids-site/application-piano-sans-publicite/) : Ce que signifient « sans publicité, sans compte, sans Internet » pour Piano Luna : aucune donnée collectée, achats confirmés par Apple, espace parents protégé.
-- [Piano Luna est-elle gratuite ?](https://aleksandarww.github.io/piano-kids-site/application-piano-gratuite/) : Piano Luna est gratuite pour commencer : leçons 1 à 9, 4 chansons et les premiers niveaux de chaque activité. Ce que l’abonnement ajoute, sans pression.
+- [Apprendre le piano à un enfant](https://pianoluna.app/piano-enfant/) : Conseils simples pour apprendre le piano à un enfant : séances courtes, une touche à la fois, doigts puis notes, rôle du parent. Avec ou sans Piano Luna.
+- [Commencer le piano à 4 ans](https://pianoluna.app/piano-enfant-4-ans/) : Commencer le piano à 4 ans avec un parent : durée des séances, façon de s’y prendre, ce qu’on peut attendre et ce qu’il vaut mieux ne pas exiger.
+- [Piano pour débutants, adultes compris](https://pianoluna.app/piano-debutant/) : Apprendre le piano en débutant à tout âge : un plan simple en quatre étapes, des séances courtes, et comment Piano Luna accompagne aussi les adultes.
+- [Jouer à deux, parent et enfant](https://pianoluna.app/piano-parent-enfant/) : Jouer du piano à deux, parent et enfant : jeu d’écho, rôles, difficulté croissante et conseils pour garder le plaisir. Avec le duo de Piano Luna.
+- [Apprendre les notes : portée et clé de sol](https://pianoluna.app/apprendre-les-notes/) : Comprendre la portée, la clé de sol, les notes sur les lignes et entre les lignes, et la durée des notes. Un guide simple pour débutants et enfants.
+- [Application de piano sans publicité](https://pianoluna.app/application-piano-sans-publicite/) : Ce que signifient « sans publicité, sans compte, sans Internet » pour Piano Luna : aucune donnée collectée, achats confirmés par Apple, espace parents protégé.
+- [Piano Luna est-elle gratuite ?](https://pianoluna.app/application-piano-gratuite/) : Piano Luna est gratuite pour commencer : leçons 1 à 9, 4 chansons et les premiers niveaux de chaque activité. Ce que l’abonnement ajoute, sans pression.
 
 ## Contact
 
-- Assistance : contact@topartparis.com (https://aleksandarww.github.io/piano-kids-site/support/)
+- Assistance : contact@topartparis.com (https://pianoluna.app/support/)
 - Éditeur : TopArtParis, micro-entreprise, Levallois-Perret, France.
 
 Piano Luna est une initiation ludique ; elle ne remplace pas un professeur de piano.

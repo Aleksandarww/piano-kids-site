@@ -8,7 +8,7 @@ import build as B
 import v2_guides as G
 
 # ====== JEDNA PROMENLJIVA ZA ADRESU SAJTA: zameniti ovde kad domen pianoluna.app bude kupljen ======
-BASE_URL = 'https://aleksandarww.github.io/piano-kids-site'
+BASE_URL = 'https://pianoluna.app'
 # v2 je pregled: dok vlasnik ne kaže "objavi", stranice imaju noindex. Pri objavi: NOINDEX = False i ponovo pokrenuti.
 NOINDEX = True
 DATE = '2026-12-05'
@@ -461,6 +461,18 @@ def main():
         d = os.path.join(B.ROOT, 'v2', g['slug'])
         os.makedirs(d, exist_ok=True)
         open(os.path.join(d, 'index.html'), 'w', encoding='utf-8').write(guide_page(g))
+    # v2 je GLAVNI sajt: iste stranice i na korenu (/, /en/, /sr/, /<vodič>/).
+    # <base href> = folder u v2/, pa sve relativne putanje (css, slike, faq, privacy) rade isto.
+    # build.py (v1) pravi stare početne stranice; build_v2.py se pokreće POSLE njega i prepisuje ih.
+    def root_copy(rel_dir, html):
+        base = '/v2/' + (rel_dir + '/' if rel_dir else '')
+        d = os.path.join(B.ROOT, rel_dir) if rel_dir else B.ROOT
+        os.makedirs(d, exist_ok=True)
+        open(os.path.join(d, 'index.html'), 'w', encoding='utf-8').write(html.replace('<head>', f'<head>\n<base href="{base}">', 1))
+    for lang in B.LANGS:
+        root_copy(B.DIR[lang], page(lang))
+    for g in G.GUIDES:
+        root_copy(g['slug'], guide_page(g))
     open(os.path.join(B.ROOT, 'v2', 'llms.txt'), 'w', encoding='utf-8').write(llms())
     open(os.path.join(B.ROOT, 'v2', 'sitemap.xml'), 'w', encoding='utf-8').write(sitemap())
     print('ok v2')
