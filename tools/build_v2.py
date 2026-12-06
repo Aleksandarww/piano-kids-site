@@ -109,7 +109,7 @@ FAQ = {
 }
 
 ORG = {'@type': 'Organization', '@id': BASE_URL + '/#organization', 'name': 'Piano Luna',
-       'email': B.EMAIL, 'address': {'@type': 'PostalAddress', 'addressLocality': 'Levallois-Perret', 'addressCountry': 'FR'}}
+       'email': B.EMAIL, 'address': {'@type': 'PostalAddress', 'addressCountry': 'FR'}}
 
 
 def canon(lang):
