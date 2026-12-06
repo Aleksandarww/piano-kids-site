@@ -69,7 +69,7 @@ T = {
   more_links=[('faq', 'Questions fréquentes'), ('support', 'Écrire à l’assistance'), ('privacy', 'Confidentialité et mentions légales')],
   nav=[('faq', 'FAQ'), ('support', 'Assistance'), ('privacy', 'Confidentialité')],
   foot_nav=[('faq', 'Questions fréquentes'), ('support', 'Assistance'), ('privacy', 'Confidentialité et mentions légales')],
-  legal='TopArtParis – Micro-entreprise, France. TVA non applicable, article 293 B du CGI.',
+  legal='Piano Luna, France. TVA non applicable, article 293 B du CGI.',
   host='Hébergeur : GitHub Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis.',
   nocookie='Pas de cookies, pas de mesure d’audience.',
   faq_title='Piano Luna : questions fréquentes',
@@ -92,7 +92,7 @@ T = {
   priv_title='Piano Luna : confidentialité et mentions légales',
   priv_desc='Piano Luna ne collecte aucune donnée. Politique de confidentialité et mentions légales.',
   legal_h='Mentions légales',
-  legal_p=['Éditeur : TopArtParis (Aleksandar Topalovic), micro-entreprise, SIRET 883 025 702 00027, 71 Rue Jules Guesde, 92300 Levallois-Perret, France. TVA non applicable, article 293 B du CGI. Contact : {email}',
+  legal_p=['Éditeur : Piano Luna, édité par Aleksandar Topalovic (entrepreneur individuel), SIRET 883 025 702 00027, 71 Rue Jules Guesde, 92300 Levallois-Perret, France. TVA non applicable, article 293 B du CGI. Contact : {email}',
            'Hébergeur du site : GitHub Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis.'],
   other_langs='Autres langues',
   skip='Aller au contenu',
@@ -133,7 +133,7 @@ T = {
   more_links=[('faq', 'Frequently asked questions'), ('support', 'Write to support'), ('privacy', 'Privacy and legal notice')],
   nav=[('faq', 'FAQ'), ('support', 'Support'), ('privacy', 'Privacy')],
   foot_nav=[('faq', 'FAQ'), ('support', 'Support'), ('privacy', 'Privacy and legal notice')],
-  legal='TopArtParis – Micro-entreprise, France. VAT not applicable, article 293 B of the French tax code (CGI).',
+  legal='Piano Luna, France. VAT not applicable, article 293 B of the French tax code (CGI).',
   host='Host: GitHub Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA.',
   nocookie='No cookies, no analytics.',
   faq_title='Piano Luna: frequently asked questions',
@@ -156,7 +156,7 @@ T = {
   priv_title='Piano Luna: privacy and legal notice',
   priv_desc='Piano Luna collects no data. Privacy policy and legal notice.',
   legal_h='Legal notice',
-  legal_p=['Publisher: TopArtParis (Aleksandar Topalovic), micro-entreprise, SIRET 883 025 702 00027, 71 Rue Jules Guesde, 92300 Levallois-Perret, France. VAT not applicable, article 293 B of the French tax code (CGI). Contact: {email}',
+  legal_p=['Publisher: Piano Luna, published by Aleksandar Topalovic (sole proprietor), SIRET 883 025 702 00027, 71 Rue Jules Guesde, 92300 Levallois-Perret, France. VAT not applicable, article 293 B of the French tax code (CGI). Contact: {email}',
            'Website host: GitHub Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA.'],
   other_langs='Other languages',
   skip='Skip to content',
@@ -197,7 +197,7 @@ T = {
   more_links=[('faq', 'Česta pitanja'), ('support', 'Pišite podršci'), ('privacy', 'Privatnost i pravne napomene')],
   nav=[('faq', 'Česta pitanja'), ('support', 'Podrška'), ('privacy', 'Privatnost')],
   foot_nav=[('faq', 'Česta pitanja'), ('support', 'Podrška'), ('privacy', 'Privatnost i pravne napomene')],
-  legal='TopArtParis – Micro-entreprise, Francuska. PDV se ne obračunava, član 293 B francuskog poreskog zakonika (CGI).',
+  legal='Piano Luna, Francuska. PDV se ne obračunava, član 293 B francuskog poreskog zakonika (CGI).',
   host='Hosting: GitHub Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, SAD.',
   nocookie='Bez kolačića, bez analitike.',
   faq_title='Piano Luna: česta pitanja',
@@ -220,7 +220,7 @@ T = {
   priv_title='Piano Luna: privatnost i pravne napomene',
   priv_desc='Piano Luna ne prikuplja nikakve podatke. Politika privatnosti i pravne napomene.',
   legal_h='Pravne napomene (mentions légales)',
-  legal_p=['Izdavač: TopArtParis (Aleksandar Topalovic), micro-entreprise, SIRET 883 025 702 00027, 71 Rue Jules Guesde, 92300 Levallois-Perret, Francuska. PDV se ne obračunava, član 293 B francuskog poreskog zakonika (CGI). Kontakt: {email}',
+  legal_p=['Izdavač: Piano Luna, izdaje Aleksandar Topalovic (preduzetnik), SIRET 883 025 702 00027, 71 Rue Jules Guesde, 92300 Levallois-Perret, Francuska. PDV se ne obračunava, član 293 B francuskog poreskog zakonika (CGI). Kontakt: {email}',
            'Hosting sajta: GitHub Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, SAD.'],
   other_langs='Drugi jezici',
   skip='Idi na sadržaj',
@@ -335,7 +335,7 @@ def footer(lang, slug):
 <nav aria-label="Piano Luna">{nav}</nav>
 <p>{E(t['legal'])}</p>
 <p>{E(t['host'])} {E(t['nocookie'])}</p>
-<p>© 2026 TopArtParis · <a href="mailto:{EMAIL}">{EMAIL}</a></p>
+<p>© 2026 Piano Luna · <a href="mailto:{EMAIL}">{EMAIL}</a></p>
 </div></footer>
 </body>
 </html>
@@ -365,7 +365,7 @@ def jsonld(lang):
                    'description': {'fr': 'Gratuit ; abonnements intégrés : 27,99 € ou 34,99 € par an.',
                                    'en': 'Free; in-app subscriptions: €27.99 or €34.99 a year.',
                                    'sr': 'Besplatno; pretplate u aplikaciji: 27,99 € ili 34,99 € godišnje.'}[lang]},
-        'publisher': {'@type': 'Organization', 'name': 'TopArtParis'},
+        'publisher': {'@type': 'Organization', 'name': 'Piano Luna'},
     }
     return '<script type="application/ld+json">' + json.dumps(data, ensure_ascii=False) + '</script>\n'
 

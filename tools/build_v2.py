@@ -108,7 +108,7 @@ FAQ = {
  ],
 }
 
-ORG = {'@type': 'Organization', '@id': BASE_URL + '/#organization', 'name': 'TopArtParis',
+ORG = {'@type': 'Organization', '@id': BASE_URL + '/#organization', 'name': 'Piano Luna',
        'email': B.EMAIL, 'address': {'@type': 'PostalAddress', 'addressLocality': 'Levallois-Perret', 'addressCountry': 'FR'}}
 
 
@@ -239,7 +239,7 @@ def guide_page(g):
 <nav aria-label="Piano Luna">{fnav}</nav>
 <p>{E(t['legal'])}</p>
 <p>{E(t['host'])}</p>
-<p>© 2026 TopArtParis · <a href="mailto:{EMAIL}">{EMAIL}</a></p>
+<p>© 2026 Piano Luna · <a href="mailto:{EMAIL}">{EMAIL}</a></p>
 </div></footer>
 </body>
 </html>
@@ -264,7 +264,7 @@ def llms():
          '## Guides', '']
     L += [f'- [{x["short"]}]({pl(x["slug"])}) : {x["desc"]}' for x in G.GUIDES]
     L += ['', '## Contact', '', f'- Assistance : {B.EMAIL} ({BASE_URL}/support/)',
-          '- Éditeur : TopArtParis, micro-entreprise, Levallois-Perret, France.', '',
+          '- Éditeur : Piano Luna, France.', '',
           'Piano Luna est une initiation ludique ; elle ne remplace pas un professeur de piano.', '']
     return '\n'.join(L)
 
@@ -445,7 +445,7 @@ def page(lang):
 <nav aria-label="Piano Luna">{fnav}</nav>
 <p>{E(t['legal'])}</p>
 <p>{E(t['host'])}</p>
-<p>© 2026 TopArtParis · <a href="mailto:{EMAIL}">{EMAIL}</a></p>
+<p>© 2026 Piano Luna · <a href="mailto:{EMAIL}">{EMAIL}</a></p>
 </div></footer>
 </body>
 </html>
