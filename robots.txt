@@ -25,4 +25,4 @@ Allow: /
 User-agent: *
 Allow: /
 
-Sitemap: https://aleksandarww.github.io/piano-kids-site/sitemap.xml
+Sitemap: https://pianoluna.app/sitemap.xml
