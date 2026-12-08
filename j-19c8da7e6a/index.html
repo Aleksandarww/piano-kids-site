@@ -88,12 +88,20 @@ button:disabled{cursor:default}
 <script>
 'use strict';
 /* English with Jessie — card "3" beta. Everything stays on this device (IndexedDB). No network calls. */
-const VERSION = 'beta 0.8';
+const VERSION = 'beta 0.9';
+/* Animal photos other than the dog: CC0, WordPress Photo Directory (wordpress.org/photos). Loaded from its image server; the emoji is the fallback. */
+const PW = 'https://pd.w.org/';
+const NOIMG = {};
 const GROUPS = [{ id: 'numbers', title: 'Numbers' }, { id: 'colours', title: 'Colours' }, { id: 'animals', title: 'Animals' }];
 const CARDS = [].concat(
   ['One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten'].map((w, i) => ({ id: 'numbers-' + String(i + 1).padStart(2, '0'), group: 'numbers', digit: String(i + 1), word: w, path: 'Numbers / ' + (i + 1), slug: w.toLowerCase() })),
   [['Red', '#D93A32'], ['Blue', '#2F6FD0'], ['Yellow', '#F4C71E'], ['Green', '#2E9B57'], ['Orange', '#EE8A1D'], ['Pink', '#F08BB4'], ['Purple', '#7B4FB5'], ['Brown', '#7A4E2D'], ['Black', '#1E1E1E'], ['White', '#FFFFFF']].map(([w, c]) => ({ id: 'colours-' + w.toLowerCase(), group: 'colours', color: c, word: w, path: 'Colours / ' + w, slug: w.toLowerCase() })),
-  [['Dog', 'dog.jpg', ''], ['Cat', '', '\u{1F431}'], ['Bird', '', '\u{1F426}'], ['Fish', '', '\u{1F41F}'], ['Horse', '', '\u{1F434}'], ['Cow', '', '\u{1F42E}'], ['Pig', '', '\u{1F437}'], ['Sheep', '', '\u{1F411}'], ['Rabbit', '', '\u{1F430}'], ['Duck', '', '\u{1F986}']].map(([w, img, e]) => ({ id: 'animals-' + w.toLowerCase(), group: 'animals', img: img || null, emoji: e || null, word: w, path: 'Animals / ' + w, slug: w.toLowerCase() })),
+  [['Dog', 'dog.jpg', ''],
+    ['Cat', PW + '2025/08/64668a74940a25758.25612887-768x512.jpg', '\u{1F431}'], ['Bird', PW + '2025/08/67568a4cb7aa513d4.52663954-768x512.jpg', '\u{1F426}'],
+    ['Fish', PW + '2026/02/903699238bb7e9b10.31797682-768x576.jpeg', '\u{1F41F}'], ['Horse', PW + '2024/10/656670007871b6e85.06741687-768x432.jpg', '\u{1F434}'],
+    ['Cow', PW + '2022/02/302620e9231367a27.49942830-768x512.jpeg', '\u{1F42E}'], ['Pig', PW + '2026/08/9706a8328d3bf44d0.56219221-768x512.jpg', '\u{1F437}'],
+    ['Sheep', PW + '2026/12/9946b0f992fd41e35.09560539-768x1024.jpg', '\u{1F411}'], ['Rabbit', PW + '2026/11/5586afa0bcca56f04.62714613-768x1024.jpeg', '\u{1F430}'],
+    ['Duck', PW + '2024/08/67366b502277ce356.99477126-768x512.jpg', '\u{1F986}']].map(([w, img, e]) => ({ id: 'animals-' + w.toLowerCase(), group: 'animals', img: img || null, emoji: e || null, word: w, path: 'Animals / ' + w, slug: w.toLowerCase() })),
 );
 let CARD = CARDS[2];
 const CFG = { maxMs: 8000, waitMs: 5000, endSilenceMs: 800, padMs: 150, frameMs: 20, minTakes: 2, maxTakes: 3, betweenMs: 900, adultMs: 5 * 60 * 1000, pinTries: 5, pinLockMs: 30000, micWaitMs: 45000 };
@@ -359,9 +367,9 @@ function h(html) { $app.innerHTML = html; }
 function topBar(title, back) {
   return `<div class="top">${back ? `<button class="ib" data-a="back" aria-label="Back">${I.back}</button>` : `<span class="ib" aria-hidden="true"></span>`}<div class="ttl">${esc(title)}</div><button class="ib" data-a="adult" aria-label="Adult settings">${I.gear}</button></div>`;
 }
-function visual(c) { return c.img ? `<img class="pic" src="${esc(c.img)}" alt="" draggable="false">` : c.color ? `<div class="swatch" style="background:${esc(c.color)}"></div>` : c.emoji ? `<div class="emoji" aria-hidden="true">${c.emoji}</div>` : `<div class="digit">${esc(c.digit)}</div>`; }
+function visual(c) { return (c.img && !NOIMG[c.id]) ? `<img class="pic" src="${esc(c.img)}" alt="" draggable="false" referrerpolicy="no-referrer" data-card="${esc(c.id)}">` : c.color ? `<div class="swatch" style="background:${esc(c.color)}"></div>` : c.emoji ? `<div class="emoji" aria-hidden="true">${c.emoji}</div>` : `<div class="digit">${esc(c.digit)}</div>`; }
 function headBlock() { return visual(CARD) + `<div class="word">${esc(CARD.word)}</div>`; }
-function thumb(c) { return c.img ? `<img src="${esc(c.img)}" alt="" draggable="false">` : c.color ? `<span class="dot" style="background:${esc(c.color)}"></span>` : c.emoji ? `<span class="em" aria-hidden="true">${c.emoji}</span>` : esc(c.digit); }
+function thumb(c) { return (c.img && !NOIMG[c.id]) ? `<img src="${esc(c.img)}" alt="" draggable="false" loading="lazy" referrerpolicy="no-referrer" data-card="${esc(c.id)}">` : c.color ? `<span class="dot" style="background:${esc(c.color)}"></span>` : c.emoji ? `<span class="em" aria-hidden="true">${c.emoji}</span>` : esc(c.digit); }
 function render() {
   let out = '';
   if (S.view === 'home' && S.busy !== 'jessie' && S.busy !== 'elena') {
@@ -417,7 +425,8 @@ function render() {
       ${S.note ? `<div class="sub" role="status">${esc(S.note)}</div>` : ''}
       ${onCard() ? `<button class="wide danger" data-a="askDelRef" ${S.ref ? '' : 'disabled style="opacity:.4"'}>Delete Jessie’s voice for “${esc(CARD.word)}”</button>` : ''}
       <button class="wide danger" data-a="askDelAll">Delete everything on this device</button>
-      <button class="wide ghost" data-a="lock">Lock and close</button></div></div>`;
+      <button class="wide ghost" data-a="lock">Lock and close</button>
+      <div class="sub" style="font-size:12px">Animal photos (except Dog): CC0, WordPress Photo Directory</div></div></div>`;
   }
   h(out);
 }
@@ -636,6 +645,8 @@ $app.addEventListener('click', (ev) => {
   const el = ev.target.closest('[data-a]'); if (!el || el.disabled) return;
   act(el.dataset.a, el).catch((e) => { if (!S.ses) S.busy = null; setErr(e && (e.code || e.message)); render(); });
 });
+/* A photo that cannot load (offline, blocked) is replaced by the card's emoji. */
+document.addEventListener('error', (ev) => { const t = ev.target; if (!t || t.tagName !== 'IMG' || !t.dataset.card) return; const c = CARDS.find((x) => x.id === t.dataset.card); if (!c || !c.emoji || NOIMG[c.id]) return; NOIMG[c.id] = true; const el = document.createElement(t.classList.contains('pic') ? 'div' : 'span'); el.className = t.classList.contains('pic') ? 'emoji' : 'em'; el.setAttribute('aria-hidden', 'true'); el.textContent = c.emoji; t.replaceWith(el); }, true);
 document.addEventListener('visibilitychange', () => { if (document.hidden) stopPlayback(); });
 (async function init() {
   render();
@@ -644,7 +655,7 @@ document.addEventListener('visibilitychange', () => { if (document.hidden) stopP
   try { if (window.speechSynthesis) speechSynthesis.getVoices(); } catch (e) { /* ignore */ }
   try { if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {}); } catch (e) { /* ignore */ }
   render();
-  window.__ewj = { S, DB, CFG, AU, CARDS, GROUPS, card: () => CARD, analyze, goodReference, encodeWav, decodeWav, ready: true };
+  window.__ewj = { S, DB, CFG, AU, CARDS, GROUPS, NOIMG, card: () => CARD, analyze, goodReference, encodeWav, decodeWav, ready: true };
 })();
 </script>
 </body>
