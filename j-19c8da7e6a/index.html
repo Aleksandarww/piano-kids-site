@@ -88,7 +88,7 @@ button:disabled{cursor:default}
 <script>
 'use strict';
 /* English with Jessie — card "3" beta. Everything stays on this device (IndexedDB). No network calls. */
-const VERSION = 'beta 0.11';
+const VERSION = 'beta 0.12';
 const NOPIN = true;
 const ADMIN = '0261e16727c900aa3339337e5d352a7635bfc291d82dcf26b93560db54ef58fe';
 /* Animal photos other than the dog: CC0, WordPress Photo Directory (wordpress.org/photos). Loaded from its image server; the emoji is the fallback. */
@@ -235,6 +235,7 @@ function goodReference(m) { return m.ok && m.speechMs <= 4000 && m.snrDb >= 12 &
 
 /* ---------- audio: context, playback, recording ---------- */
 const AU = { ctx: null, src: null, token: 0, done: null };
+const DIAG = { rec: '', play: '', an: '' };
 function getCtx() {
   if (!AU.ctx) { const C = window.AudioContext || window.webkitAudioContext; if (!C) throw new Error('no_audio'); AU.ctx = new C(); }
   return AU.ctx;
@@ -248,7 +249,9 @@ async function playSamples(samples, sr) {
   stopPlayback();
   const my = AU.token;
   audioSession('playback');
-  const c = await wakeAudio();
+  let c = await wakeAudio();
+  if (c.state !== 'running') { try { const pr = c.close(); if (pr && pr.catch) pr.catch(() => {}); } catch (e) { /* ignore */ } AU.ctx = null; c = await wakeAudio(); }
+  DIAG.play = c.state;
   if (my !== AU.token) return false;
   let peak = 0; for (let i = 0; i < samples.length; i++) { const v = Math.abs(samples[i]); if (v > peak) peak = v; }
   const buf = c.createBuffer(1, Math.max(1, samples.length), sr);
@@ -282,12 +285,15 @@ function speakWord(text) {
   });
 }
 const WORKLET = `class EwjCap extends AudioWorkletProcessor{constructor(){super();this.b=new Float32Array(2048);this.n=0;this.s=false;this.port.onmessage=()=>{this.s=true;};}process(i){if(this.s)return false;const c=i[0]&&i[0][0];if(c){for(let k=0;k<c.length;k++){this.b[this.n++]=c[k];if(this.n===2048){this.port.postMessage(this.b.slice(0));this.n=0;}}}return true;}}registerProcessor('ewj-cap',EwjCap);`;
-let workletReady = null;
 /* Opens the microphone and returns a session that delivers raw samples. */
 async function openMic() {
   if (!window.isSecureContext || !navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { const e = new Error('unsupported'); e.code = 'unsupported'; throw e; }
   audioSession('play-and-record');
-  const c = await wakeAudio();
+  /* A new audio context for every microphone session: on iOS a context that has already played or recorded can deliver silence the second time. */
+  const C = window.AudioContext || window.webkitAudioContext; if (!C) { const e = new Error('audio'); e.code = 'audio'; throw e; }
+  const c = new C(); try { const pr = c.resume(); if (pr && pr.catch) pr.catch(() => {}); } catch (e) { /* ignore */ }
+  const dropCtx = () => { try { const pr = c.close(); if (pr && pr.catch) pr.catch(() => {}); } catch (e) { /* ignore */ } };
+  let workletReady = null;
   let stream;
   try {
     const want = navigator.mediaDevices.getUserMedia({ audio: { channelCount: 1, echoCancellation: false, noiseSuppression: true, autoGainControl: true }, video: false });
@@ -296,12 +302,12 @@ async function openMic() {
     try { stream = await Promise.race([want, limit]); }
     finally { clearTimeout(timer); if (late) want.then((st) => st.getTracks().forEach((t) => t.stop())).catch(() => {}); }
   }
-  catch (err) { audioSession('playback'); const e = new Error('mic'); e.code = (err && (err.name === 'NotAllowedError' || err.name === 'SecurityError')) ? 'denied' : (err && err.name === 'TimeoutError') ? 'slow' : 'nomic'; throw e; }
-  const killStream = () => { stream.getTracks().forEach((t) => { try { t.stop(); } catch (e) { /* ignore */ } }); audioSession('playback'); };
+  catch (err) { dropCtx(); audioSession('playback'); const e = new Error('mic'); e.code = (err && (err.name === 'NotAllowedError' || err.name === 'SecurityError')) ? 'denied' : (err && err.name === 'TimeoutError') ? 'slow' : 'nomic'; throw e; }
+  const killStream = () => { stream.getTracks().forEach((t) => { try { t.stop(); } catch (e) { /* ignore */ } }); dropCtx(); audioSession('playback'); };
   let src, mute, node = null;
-  const ses = { sampleRate: c.sampleRate, onChunk: null, closed: false, finish: null };
+  const ses = { sampleRate: c.sampleRate, onChunk: null, closed: false, finish: null, ctx: c, track: stream.getAudioTracks()[0] || null };
   try {
-  await wakeAudio();
+  if (c.state !== 'running') { try { await Promise.race([c.resume(), sleep(1500)]); } catch (e) { /* ignore */ } }
   src = c.createMediaStreamSource(stream); mute = c.createGain(); mute.gain.value = 0;
   if (c.audioWorklet && window.AudioWorkletNode) {
     try {
@@ -331,19 +337,22 @@ async function openMic() {
 function recordTake(ses, onLevel) {
   return new Promise((res) => {
     const sr = ses.sampleRate, chunks = [];
-    let total = 0, floor = 0.004, started = false, speechRun = 0, silentMs = 0, elapsed = 0, finished = false;
+    let total = 0, floor = 0.004, started = false, speechRun = 0, silentMs = 0, elapsed = 0, finished = false, pk = 0, dead = 0;
     const finish = (why) => {
-      if (finished) return; finished = true; ses.onChunk = null; ses.finish = null; clearTimeout(guard);
+      if (finished) return; finished = true; ses.onChunk = null; ses.finish = null; clearTimeout(guard); clearTimeout(dead);
+      const tr = ses.track; DIAG.rec = `${why} n${chunks.length} pk${pk.toFixed(3)} ${ses.ctx ? ses.ctx.state : '?'} ${sr} ${tr ? (tr.muted ? 'muted' : 'live') + '/' + tr.readyState : 'notrack'}`;
       const all = new Float32Array(total); let o = 0; for (const ch of chunks) { all.set(ch, o); o += ch.length; }
       res({ samples: all, sampleRate: sr, stop: why });
     };
     let guard = 0;
     ses.finish = finish;
     guard = setTimeout(() => finish('timeout'), CFG.maxMs + 1500);
+    /* nothing at all from the microphone, or pure digital silence: the session is dead, not the speaker quiet */
+    dead = setTimeout(() => { if (total === 0 || pk === 0) finish('dead'); }, 2000);
     ses.onChunk = (ch) => {
       if (finished) return;
       chunks.push(ch); total += ch.length;
-      let s = 0; for (let i = 0; i < ch.length; i++) s += ch[i] * ch[i];
+      let s = 0; for (let i = 0; i < ch.length; i++) { s += ch[i] * ch[i]; const v = ch[i] < 0 ? -ch[i] : ch[i]; if (v > pk) pk = v; }
       const rms = Math.sqrt(s / ch.length), ms = ch.length / sr * 1000;
       elapsed += ms;
       if (rms < floor) floor = Math.max(rms, 1e-4); else floor = Math.min(floor * 1.02, 0.05);
@@ -412,7 +421,7 @@ function render() {
        <button class="link" data-a="history">History</button>`;
   }
   if (S.err) out += `<div class="err" role="alert">${esc(S.err)}</div>`;
-  out += `<div class="foot">${VERSION} · saved on this device only</div>`;
+  out += `<div class="foot">${VERSION} · saved on this device only${DIAG.rec || DIAG.play ? `<br><span style="opacity:.55;font-size:10px">${esc('rec ' + DIAG.rec + ' | ' + DIAG.an + ' | play ' + DIAG.play)}</span>` : ''}</div>`;
   if (S.pin) {
     const p = S.pin, dots = [0, 1, 2, 3].map((i) => `<i class="${i < p.val.length ? 'f' : ''}"></i>`).join('');
     const keys = ['1', '2', '3', '4', '5', '6', '7', '8', '9', 'x', '0', '<'].map((k) => `<button data-a="key" data-k="${k}" aria-label="${k === 'x' ? 'Cancel' : k === '<' ? 'Delete' : k}">${k === 'x' ? '✕' : k === '<' ? '⌫' : k}</button>`).join('');
@@ -501,7 +510,8 @@ async function recJessie() {
       if (S.cancel) break;
       const raw = await recordTake(ses, pushLevel);
       if (S.cancel || raw.stop === 'abort') break;
-      const m = analyze(raw.samples, raw.sampleRate);
+      const m = analyze(raw.samples, raw.sampleRate); DIAG.an = m.reason + ' ' + m.speechMs + 'ms ' + m.levelDb + 'dB snr' + m.snrDb;
+      if (raw.stop === 'dead') break;
       if (goodReference(m)) good.push(m);
       if (good.length >= CFG.minTakes) break;
     }
@@ -523,12 +533,17 @@ async function recElena() {
   if (S.busy || S.pin || !S.ref) return;
   S.busy = 'opening';
   S.err = ''; S.msg = ''; stopPlayback();
-  let ses;
-  try { ses = await openMic(); } catch (e) { S.busy = null; setErr(e.code || e.message); render(); return; }
-  S.ses = ses; S.busy = 'elena'; S.levels = []; render();
-  let raw;
-  try { raw = await recordTake(ses, pushLevel); } finally { ses.close(); S.ses = null; S.busy = null; }
-  const m = analyze(raw.samples, raw.sampleRate);
+  wakeAudio().catch(() => {});
+  let ses, raw;
+  for (let tryNo = 1; tryNo <= 2; tryNo++) {
+    try { ses = await openMic(); } catch (e) { S.busy = null; setErr(e.code || e.message); render(); return; }
+    S.ses = ses; S.busy = 'elena'; S.levels = []; render();
+    let failed = true;
+    try { raw = await recordTake(ses, pushLevel); failed = false; } finally { ses.close(); S.ses = null; if (failed || raw.stop !== 'dead' || tryNo === 2) S.busy = null; }
+    if (raw.stop !== 'dead') break;
+    if (tryNo === 1) { S.busy = 'opening'; await sleep(300); }
+  }
+  const m = analyze(raw.samples, raw.sampleRate); DIAG.an = m.reason + ' ' + m.speechMs + 'ms ' + m.levelDb + 'dB';
   if (!m.ok) { S.view = 'card'; S.msg = 'Pas entendu. Réessaie\u00a0!'; render(); return; }
   const a = { card: CARD.id, who: 'elena', createdAt: Date.now(), sampleRate: m.sampleRate, wav: encodeWav(m.samples, m.sampleRate), speechMs: m.speechMs, snrDb: m.snrDb, feedback: null };
   try { a.id = await DB.addAttempt(a); } catch (e) { setErr('storage'); render(); return; }
