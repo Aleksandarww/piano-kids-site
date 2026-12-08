@@ -88,7 +88,8 @@ button:disabled{cursor:default}
 <script>
 'use strict';
 /* English with Jessie — card "3" beta. Everything stays on this device (IndexedDB). No network calls. */
-const VERSION = 'beta 0.10';
+const VERSION = 'beta 0.11';
+const NOPIN = true;
 const ADMIN = '0261e16727c900aa3339337e5d352a7635bfc291d82dcf26b93560db54ef58fe';
 /* Animal photos other than the dog: CC0, WordPress Photo Directory (wordpress.org/photos). Loaded from its image server; the emoji is the fallback. */
 const PW = 'https://pd.w.org/';
@@ -426,7 +427,7 @@ function render() {
       ${S.note ? `<div class="sub" role="status">${esc(S.note)}</div>` : ''}
       ${onCard() ? `<button class="wide danger" data-a="askDelRef" ${S.ref ? '' : 'disabled style="opacity:.4"'}>Delete Jessie’s voice for “${esc(CARD.word)}”</button>` : ''}
       <button class="wide danger" data-a="askDelAll">Delete everything on this device</button>
-      <button class="wide ghost" data-a="newPin">Change the PIN</button>
+      ${NOPIN ? '' : '<button class="wide ghost" data-a="newPin">Change the PIN</button>'}
       <button class="wide ghost" data-a="lock">Lock and close</button>
       <div class="sub" style="font-size:12px">Animal photos (except Dog): CC0, WordPress Photo Directory</div></div></div>`;
   }
@@ -448,6 +449,7 @@ async function reload() {
 /* ---------- flows ---------- */
 function askPin(fresh) {
   return new Promise(async (resolve) => {
+    if (NOPIN) { S.adultUntil = Date.now() + 1e12; resolve(true); return; }
     if (!fresh && Date.now() < S.adultUntil) { resolve(true); return; }
     let stored = null; try { stored = await DB.get('pin'); } catch (e) { setErr('storage'); render(); resolve(false); return; }
     if (S.pin) { resolve(false); return; }
