@@ -89,7 +89,7 @@ button:disabled{cursor:default}
 <script>
 'use strict';
 /* English with Jessie — card "3" beta. Everything stays on this device (IndexedDB). No network calls. */
-const VERSION = 'beta 0.17';
+const VERSION = 'beta 0.18';
 const NOPIN = true;
 const ADMIN = '0261e16727c900aa3339337e5d352a7635bfc291d82dcf26b93560db54ef58fe';
 /* Animal photos other than the dog: CC0, WordPress Photo Directory (wordpress.org/photos). Loaded from its image server; the emoji is the fallback. */
@@ -97,7 +97,7 @@ const PW = 'https://pd.w.org/';
 const NOIMG = {};
 const GROUPS = [{ id: 'numbers', title: 'Numbers' }, { id: 'colours', title: 'Colours' }, { id: 'animals', title: 'Animals' }];
 const CARDS = [].concat(
-  ['One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten'].map((w, i) => ({ id: 'numbers-' + String(i + 1).padStart(2, '0'), group: 'numbers', digit: String(i + 1), word: w, path: 'Numbers / ' + (i + 1), slug: w.toLowerCase() })),
+  ['One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten', 'Eleven', 'Twelve', 'Thirteen', 'Fourteen', 'Fifteen', 'Sixteen', 'Seventeen', 'Eighteen', 'Nineteen', 'Twenty'].map((w, i) => ({ id: 'numbers-' + String(i + 1).padStart(2, '0'), group: 'numbers', digit: String(i + 1), word: w, path: 'Numbers / ' + (i + 1), slug: w.toLowerCase() })),
   [['Red', '#D93A32'], ['Blue', '#2F6FD0'], ['Yellow', '#F4C71E'], ['Green', '#2E9B57'], ['Orange', '#EE8A1D'], ['Pink', '#F08BB4'], ['Purple', '#7B4FB5'], ['Brown', '#7A4E2D'], ['Black', '#1E1E1E'], ['White', '#FFFFFF']].map(([w, c]) => ({ id: 'colours-' + w.toLowerCase(), group: 'colours', color: c, word: w, path: 'Colours / ' + w, slug: w.toLowerCase() })),
   [['Dog', 'dog.jpg', ''],
     ['Cat', PW + '2025/08/64668a74940a25758.25612887-768x512.jpg', '\u{1F431}'], ['Bird', PW + '2025/08/67568a4cb7aa513d4.52663954-768x512.jpg', '\u{1F426}'],
@@ -754,10 +754,10 @@ async function act(a, el) {
     if (S.err || S.view !== 'result' || S.busy) { if (S.view === 'result' && !S.busy) render(); return; }
     const card = CARD;
     if (cur.feedback && cur.feedback.v === 'good') {
-      /* Good: a short bravo, then on to the next card */
+      /* Good: a short bravo, then back to the pictures of the group to pick the next one */
       S.bravo = true; render(); await sleep(1100);
       if (CARD !== card || S.view !== 'result' || S.busy || !S.bravo) return;
-      S.bravo = false; return act('next', null);
+      S.bravo = false; S.view = 'card'; return act('back', null);
     }
     if (cur.feedback && cur.feedback.v === 'more') { stopPlayback(); S.view = 'card'; S.playing = ''; S.msg = 'Encore une fois, Elena\u00a0!'; render(); return; }
     render(); return;
