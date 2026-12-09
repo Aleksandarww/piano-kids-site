@@ -89,7 +89,7 @@ button:disabled{cursor:default}
 <script>
 'use strict';
 /* English with Jessie — card "3" beta. Everything stays on this device (IndexedDB). No network calls. */
-const VERSION = 'beta 0.18';
+const VERSION = 'beta 0.19';
 const NOPIN = true;
 const ADMIN = '0261e16727c900aa3339337e5d352a7635bfc291d82dcf26b93560db54ef58fe';
 /* Animal photos other than the dog: CC0, WordPress Photo Directory (wordpress.org/photos). Loaded from its image server; the emoji is the fallback. */
@@ -450,9 +450,13 @@ function h(html) { $app.innerHTML = html; }
 function topBar(title, back) {
   return `<div class="top">${back ? `<button class="ib" data-a="back" aria-label="Back">${I.back}</button>` : `<span class="ib" aria-hidden="true"></span>`}<div class="ttl">${esc(title)}</div><button class="ib" data-a="adult" aria-label="Adult settings">${I.gear}</button></div>`;
 }
-function visual(c) { return (c.img && !NOIMG[c.id]) ? `<img class="pic" src="${esc(c.img)}" alt="" draggable="false" referrerpolicy="no-referrer" data-card="${esc(c.id)}">` : c.color ? `<div class="swatch" style="background:${esc(c.color)}"></div>` : c.emoji ? `<div class="emoji" aria-hidden="true">${c.emoji}</div>` : `<div class="digit">${esc(c.digit)}</div>`; }
+/* A family photo chosen on this device (kept only here) wins over the built-in picture. */
+const MYIMG = {};
+function pic(c) { return MYIMG[c.id] || ((c.img && !NOIMG[c.id]) ? c.img : ''); }
+async function loadMyImgs() { try { const ks = await DB.tx('kv', 'readonly', (st) => st.getAllKeys()); for (const k of ks || []) { if (typeof k === 'string' && k.indexOf('img:') === 0) { const v = await DB.get(k); if (v) MYIMG[k.slice(4)] = v; } } } catch (e) { /* ignore */ } }
+function visual(c) { return pic(c) ? `<img class="pic" src="${esc(pic(c))}" alt="" draggable="false" referrerpolicy="no-referrer" data-card="${esc(c.id)}">` : c.color ? `<div class="swatch" style="background:${esc(c.color)}"></div>` : c.emoji ? `<div class="emoji" aria-hidden="true">${c.emoji}</div>` : `<div class="digit">${esc(c.digit)}</div>`; }
 function headBlock() { return visual(CARD) + `<div class="word">${esc(CARD.word)}</div>`; }
-function thumb(c) { return (c.img && !NOIMG[c.id]) ? `<img src="${esc(c.img)}" alt="" draggable="false" loading="lazy" referrerpolicy="no-referrer" data-card="${esc(c.id)}">` : c.color ? `<span class="dot" style="background:${esc(c.color)}"></span>` : c.emoji ? `<span class="em" aria-hidden="true">${c.emoji}</span>` : esc(c.digit); }
+function thumb(c) { return pic(c) ? `<img src="${esc(pic(c))}" alt="" draggable="false" loading="lazy" referrerpolicy="no-referrer" data-card="${esc(c.id)}">` : c.color ? `<span class="dot" style="background:${esc(c.color)}"></span>` : c.emoji ? `<span class="em" aria-hidden="true">${c.emoji}</span>` : esc(c.digit); }
 function render() {
   let out = '';
   if (S.view === 'home' && S.busy !== 'jessie' && S.busy !== 'elena') {
@@ -507,6 +511,7 @@ function render() {
       <button class="wide ghost" data-a="export">Save a copy of all recordings</button>
       ${S.note ? `<div class="sub" role="status">${esc(S.note)}</div>` : ''}
       ${onCard() ? `<button class="wide danger" data-a="askDelRef" ${S.ref ? '' : 'disabled style="opacity:.4"'}>Delete Jessie’s voice for “${esc(CARD.word)}”</button>` : ''}
+      ${onCard() ? `<label class="wide ghost" style="display:flex;align-items:center;justify-content:center;cursor:pointer">Use my own photo for “${esc(CARD.word)}”<input type="file" accept="image/*" id="myimg" style="position:absolute;width:1px;height:1px;opacity:0"></label>${MYIMG[CARD.id] ? `<button class="wide ghost" data-a="delImg">Remove my photo</button>` : ''}` : ''}
       <button class="wide danger" data-a="askDelAll">Delete everything on this device</button>
       ${NOPIN ? '' : '<button class="wide ghost" data-a="newPin">Change the PIN</button>'}
       <button class="wide ghost" data-a="lock">Lock and close</button>
@@ -722,6 +727,7 @@ async function act(a, el) {
   if (S.confirm) return;
   if (S.panel && Date.now() >= S.adultUntil && (a === 'export' || a === 'askDelRef' || a === 'askDelAll' || a === 'recJessie' || a === 'newPin')) { S.panel = false; S.adultUntil = 0; S.msg = ''; S.note = ''; render(); return; }
   if (a === 'newPin') { if (S.busy || S.pin) return; const ok = await askPin(true); S.note = ok ? 'New PIN saved.' : ''; render(); return; }
+  if (a === 'delImg') { if (!onCard()) return; try { await DB.del('img:' + CARD.id); delete MYIMG[CARD.id]; S.note = 'Photo removed.'; } catch (e) { setErr('storage'); } render(); return; }
   if (a === 'lock') { S.panel = false; S.adultUntil = 0; S.note = ''; render(); return; }
   if (a === 'export') { if (S.panel) { try { await exportAll(); } catch (e) { S.note = 'Could not prepare the copy.'; } render(); } return; }
   if (a === 'askDelRef' && !onCard()) return;
@@ -766,6 +772,19 @@ async function act(a, el) {
   if (a === 'playLast') { if (S.last) { S.playing = 'elena'; render(); if (await playWav(S.last.wav)) { S.playing = ''; if (S.view === 'result' && !S.busy) render(); } } return; }
   if (a === 'playAttempt') { const it = S.attempts.find((x) => String(x.id) === el.dataset.id); if (it) await playWav(it.wav); return; }
 }
+$app.addEventListener('change', async (ev) => {
+  const t = ev.target; if (!t || t.id !== 'myimg' || !t.files || !t.files[0] || !onCard()) return;
+  const card = CARD, url = URL.createObjectURL(t.files[0]);
+  try {
+    const im = await new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = url; });
+    const side = Math.min(im.naturalWidth, im.naturalHeight), cv = document.createElement('canvas'); cv.width = cv.height = 720;
+    cv.getContext('2d').drawImage(im, (im.naturalWidth - side) / 2, (im.naturalHeight - side) / 2, side, side, 0, 0, 720, 720);
+    const data = cv.toDataURL('image/jpeg', 0.85);
+    await DB.set('img:' + card.id, data); MYIMG[card.id] = data; S.note = 'Photo saved on this device.';
+  } catch (e) { S.note = 'That photo could not be used.'; }
+  finally { URL.revokeObjectURL(url); }
+  render();
+});
 $app.addEventListener('click', (ev) => {
   const el = ev.target.closest('[data-a]'); if (!el || el.disabled) return;
   act(el.dataset.a, el).catch((e) => { if (!S.ses) S.busy = null; setErr(e && (e.code || e.message)); render(); });
@@ -775,6 +794,7 @@ document.addEventListener('error', (ev) => { const t = ev.target; if (!t || t.ta
 document.addEventListener('visibilitychange', () => { if (document.hidden) stopPlayback(); else checkUpdate(); });
 (async function init() {
   render();
+  await loadMyImgs();
   await reload();
   try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {}); } catch (e) { /* ignore */ }
   try { if (window.speechSynthesis) speechSynthesis.getVoices(); } catch (e) { /* ignore */ }
