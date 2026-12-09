@@ -89,12 +89,12 @@ button:disabled{cursor:default}
 <script>
 'use strict';
 /* English with Jessie — card "3" beta. Everything stays on this device (IndexedDB). No network calls. */
-const VERSION = 'beta 0.19';
+const VERSION = 'beta 0.20';
 const NOPIN = true;
 const ADMIN = '0261e16727c900aa3339337e5d352a7635bfc291d82dcf26b93560db54ef58fe';
 /* Animal photos other than the dog: CC0, WordPress Photo Directory (wordpress.org/photos). Loaded from its image server; the emoji is the fallback. */
 const PW = 'https://pd.w.org/';
-const NOIMG = {};
+const NOIMG = {}, NOVOICE = {};
 const GROUPS = [{ id: 'numbers', title: 'Numbers' }, { id: 'colours', title: 'Colours' }, { id: 'animals', title: 'Animals' }];
 const CARDS = [].concat(
   ['One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten', 'Eleven', 'Twelve', 'Thirteen', 'Fourteen', 'Fifteen', 'Sixteen', 'Seventeen', 'Eighteen', 'Nineteen', 'Twenty'].map((w, i) => ({ id: 'numbers-' + String(i + 1).padStart(2, '0'), group: 'numbers', digit: String(i + 1), word: w, path: 'Numbers / ' + (i + 1), slug: w.toLowerCase() })),
@@ -106,6 +106,10 @@ const CARDS = [].concat(
     ['Sheep', PW + '2026/12/9946b0f992fd41e35.09560539-768x1024.jpg', '\u{1F411}'], ['Rabbit', PW + '2026/11/5586afa0bcca56f04.62714613-768x1024.jpeg', '\u{1F430}'],
     ['Duck', PW + '2024/08/67366b502277ce356.99477126-768x512.jpg', '\u{1F986}']].map(([w, img, e]) => ({ id: 'animals-' + w.toLowerCase(), group: 'animals', img: img || null, emoji: e || null, word: w, path: 'Animals / ' + w, slug: w.toLowerCase() })),
 );
+/* Real human recordings of the words (speaker: Back ache, British English; Lingua Libre / Wikimedia Commons, CC BY-SA 4.0). Used until Jessie records her own. */
+const VOICE = {"one":"7/71","two":"f/f3","three":"9/99","four":"0/0b","five":"9/96","six":"f/fe","ten":"c/c4","seven":"c/cd","eight":"4/49","nine":"3/33","eleven":"6/6c","twelve":"2/26","thirteen":"e/ee","fourteen":"a/a1","fifteen":"c/cc","sixteen":"9/9c","seventeen":"e/e3","eighteen":"2/20","nineteen":"1/18","twenty":"1/1a","fish":"8/89","bird":"a/a5","dog":"6/6b","red":"8/81","green":"f/f6","yellow":"f/ff","black":"3/39","horse":"8/80","white":"3/3c","blue":"9/96","ORANGE":"0/06"};
+function voiceUrl(c) { const w = c.word.toLowerCase(), k = VOICE[w] ? w : VOICE[w.toUpperCase()] ? w.toUpperCase() : ''; return k ? 'https://upload.wikimedia.org/wikipedia/commons/' + VOICE[k] + '/LL-Q1860_%28eng%29-Back_ache-' + k + '.wav' : ''; }
+const VBUF = {};
 let CARD = CARDS[2];
 const CFG = { maxMs: 8000, waitMs: 5000, endSilenceMs: 800, padMs: 150, frameMs: 20, minTakes: 2, maxTakes: 3, betweenMs: 900, adultMs: 5 * 60 * 1000, pinTries: 5, pinLockMs: 30000, micWaitMs: 45000 };
 
@@ -490,7 +494,7 @@ function render() {
   } else {
     const has = !!S.ref;
     out += topBar(CARD.path, true) + headBlock() +
-      `<div class="col" style="margin-top:20px"><button class="round" style="width:96px;height:96px;background:${has ? 'var(--spk)' : 'var(--app)'}" data-a="listen" aria-label="Listen to the word">${I.spk(48)}</button><div class="sub">${has ? "Jessie’s voice" : 'App voice (until Jessie records)'}</div></div>` +
+      `<div class="col" style="margin-top:20px"><button class="round" style="width:96px;height:96px;background:${has ? 'var(--spk)' : 'var(--app)'}" data-a="listen" aria-label="Listen to the word">${I.spk(48)}</button><div class="sub">${has ? "Jessie’s voice" : (voiceUrl(CARD) && !NOVOICE[CARD.id] ? 'English voice (until Jessie records)' : 'App voice (until Jessie records)')}</div></div>` +
       (S.msg ? `<div class="msg" aria-live="polite">${esc(S.msg)}</div>` : '') +
       `<div class="mics"><div class="col"><div class="name">Jessie</div><button class="round" style="width:92px;height:92px;background:var(--jes)" data-a="recJessie" aria-label="Jessie, record your voice">${I.mic(44)}</button><div class="sub">${has ? 'Record again' : 'Say “' + esc(CARD.word) + '”'}</div></div>
        <div class="col ${has ? '' : 'dim'}"><div class="name">Elena</div><button class="round" style="width:92px;height:92px;background:var(--ele)" data-a="recElena" aria-label="Elena, record your voice" ${has ? '' : 'disabled'}>${I.mic(44)}</button><div class="sub">${has ? 'À toi !' : 'After Jessie'}</div></div></div>
@@ -515,7 +519,7 @@ function render() {
       <button class="wide danger" data-a="askDelAll">Delete everything on this device</button>
       ${NOPIN ? '' : '<button class="wide ghost" data-a="newPin">Change the PIN</button>'}
       <button class="wide ghost" data-a="lock">Lock and close</button>
-      <div class="sub" style="font-size:12px">Animal photos (except Dog): CC0, WordPress Photo Directory</div></div></div>`;
+      <div class="sub" style="font-size:12px">Animal photos (except Dog): CC0, WordPress Photo Directory<br>Word recordings: “Back ache”, Lingua Libre / Wikimedia Commons, CC BY-SA 4.0</div></div></div>`;
   }
   h(out);
 }
@@ -750,7 +754,24 @@ async function act(a, el) {
   if (a === 'group') { const g = GROUPS.find((x) => x.id === el.dataset.g); if (!g) return; stopPlayback(); S.group = g.id; await loadHas(); S.view = 'group'; S.msg = ''; render(); return; }
   if (a === 'open') { const c = CARDS[Number(el.dataset.i)]; if (!c || S.nav) return; S.nav = true; try { stopPlayback(); CARD = c; S.group = c.group; S.last = null; S.msg = ''; S.playing = ''; S.ref = null; S.attempts = []; await reload(); S.view = 'card'; } finally { S.nav = false; } render(); return; }
   if (a === 'history') { stopPlayback(); await reload(); S.view = 'history'; S.playing = ''; render(); return; }
-  if (a === 'listen') { if (S.ref) await playWav(S.ref.wav); else { const p = speakWord(CARD.word); wakeAudio().catch(() => {}); await p; } return; }
+  if (a === 'listen') {
+    if (S.ref) { await playWav(S.ref.wav); return; }
+    const card = CARD, url = voiceUrl(card);
+    wakeAudio().catch(() => {});
+    if (url && !NOVOICE[card.id]) {
+      try {
+        if (!VBUF[card.id]) {
+          const rs = await Promise.race([fetch(url), sleep(6000).then(() => { throw new Error('slow'); })]); if (!rs.ok) throw new Error('http');
+          const ab = await rs.arrayBuffer(), c = getCtx();
+          const buf = await new Promise((ok, no) => { try { const p = c.decodeAudioData(ab, ok, no); if (p && p.then) p.then(ok, no); } catch (e) { no(e); } });
+          VBUF[card.id] = { samples: new Float32Array(buf.getChannelData(0)), sr: buf.sampleRate };
+        }
+        if (CARD !== card || S.busy) return;
+        await playSamples(VBUF[card.id].samples, VBUF[card.id].sr); return;
+      } catch (e) { NOVOICE[card.id] = true; if (CARD !== card || S.busy) return; if (S.view === 'card' && !S.pin && !S.panel) render(); }
+    }
+    await speakWord(card.word); return;
+  }
   if (a === 'recElena') { await recElena(); return; }
   if (a === 'mark') {
     const v = el.dataset.v === 'good' ? 'good' : 'more', cur = S.last; if (!cur || !cur.id) return;
