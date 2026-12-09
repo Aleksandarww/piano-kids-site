@@ -89,7 +89,7 @@ button:disabled{cursor:default}
 <script>
 'use strict';
 /* English with Jessie — card "3" beta. Everything stays on this device (IndexedDB). No network calls. */
-const VERSION = 'v1 · 0.1';
+const VERSION = 'v1 · 0.2';
 const NOPIN = true;
 const ADMIN = '0261e16727c900aa3339337e5d352a7635bfc291d82dcf26b93560db54ef58fe';
 /* Animal photos other than the dog: CC0, WordPress Photo Directory (wordpress.org/photos). Loaded from its image server; the emoji is the fallback. */
@@ -467,6 +467,38 @@ function squareJpeg(file) {
     im.src = url;
   });
 }
+/* Photo for a new card: keep a working copy, let the adult slide the square, then crop and gently fix dull light. */
+function loadPhoto(file) {
+  return new Promise((ok, no) => {
+    const url = URL.createObjectURL(file), im = new Image();
+    im.onload = () => { try { const k = Math.min(1, 1600 / Math.max(im.naturalWidth, im.naturalHeight)), cv = document.createElement('canvas'); cv.width = Math.max(1, Math.round(im.naturalWidth * k)); cv.height = Math.max(1, Math.round(im.naturalHeight * k)); cv.getContext('2d').drawImage(im, 0, 0, cv.width, cv.height); ok({ src: cv.toDataURL('image/jpeg', 0.9), w: cv.width, h: cv.height }); } catch (e) { no(e); } finally { URL.revokeObjectURL(url); } };
+    im.onerror = () => { URL.revokeObjectURL(url); no(new Error('img')); };
+    im.src = url;
+  });
+}
+function cropPhoto(ad) {
+  return new Promise((ok, no) => {
+    const im = new Image();
+    im.onload = () => {
+      try {
+        const side = Math.min(im.naturalWidth, im.naturalHeight), sx = (im.naturalWidth - side) * (im.naturalWidth > im.naturalHeight ? ad.pos : 0.5), sy = (im.naturalHeight - side) * (im.naturalHeight >= im.naturalWidth ? ad.pos : 0.5);
+        const cv = document.createElement('canvas'); cv.width = cv.height = 720; const cx = cv.getContext('2d'); cx.drawImage(im, sx, sy, side, side, 0, 0, 720, 720);
+        try {
+          const d = cx.getImageData(0, 0, 720, 720), p = d.data, hist = new Uint32Array(256);
+          for (let i = 0; i < p.length; i += 4) hist[(p[i] * 77 + p[i + 1] * 150 + p[i + 2] * 29) >> 8]++;
+          const n = 720 * 720; let lo = 0, hi = 255, acc = 0;
+          for (let v = 0; v < 256; v++) { acc += hist[v]; if (acc > n * 0.005) { lo = v; break; } }
+          acc = 0; for (let v = 255; v >= 0; v--) { acc += hist[v]; if (acc > n * 0.005) { hi = v; break; } }
+          lo = Math.min(lo, 40); hi = Math.max(hi, 200);
+          if (hi - lo < 250 && hi > lo) { const g = Math.min(1.5, 255 / (hi - lo)); for (let i = 0; i < p.length; i += 4) { p[i] = (p[i] - lo) * g; p[i + 1] = (p[i + 1] - lo) * g; p[i + 2] = (p[i + 2] - lo) * g; } cx.putImageData(d, 0, 0); }
+        } catch (e) { /* keep the plain crop */ }
+        ok(cv.toDataURL('image/jpeg', 0.88));
+      } catch (e) { no(e); }
+    };
+    im.onerror = () => no(new Error('img'));
+    im.src = ad.src;
+  });
+}
 function mkCustom(m) { const g = GROUPS.find((x) => x.id === m.group) || GROUPS[GROUPS.length - 1]; return { id: m.id, group: g.id, word: m.word, emoji: '\u{2B50}', path: g.title + ' / ' + m.word, slug: m.word.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'card', custom: true }; }
 async function loadCustom() { try { const ks = await DB.tx('kv', 'readonly', (st) => st.getAllKeys()); for (const k of (ks || []).filter((x) => typeof x === 'string' && x.indexOf('card:') === 0).sort()) { const m = await DB.get(k); if (m && m.id && !CARDS.find((c) => c.id === m.id)) CARDS.push(mkCustom(m)); } } catch (e) { /* ignore */ } }
 function visual(c) { return pic(c) ? `<img class="pic" src="${esc(pic(c))}" alt="" draggable="false" referrerpolicy="no-referrer" data-card="${esc(c.id)}">` : c.color ? `<div class="swatch" style="background:${esc(c.color)}"></div>` : c.emoji ? `<div class="emoji" aria-hidden="true">${c.emoji}</div>` : `<div class="digit">${esc(c.digit)}</div>`; }
@@ -519,7 +551,8 @@ function render() {
     out += `<div class="ov" role="dialog" aria-modal="true" aria-label="Adult PIN"><div class="card"><h2>${esc(p.title)}</h2><div class="sub">${esc(p.note)}</div><div class="pd" id="pd">${dots}</div><div class="keys">${keys}</div></div></div>`;
   } else if (S.add) {
     out += `<div class="ov" role="dialog" aria-modal="true" aria-label="New card"><div class="card"><h2>New card</h2>
-      <label style="width:200px;height:200px;border-radius:24px;border:3px dashed var(--line);display:flex;align-items:center;justify-content:center;overflow:hidden;cursor:pointer;background:#fff;font-weight:800;color:var(--jes);text-align:center">${S.add.img ? `<img id="addprev" src="${esc(S.add.img)}" alt="" style="width:100%;height:100%;object-fit:cover">` : `<span id="addhint">\u{1F4F7}<br>Take a photo</span>`}<input type="file" accept="image/*" capture="environment" id="addimg" style="position:absolute;width:1px;height:1px;opacity:0"></label>
+      <label style="width:200px;height:200px;border-radius:24px;border:3px dashed var(--line);display:flex;align-items:center;justify-content:center;overflow:hidden;cursor:pointer;background:#fff;font-weight:800;color:var(--jes);text-align:center">${S.add.src ? `<img id="addprev" src="${esc(S.add.src)}" alt="" style="width:100%;height:100%;object-fit:cover;object-position:${S.add.w > S.add.h ? Math.round(S.add.pos * 100) + '% 50%' : '50% ' + Math.round(S.add.pos * 100) + '%'}">` : `<span id="addhint">\u{1F4F7}<br>Photo or album</span>`}<input type="file" accept="image/*" id="addimg" style="position:absolute;width:1px;height:1px;opacity:0"></label>
+      ${S.add.src && S.add.w !== S.add.h ? `<div style="display:flex;gap:10px;align-items:center"><button class="ib" data-a="addMove" data-d="-1" aria-label="Move the picture">${S.add.w > S.add.h ? '◀' : '▲'}</button><span class="sub">Move the picture</span><button class="ib" data-a="addMove" data-d="1" aria-label="Move the picture">${S.add.w > S.add.h ? '▶' : '▼'}</button></div>` : ''}
       <input id="addword" type="text" inputmode="text" autocapitalize="words" autocomplete="off" autocorrect="off" spellcheck="false" maxlength="24" placeholder="English word" value="${esc(S.add.word)}" style="align-self:stretch;min-height:56px;border-radius:18px;border:2px solid var(--line);font:inherit;font-size:22px;font-weight:800;text-align:center;padding:0 12px;background:#fff;color:inherit">
       ${S.add.note ? `<div class="sub" role="status">${esc(S.add.note)}</div>` : ''}
       <button class="wide" data-a="addSave">Save the card</button><button class="wide ghost" data-a="addCancel">Cancel</button></div></div>`;
@@ -756,17 +789,19 @@ async function act(a, el) {
   if (S.confirm) return;
   if (S.panel && Date.now() >= S.adultUntil && (a === 'export' || a === 'askDelRef' || a === 'askDelAll' || a === 'recJessie' || a === 'newPin')) { S.panel = false; S.adultUntil = 0; S.msg = ''; S.note = ''; render(); return; }
   if (a === 'newPin') { if (S.busy || S.pin) return; const ok = await askPin(true); S.note = ok ? 'New PIN saved.' : ''; render(); return; }
-  if (a === 'addCard') { if (S.busy || S.view !== 'group') return; S.add = { group: S.group, word: '', img: '', note: '' }; render(); return; }
+  if (a === 'addCard') { if (S.busy || S.view !== 'group') return; S.add = { group: S.group, word: '', src: '', w: 0, h: 0, pos: 0.5, note: '' }; render(); return; }
   if (a === 'addCancel') { S.add = null; render(); return; }
+  if (a === 'addMove') { const ad = S.add; if (!ad) return; const inp = document.getElementById('addword'); if (inp) ad.word = inp.value; ad.pos = Math.max(0, Math.min(1, ad.pos + 0.125 * Number(el.dataset.d))); render(); return; }
   if (a === 'addSave') {
     const ad = S.add; if (!ad) return;
     const inp = document.getElementById('addword'); ad.word = ((inp && inp.value) || '').replace(/\s+/g, ' ').trim();
-    if (!ad.img) { ad.note = 'Take a photo first.'; render(); return; }
+    if (!ad.src) { ad.note = 'Choose a photo first.'; render(); return; }
     if (!ad.word) { ad.note = 'Type the English word.'; render(); return; }
     ad.word = ad.word.charAt(0).toUpperCase() + ad.word.slice(1);
     const meta = { id: 'my-' + Date.now(), group: ad.group, word: ad.word };
-    try { await DB.set('img:' + meta.id, ad.img); await DB.set('card:' + meta.id, meta); } catch (e) { ad.note = 'Could not save on this device.'; render(); return; }
-    MYIMG[meta.id] = ad.img; CARDS.push(mkCustom(meta)); S.add = null; render(); return;
+    let img; try { img = await cropPhoto(ad); } catch (e) { ad.note = 'That photo could not be used.'; render(); return; }
+    try { await DB.set('img:' + meta.id, img); await DB.set('card:' + meta.id, meta); } catch (e) { ad.note = 'Could not save on this device.'; render(); return; }
+    MYIMG[meta.id] = img; CARDS.push(mkCustom(meta)); S.add = null; render(); return;
   }
   if (S.add) return;
   if (a === 'askDelCard') { if (!onCard() || !CARD.custom) return; S.confirm = { kind: 'card', title: 'Delete this card?', note: 'The card “' + CARD.word + '”, its photo and its recordings will be removed from this device. This cannot be undone.', yes: 'Delete the card' }; render(); return; }
@@ -836,7 +871,7 @@ $app.addEventListener('change', async (ev) => {
   const t0 = ev.target;
   if (t0 && t0.id === 'addimg' && S.add && t0.files && t0.files[0]) {
     const ad = S.add, inp = document.getElementById('addword'); if (inp) ad.word = inp.value;
-    try { ad.img = await squareJpeg(t0.files[0]); ad.note = ''; } catch (e) { ad.note = 'That photo could not be used.'; }
+    try { const ph = await loadPhoto(t0.files[0]); ad.src = ph.src; ad.w = ph.w; ad.h = ph.h; ad.pos = 0.5; ad.note = ''; } catch (e) { ad.note = 'That photo could not be used.'; }
     if (S.add === ad) render();
     return;
   }
