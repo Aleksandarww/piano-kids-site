@@ -1,0 +1,876 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Jessie">
+<meta name="theme-color" content="#FAF8F3">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23FAF8F3'/%3E%3Ctext x='32' y='47' font-size='44' font-weight='800' font-family='system-ui' text-anchor='middle' fill='%2328343B'%3E3%3C/text%3E%3C/svg%3E">
+<title>English with Jessie</title>
+<style>
+:root{--bg:#FAF8F3;--ink:#28343B;--muted:#566168;--jes:#4F7198;--ele:#9A6844;--spk:#3F6B52;--rec:#B84444;--ok:#2F6B4A;--line:#E3DED2;--app:#6B7780}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font-family:ui-rounded,"SF Pro Rounded",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-user-select:none;user-select:none;overscroll-behavior:none;touch-action:manipulation}
+button{font-family:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
+button:disabled{cursor:default}
+#app{min-height:100%;max-width:680px;margin:0 auto;display:flex;flex-direction:column;align-items:center;padding:calc(16px + env(safe-area-inset-top)) calc(28px + env(safe-area-inset-right)) calc(20px + env(safe-area-inset-bottom)) calc(28px + env(safe-area-inset-left))}
+.top{align-self:stretch;display:flex;align-items:center;min-height:48px}
+.top .ttl{flex:1;text-align:center;font-size:20px;font-weight:800}
+.ib{width:48px;height:48px;border:0;background:none;display:flex;align-items:center;justify-content:center;border-radius:50%}
+.digit{font-size:clamp(88px,24vh,220px);font-size:clamp(88px,24dvh,220px);font-weight:800;line-height:1;margin-top:4px}
+.pic{display:block;height:clamp(110px,28vh,260px);height:clamp(110px,28dvh,260px);aspect-ratio:1/1;object-fit:cover;border-radius:28px;margin-top:8px;background:#E9E4D8}
+.tiles{margin-top:24px;align-self:stretch;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:20px}
+.tiles.sm{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:18px}
+@media (min-width:600px){.tiles.sm{grid-template-columns:repeat(5,minmax(0,1fr))}}
+.tiles.sm .tile{font-size:clamp(48px,9vw,76px);border-radius:22px;position:relative}
+.tile .cap{position:absolute;left:0;right:0;bottom:8px;text-align:center;font-size:14px;font-weight:800;color:var(--muted);line-height:1}
+.tile .has{position:absolute;top:7px;right:7px;width:18px;height:18px;border-radius:50%;background:var(--spk);border:3px solid #fff}
+.tile .dot{width:56%;aspect-ratio:1/1;border-radius:50%;border:2px solid rgba(40,52,59,.18)}
+.tile .em{font-size:clamp(52px,10vw,84px);line-height:1}
+.gdots{display:flex;gap:8px}.gdots i{width:30px;height:30px;border-radius:50%}
+.gtitle{position:absolute;left:0;right:0;bottom:12px;text-align:center;font-size:18px;font-weight:800;color:var(--ink);line-height:1}
+.gtitle.on{left:50%;right:auto;transform:translateX(-50%);background:#fff;border-radius:999px;padding:7px 14px}
+.swatch{height:clamp(110px,26vh,240px);height:clamp(110px,26dvh,240px);aspect-ratio:1/1;border-radius:50%;margin-top:10px;border:3px solid rgba(40,52,59,.18)}
+.emoji{font-size:clamp(96px,22vh,200px);font-size:clamp(96px,22dvh,200px);line-height:1.15;margin-top:4px}
+.tile{position:relative;aspect-ratio:1/1;border:1px solid var(--line);border-radius:28px;background:#fff;padding:0;overflow:hidden;display:flex;align-items:center;justify-content:center;font-size:clamp(80px,22vw,170px);font-weight:800;line-height:1}
+.tile img{width:100%;height:100%;object-fit:cover;display:block}
+.word{font-size:clamp(30px,6vh,48px);font-size:clamp(30px,6dvh,48px);font-weight:800;line-height:1.1}
+.col{display:flex;flex-direction:column;align-items:center;gap:8px}
+.round{border:0;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff}
+.sub{font-size:16px;font-weight:700;color:var(--muted);min-height:22px;text-align:center}
+.name{font-size:22px;font-weight:800}
+.mics{margin-top:auto;align-self:stretch;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;padding-top:12px}
+.dim{opacity:.35}
+.navrow{display:flex;justify-content:space-between;align-items:center;width:100%;max-width:520px;margin:0 auto}
+.link{margin-top:10px;min-height:48px;border:0;background:none;font-size:18px;font-weight:800;color:var(--jes);padding:0 16px}
+.msg{margin-top:14px;font-size:clamp(18px,3.2vh,26px);font-weight:800;text-align:center;min-height:30px}
+.wave{margin-top:12px;height:68px;display:flex;align-items:center;gap:7px}
+.wave i{display:block;width:8px;border-radius:4px;background:var(--rec);height:8px;transition:height .08s linear}
+.dots{margin-top:14px;display:flex;gap:10px}
+.dots i{width:16px;height:16px;border-radius:50%;border:2px solid var(--muted)}
+.dots i.done{background:var(--ok);border-color:var(--ok)}
+.dots i.now{background:var(--rec);border-color:var(--rec)}
+.pills{margin-top:18px;align-self:stretch;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.pill{height:64px;border-radius:20px;background:#fff;border:2px solid currentColor;font-size:20px;font-weight:800;display:flex;align-items:center;justify-content:center;gap:10px}
+.pill.on{background:currentColor}
+.pill.on span,.pill.on svg{color:#fff;fill:#fff}
+.marks{margin-top:14px;align-self:stretch;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.mark{min-height:56px;border-radius:18px;border:2px solid var(--line);background:#fff;font-size:17px;font-weight:800;padding:6px 10px}
+.mark.sel.good{background:var(--ok);border-color:var(--ok);color:#fff}
+.mark.sel.more{background:#F2C14E;border-color:#F2C14E}
+.rows{margin-top:16px;align-self:stretch;display:flex;flex-direction:column;gap:12px}
+.row{background:#fff;border:1px solid var(--line);border-radius:20px;padding:14px 18px;display:flex;align-items:center;gap:16px}
+.row .d{flex:1;font-size:18px;font-weight:800}
+.row .d small{display:block;font-size:15px;font-weight:700;color:var(--muted)}
+.err{margin-top:14px;align-self:stretch;background:#FBE9E7;color:#8A2B21;border-radius:16px;padding:12px 16px;font-size:16px;font-weight:700;text-align:center}
+.foot{margin-top:8px;font-size:12px;font-weight:700;color:var(--muted)}
+.ov{position:fixed;inset:0;background:rgba(40,52,59,.55);display:flex;align-items:center;justify-content:center;padding:20px;z-index:10}
+.card{background:var(--bg);border-radius:28px;padding:24px;width:100%;max-width:360px;display:flex;flex-direction:column;align-items:center;gap:14px}
+.card h2{margin:0;font-size:22px;font-weight:800;text-align:center}
+.pd{display:flex;gap:12px;height:20px}
+.pd i{width:16px;height:16px;border-radius:50%;border:2px solid var(--ink)}
+.pd i.f{background:var(--ink)}
+.keys{display:grid;grid-template-columns:repeat(3,72px);gap:12px}
+.keys button{height:64px;border-radius:20px;border:1px solid var(--line);background:#fff;font-size:26px;font-weight:800}
+.wide{align-self:stretch;min-height:56px;border-radius:18px;border:0;font-size:18px;font-weight:800;color:#fff;background:var(--jes);padding:8px 14px}
+.wide.danger{background:var(--rec)}
+.wide.ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+'use strict';
+/* English with Jessie — card "3" beta. Everything stays on this device (IndexedDB). No network calls. */
+const VERSION = 'v1 · 0.1';
+const NOPIN = true;
+const ADMIN = '0261e16727c900aa3339337e5d352a7635bfc291d82dcf26b93560db54ef58fe';
+/* Animal photos other than the dog: CC0, WordPress Photo Directory (wordpress.org/photos). Loaded from its image server; the emoji is the fallback. */
+const PW = 'https://pd.w.org/';
+const NOIMG = {}, NOVOICE = {};
+const GROUPS = [{ id: 'numbers', title: 'Numbers' }, { id: 'colours', title: 'Colours' }, { id: 'animals', title: 'Animals' }, { id: 'mine', title: 'My things' }];
+const CARDS = [].concat(
+  ['One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten', 'Eleven', 'Twelve', 'Thirteen', 'Fourteen', 'Fifteen', 'Sixteen', 'Seventeen', 'Eighteen', 'Nineteen', 'Twenty'].map((w, i) => ({ id: 'numbers-' + String(i + 1).padStart(2, '0'), group: 'numbers', digit: String(i + 1), word: w, path: 'Numbers / ' + (i + 1), slug: w.toLowerCase() })),
+  [['Red', '#D93A32'], ['Blue', '#2F6FD0'], ['Yellow', '#F4C71E'], ['Green', '#2E9B57'], ['Orange', '#EE8A1D'], ['Pink', '#F08BB4'], ['Purple', '#7B4FB5'], ['Brown', '#7A4E2D'], ['Black', '#1E1E1E'], ['White', '#FFFFFF']].map(([w, c]) => ({ id: 'colours-' + w.toLowerCase(), group: 'colours', color: c, word: w, path: 'Colours / ' + w, slug: w.toLowerCase() })),
+  [['Dog', 'dog.jpg', ''],
+    ['Cat', PW + '2025/08/64668a74940a25758.25612887-768x512.jpg', '\u{1F431}'], ['Bird', PW + '2025/08/67568a4cb7aa513d4.52663954-768x512.jpg', '\u{1F426}'],
+    ['Fish', PW + '2026/02/903699238bb7e9b10.31797682-768x576.jpeg', '\u{1F41F}'], ['Horse', PW + '2024/10/656670007871b6e85.06741687-768x432.jpg', '\u{1F434}'],
+    ['Cow', PW + '2022/02/302620e9231367a27.49942830-768x512.jpeg', '\u{1F42E}'], ['Pig', PW + '2026/08/9706a8328d3bf44d0.56219221-768x512.jpg', '\u{1F437}'],
+    ['Sheep', PW + '2026/12/9946b0f992fd41e35.09560539-768x1024.jpg', '\u{1F411}'], ['Rabbit', PW + '2026/11/5586afa0bcca56f04.62714613-768x1024.jpeg', '\u{1F430}'],
+    ['Duck', PW + '2024/08/67366b502277ce356.99477126-768x512.jpg', '\u{1F986}']].map(([w, img, e]) => ({ id: 'animals-' + w.toLowerCase(), group: 'animals', img: img || null, emoji: e || null, word: w, path: 'Animals / ' + w, slug: w.toLowerCase() })),
+);
+/* Real human recordings of the words (speaker: Back ache, British English; Lingua Libre / Wikimedia Commons, CC BY-SA 4.0). Used until Jessie records her own. */
+const VOICE = {"one":"7/71","two":"f/f3","three":"9/99","four":"0/0b","five":"9/96","six":"f/fe","ten":"c/c4","seven":"c/cd","eight":"4/49","nine":"3/33","eleven":"6/6c","twelve":"2/26","thirteen":"e/ee","fourteen":"a/a1","fifteen":"c/cc","sixteen":"9/9c","seventeen":"e/e3","eighteen":"2/20","nineteen":"1/18","twenty":"1/1a","fish":"8/89","bird":"a/a5","dog":"6/6b","red":"8/81","green":"f/f6","yellow":"f/ff","black":"3/39","horse":"8/80","white":"3/3c","blue":"9/96","ORANGE":"0/06"};
+function voiceUrl(c) { const w = c.word.toLowerCase(), k = VOICE[w] ? w : VOICE[w.toUpperCase()] ? w.toUpperCase() : ''; return k ? 'https://upload.wikimedia.org/wikipedia/commons/' + VOICE[k] + '/LL-Q1860_%28eng%29-Back_ache-' + k + '.wav' : ''; }
+const VBUF = {};
+let CARD = CARDS[2];
+const CFG = { maxMs: 8000, waitMs: 5000, endSilenceMs: 800, padMs: 150, frameMs: 20, minTakes: 2, maxTakes: 3, betweenMs: 900, adultMs: 5 * 60 * 1000, pinTries: 5, pinLockMs: 30000, micWaitMs: 45000 };
+
+/* ---------- small helpers ---------- */
+const $app = document.getElementById('app');
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const I = {
+  mic: (s) => `<svg width="${s}" height="${s}" viewBox="0 0 40 40" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><rect x="14" y="5" width="12" height="20" rx="6" fill="currentColor"></rect><path d="M8 19a12 12 0 0024 0M20 31v5"></path></svg>`,
+  spk: (s) => `<svg width="${s}" height="${s}" viewBox="0 0 40 40" aria-hidden="true" fill="currentColor" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M6 15h7l9-7v24l-9-7H6z" stroke="none"></path><path d="M27 14a8 8 0 010 12" fill="none"></path></svg>`,
+  play: (s) => `<svg width="${s}" height="${s}" viewBox="0 0 20 20" aria-hidden="true" fill="currentColor"><path d="M6 3l11 7-11 7z"></path></svg>`,
+  back: `<svg width="24" height="24" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12.5 4l-6 6 6 6"></path></svg>`,
+  gear: `<svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="3.2"></circle><path d="M12 2.8v3M12 18.2v3M2.8 12h3M18.2 12h3M5.5 5.5l2.1 2.1M16.4 16.4l2.1 2.1M18.5 5.5l-2.1 2.1M7.6 16.4l-2.1 2.1"></path></svg>`,
+};
+function fmtDate(ts) {
+  const d = new Date(ts);
+  const mon = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][d.getMonth()];
+  const p = (n) => String(n).padStart(2, '0');
+  return `${d.getDate()} ${mon} ${d.getFullYear()} · ${p(d.getHours())}:${p(d.getMinutes())}`;
+}
+
+/* ---------- storage (IndexedDB) ---------- */
+const DB = {
+  _p: null,
+  open() {
+    if (this._p) return this._p;
+    const me = this._p = new Promise((res, rej) => {
+      let rq;
+      try { rq = indexedDB.open('ewj1', 1); } catch (e) { rej(e); return; }
+      rq.onupgradeneeded = () => {
+        const db = rq.result;
+        if (!db.objectStoreNames.contains('kv')) db.createObjectStore('kv');
+        if (!db.objectStoreNames.contains('attempts')) {
+          const s = db.createObjectStore('attempts', { keyPath: 'id', autoIncrement: true });
+          s.createIndex('card', 'card');
+        }
+      };
+      rq.onsuccess = () => { const db = rq.result; const drop = () => { if (DB._p === me) DB._p = null; }; db.onclose = drop; db.onversionchange = () => { try { db.close(); } catch (e) { /* ignore */ } drop(); }; res(db); };
+      rq.onerror = () => rej(rq.error || new Error('db'));
+      rq.onblocked = () => rej(new Error('db blocked'));
+    });
+    me.catch(() => { if (this._p === me) this._p = null; });
+    return me;
+  },
+  async tx(store, mode, fn, again) {
+    const db = await this.open();
+    let t;
+    try { t = db.transaction(store, mode); }
+    catch (e) { this._p = null; try { db.close(); } catch (e2) { /* ignore */ } if (again) throw e; return this.tx(store, mode, fn, true); }
+    return new Promise((res, rej) => {
+      let out;
+      t.oncomplete = () => res(out);
+      t.onerror = () => rej(t.error || new Error('tx'));
+      t.onabort = () => rej(t.error || new Error('tx abort'));
+      const r = fn(t.objectStore(store));
+      if (r) r.onsuccess = () => { out = r.result; };
+    });
+  },
+  get(k) { return this.tx('kv', 'readonly', (s) => s.get(k)); },
+  set(k, v) { return this.tx('kv', 'readwrite', (s) => s.put(v, k)); },
+  del(k) { return this.tx('kv', 'readwrite', (s) => s.delete(k)); },
+  addAttempt(a) { return this.tx('attempts', 'readwrite', (s) => s.add(a)); },
+  putAttempt(a) { return this.tx('attempts', 'readwrite', (s) => s.put(a)); },
+  async attempts(card) {
+    const all = await this.tx('attempts', 'readonly', (s) => s.index('card').getAll(card));
+    return (all || []).sort((a, b) => b.createdAt - a.createdAt);
+  },
+  clearAttempts() { return this.tx('attempts', 'readwrite', (s) => s.clear()); },
+};
+
+/* ---------- audio: WAV, analysis ---------- */
+function encodeWav(f32, sr) {
+  const n = f32.length, buf = new ArrayBuffer(44 + n * 2), v = new DataView(buf);
+  const w = (o, s) => { for (let i = 0; i < s.length; i++) v.setUint8(o + i, s.charCodeAt(i)); };
+  w(0, 'RIFF'); v.setUint32(4, 36 + n * 2, true); w(8, 'WAVE'); w(12, 'fmt ');
+  v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true);
+  v.setUint32(24, sr, true); v.setUint32(28, sr * 2, true); v.setUint16(32, 2, true); v.setUint16(34, 16, true);
+  w(36, 'data'); v.setUint32(40, n * 2, true);
+  for (let i = 0; i < n; i++) { const x = Math.max(-1, Math.min(1, f32[i])); v.setInt16(44 + i * 2, x < 0 ? x * 32768 : x * 32767, true); }
+  return buf;
+}
+function decodeWav(buf) {
+  const v = new DataView(buf);
+  const sr = v.getUint32(24, true), n = Math.floor((buf.byteLength - 44) / 2), f = new Float32Array(n);
+  for (let i = 0; i < n; i++) f[i] = v.getInt16(44 + i * 2, true) / 32768;
+  return { samples: f, sampleRate: sr };
+}
+function frameRms(x, sr) {
+  const fl = Math.max(1, Math.round(sr * CFG.frameMs / 1000)), nf = Math.floor(x.length / fl), out = new Float32Array(nf);
+  for (let i = 0; i < nf; i++) { let s = 0; const o = i * fl; for (let j = 0; j < fl; j++) { const a = x[o + j]; s += a * a; } out[i] = Math.sqrt(s / fl); }
+  return { rms: out, fl };
+}
+/* Cleans a take: removes low rumble and turns the background down between and around the sounds of the word. */
+function clean(x, sr, noise) {
+  const n = x.length, y = new Float32Array(n);
+  const rc = 1 / (2 * Math.PI * 90), dt = 1 / sr, al = rc / (rc + dt);
+  let py = 0, px = 0;
+  for (let i = 0; i < n; i++) { const v = al * (py + x[i] - px); px = x[i]; py = v; y[i] = v; }
+  const fl = Math.max(1, Math.round(sr * 0.01)), nf = Math.ceil(n / fl), g = new Float32Array(nf), open = Math.max(noise * 3, 1e-5);
+  for (let f = 0; f < nf; f++) { let e = 0, c = 0; for (let i = f * fl; i < Math.min(n, (f + 1) * fl); i++) { e += y[i] * y[i]; c++; } const r = Math.sqrt(e / Math.max(1, c)) / open; g[f] = r >= 1 ? 1 : Math.max(0.08, r * r); }
+  /* let the gate open a little early and close slowly, so word beginnings and endings are not clipped */
+  for (let f = nf - 2; f >= 0; f--) g[f] = Math.max(g[f], g[f + 1] * 0.7);
+  for (let f = 1; f < nf; f++) g[f] = Math.max(g[f], g[f - 1] * 0.85);
+  let cur = g[0];
+  for (let i = 0; i < n; i++) { const t = g[Math.min(nf - 1, Math.floor(i / fl))]; cur += (t - cur) * 0.002; y[i] *= cur; }
+  return y;
+}
+/* Finds the spoken part, trims silence around it and measures how clean the take is. */
+function analyze(x, sr) {
+  const { rms, fl } = frameRms(x, sr), nf = rms.length;
+  const res = { ok: false, reason: 'no_speech', samples: null, sampleRate: sr, speechMs: 0, snrDb: 0, peak: 0, clipped: 0, levelDb: -99, score: -99 };
+  if (nf < 5) return res;
+  const sorted = Array.from(rms).sort((a, b) => a - b);
+  const floor = Math.max(sorted[Math.floor(nf * 0.1)], 5e-5);
+  const thr = Math.max(floor * 3, 0.0012);
+  let first = -1, last = -1, run = 0;
+  for (let i = 0; i < nf; i++) {
+    if (rms[i] > thr) { run++; if (run >= 3) { if (first < 0) first = i - 2; last = i; } } else run = 0;
+  }
+  if (first < 0) return res;
+  let sp = 0, spN = 0, no = 0, noN = 0;
+  for (let i = 0; i < nf; i++) { if (i >= first && i <= last) { if (rms[i] > thr) { sp += rms[i] * rms[i]; spN++; } } else { no += rms[i] * rms[i]; noN++; } }
+  const speechRms = Math.sqrt(sp / Math.max(1, spN));
+  const noiseRms = noN >= 5 ? Math.max(Math.sqrt(no / noN), 5e-5) : floor;
+  const pad = Math.round(sr * CFG.padMs / 1000);
+  const a = Math.max(0, first * fl - pad), b = Math.min(x.length, (last + 1) * fl + pad);
+  let peak = 0, clip = 0;
+  for (let i = a; i < b; i++) { const v = Math.abs(x[i]); if (v > peak) peak = v; if (v >= 0.985) clip++; }
+  res.samples = clean(x.slice(a, b), sr, noiseRms);
+  res.speechMs = Math.round((last - first + 1) * CFG.frameMs);
+  res.snrDb = Math.round(20 * Math.log10(speechRms / noiseRms) * 10) / 10;
+  res.peak = Math.round(peak * 1000) / 1000;
+  res.clipped = clip / Math.max(1, b - a);
+  res.levelDb = Math.round(20 * Math.log10(Math.max(speechRms, 1e-5)) * 10) / 10;
+  res.cutStart = first <= 0;
+  res.score = Math.round((Math.min(res.snrDb, 40) - res.clipped * 5000 - Math.abs(res.levelDb + 20) * 0.3 - (res.cutStart ? 8 : 0)) * 10) / 10;
+  if (res.speechMs < 120) { res.reason = 'too_short'; return res; }
+  res.ok = true; res.reason = 'ok';
+  return res;
+}
+/* Stricter gate for the teacher's reference voice. */
+function goodReference(m) { return m.ok && m.speechMs <= 4000 && m.snrDb >= 12 && m.clipped < 0.002 && m.levelDb > -62 && !m.cutStart; }
+
+/* ---------- audio: context, playback, recording ---------- */
+const AU = { ctx: null, src: null, token: 0, done: null, el: null, elBusy: false };
+const DIAG = { rec: '', play: '', an: '' };
+let MRMODE = false;
+function getCtx() {
+  if (!AU.ctx) { const C = window.AudioContext || window.webkitAudioContext; if (!C) throw new Error('no_audio'); AU.ctx = new C(); }
+  return AU.ctx;
+}
+/* resume() can stay pending on iOS when the context is interrupted, so never wait on it for long. */
+async function wakeAudio() { const c = getCtx(); if (c.state !== 'running') { try { await Promise.race([c.resume(), sleep(1500)]); } catch (e) { /* ignore */ } } return c; }
+/* iOS: 'playback' keeps Web Audio audible with the silent switch on; 'play-and-record' is needed while the microphone is open. */
+function audioSession(type) { try { if (navigator.audioSession && navigator.audioSession.type !== type) navigator.audioSession.type = type; } catch (e) { /* ignore */ } }
+function stopPlayback() { AU.token++; if (AU.src) { try { AU.src.onended = null; AU.src.stop(); } catch (e) { /* ignore */ } AU.src = null; } if (AU.done) { const d = AU.done; AU.done = null; d(false); } try { if (window.speechSynthesis && (speechSynthesis.speaking || speechSynthesis.pending)) speechSynthesis.cancel(); } catch (e) { /* ignore */ } }
+async function playSamples(samples, sr) {
+  stopPlayback();
+  const my = AU.token;
+  audioSession('playback');
+  let c = await wakeAudio();
+  for (let i = 0; i < 2 && c.state !== 'running' && my === AU.token; i++) { await sleep(250); c = await wakeAudio(); }
+  DIAG.play = c.state;
+  if (my !== AU.token) return false;
+  if (c.state !== 'running' && AU.el) { DIAG.play = c.state + '>el'; return playViaEl(samples, sr, my); }
+  let peak = 0; for (let i = 0; i < samples.length; i++) { const v = Math.abs(samples[i]); if (v > peak) peak = v; }
+  const buf = c.createBuffer(1, Math.max(1, samples.length), sr);
+  buf.getChannelData(0).set(samples);
+  const src = c.createBufferSource(), g = c.createGain();
+  g.gain.value = peak > 0 ? Math.min(150, 0.9 / peak) : 1;
+  src.buffer = buf; src.connect(g); g.connect(c.destination);
+  AU.src = src;
+  return new Promise((res) => {
+    let fin = false, timer = 0;
+    const done = (ok) => { if (fin) return; fin = true; clearTimeout(timer); if (AU.src === src) AU.src = null; if (AU.done === done) AU.done = null; res(ok !== false && my === AU.token); };
+    AU.done = done;
+    src.onended = () => done(true);
+    try { src.start(); } catch (e) { done(false); return; }
+    timer = setTimeout(() => done(true), (samples.length / sr) * 1000 + 1500);
+  });
+}
+/* Second way to play, for when the audio context will not start: a plain audio element that was unlocked by the last tap. */
+const SILENT = 'data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQAAAAA=';
+function unlockEl() { try { if (!AU.el) { AU.el = new Audio(); AU.el.preload = 'auto'; } if (AU.el.paused && !AU.elBusy) { AU.el.src = SILENT; const p = AU.el.play(); if (p && p.catch) p.catch(() => {}); } } catch (e) { /* ignore */ } }
+function playViaEl(samples, sr, my) {
+  return new Promise((res) => {
+    let p = 0; for (let i = 0; i < samples.length; i++) { const v = Math.abs(samples[i]); if (v > p) p = v; }
+    const k = p > 0 ? Math.min(150, 0.9 / p) : 1, y = new Float32Array(samples.length); for (let i = 0; i < y.length; i++) y[i] = samples[i] * k;
+    const url = URL.createObjectURL(new Blob([encodeWav(y, sr)], { type: 'audio/wav' })), el = AU.el;
+    let fin = false, timer = 0;
+    const done = (ok) => { if (fin) return; fin = true; clearTimeout(timer); AU.elBusy = false; el.onended = null; el.onerror = null; try { el.pause(); } catch (e) { /* ignore */ } URL.revokeObjectURL(url); if (AU.done === done) AU.done = null; res(ok !== false && my === AU.token); };
+    AU.done = done; AU.elBusy = true;
+    el.onended = () => done(true); el.onerror = () => done(false);
+    el.src = url;
+    try { const pr = el.play(); if (pr && pr.catch) pr.catch(() => { DIAG.play += '!'; done(false); }); } catch (e) { done(false); return; }
+    timer = setTimeout(() => done(true), (samples.length / sr) * 1000 + 1500);
+  });
+}
+function playWav(wav) { const d = decodeWav(wav); return playSamples(d.samples, d.sampleRate); }
+function speakWord(text) {
+  return new Promise((res) => {
+    try {
+      if (!window.speechSynthesis || !window.SpeechSynthesisUtterance) { res(false); return; }
+      stopPlayback();
+      const u = new SpeechSynthesisUtterance(text); u.lang = 'en-GB'; u.rate = 0.85;
+      const v = speechSynthesis.getVoices().find((x) => /^en[-_]GB/i.test(x.lang));
+      if (v) u.voice = v;
+      let t = 0; u.onend = () => { clearTimeout(t); res(true); }; u.onerror = () => { clearTimeout(t); res(false); };
+      setTimeout(() => { try { speechSynthesis.speak(u); } catch (e) { res(false); } }, 60);
+      t = setTimeout(() => res(true), 4000);
+    } catch (e) { res(false); }
+  });
+}
+const WORKLET = `class EwjCap extends AudioWorkletProcessor{constructor(){super();this.b=new Float32Array(2048);this.n=0;this.s=false;this.port.onmessage=()=>{this.s=true;};}process(i){if(this.s)return false;const c=i[0]&&i[0][0];if(c){for(let k=0;k<c.length;k++){this.b[this.n++]=c[k];if(this.n===2048){this.port.postMessage(this.b.slice(0));this.n=0;}}}return true;}}registerProcessor('ewj-cap',EwjCap);`;
+/* Opens the microphone and returns a session that delivers raw samples. */
+async function openMic() {
+  if (!window.isSecureContext || !navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { const e = new Error('unsupported'); e.code = 'unsupported'; throw e; }
+  audioSession('play-and-record');
+  /* A new audio context for every microphone session: on iOS a context that has already played or recorded can deliver silence the second time. */
+  const C = window.AudioContext || window.webkitAudioContext; if (!C) { const e = new Error('audio'); e.code = 'audio'; throw e; }
+  let c = null;
+  const dropCtx = () => { if (!c) return; try { const pr = c.close(); if (pr && pr.catch) pr.catch(() => {}); } catch (e) { /* ignore */ } };
+  let workletReady = null;
+  let stream;
+  try {
+    const want = navigator.mediaDevices.getUserMedia({ audio: { channelCount: 1, echoCancellation: true, noiseSuppression: true, autoGainControl: true }, video: false });
+    let late = false, timer = 0;
+    const limit = new Promise((_, rej) => { timer = setTimeout(() => { late = true; const e = new Error('timeout'); e.name = 'TimeoutError'; rej(e); }, CFG.micWaitMs); });
+    try { stream = await Promise.race([want, limit]); }
+    finally { clearTimeout(timer); if (late) want.then((st) => st.getTracks().forEach((t) => t.stop())).catch(() => {}); }
+  }
+  catch (err) { dropCtx(); audioSession('playback'); const e = new Error('mic'); e.code = (err && (err.name === 'NotAllowedError' || err.name === 'SecurityError')) ? 'denied' : (err && err.name === 'TimeoutError') ? 'slow' : 'nomic'; throw e; }
+  /* iOS: the context must be created after the microphone is open, otherwise it can run without ever delivering sound. */
+  try { c = new C(); const pr = c.resume(); if (pr && pr.catch) pr.catch(() => {}); } catch (e) { stream.getTracks().forEach((t) => { try { t.stop(); } catch (e2) { /* ignore */ } }); audioSession('playback'); const e3 = new Error('audio'); e3.code = 'audio'; throw e3; }
+  const killStream = () => { stream.getTracks().forEach((t) => { try { t.stop(); } catch (e) { /* ignore */ } }); dropCtx(); audioSession('playback'); };
+  let src, mute, node = null;
+  const ses = { sampleRate: c.sampleRate, onChunk: null, closed: false, finish: null, ctx: c, stream, track: stream.getAudioTracks()[0] || null };
+  try {
+  if (c.state !== 'running') { try { await Promise.race([c.resume(), sleep(1500)]); } catch (e) { /* ignore */ } }
+  src = c.createMediaStreamSource(stream); mute = c.createGain(); mute.gain.value = 0;
+  if (c.audioWorklet && window.AudioWorkletNode) {
+    try {
+      if (!workletReady) { const url = URL.createObjectURL(new Blob([WORKLET], { type: 'application/javascript' })); workletReady = c.audioWorklet.addModule(url); }
+      await workletReady;
+      node = new AudioWorkletNode(c, 'ewj-cap', { numberOfInputs: 1, numberOfOutputs: 1, channelCount: 1 });
+      node.port.onmessage = (ev) => { if (ses.onChunk) ses.onChunk(ev.data); };
+    } catch (e) { workletReady = null; node = null; }
+  }
+  if (!node) {
+    node = c.createScriptProcessor(2048, 1, 1);
+    node.onaudioprocess = (ev) => { if (ses.onChunk) ses.onChunk(new Float32Array(ev.inputBuffer.getChannelData(0))); };
+  }
+  src.connect(node); node.connect(mute); mute.connect(c.destination);
+  } catch (err) { killStream(); const e = new Error('audio'); e.code = 'audio'; throw e; }
+  stream.getTracks().forEach((t) => { t.onended = () => { if (ses.finish) ses.finish('ended'); }; });
+  ses.close = () => {
+    if (ses.closed) return; ses.closed = true; ses.onChunk = null;
+    try { if (node.port) { node.port.onmessage = null; node.port.postMessage('stop'); } else node.onaudioprocess = null; } catch (e) { /* ignore */ }
+    try { src.disconnect(); node.disconnect(); mute.disconnect(); } catch (e) { /* ignore */ }
+    stream.getTracks().forEach((t) => { t.onended = null; });
+    killStream();
+  };
+  return ses;
+}
+/* iPad can deliver the microphone at a few percent of full level. Bring a quiet take up to a normal level before it is judged and saved. */
+function boost(x) { let p = 0; for (let i = 0; i < x.length; i++) { const v = x[i] < 0 ? -x[i] : x[i]; if (v > p) p = v; } if (p > 0.001 && p < 0.3) { const k = 0.5 / p; for (let i = 0; i < x.length; i++) x[i] *= k; } return p; }
+/* Records one take; stops by itself after speech + silence, or on timeout. */
+function recordTake(ses, onLevel) {
+  return new Promise((res) => {
+    const sr = ses.sampleRate, chunks = [];
+    let total = 0, floor = 0.001, started = false, speechRun = 0, silentMs = 0, elapsed = 0, finished = false, pk = 0, dead = 0;
+    const finish = (why) => {
+      if (finished) return; finished = true; ses.onChunk = null; ses.finish = null; clearTimeout(guard); clearTimeout(dead); stopMr();
+      const tr = ses.track; DIAG.rec = `${why} n${chunks.length} pk${pk.toFixed(3)} ${ses.ctx ? ses.ctx.state : '?'} ${sr} ${tr ? (tr.muted ? 'muted' : 'live') + '/' + tr.readyState : 'notrack'}`;
+      const all = new Float32Array(total); let o = 0; for (const ch of chunks) { all.set(ch, o); o += ch.length; }
+      boost(all);
+      res({ samples: all, sampleRate: sr, stop: why });
+    };
+    let guard = 0;
+    /* Backup: the system recorder runs next to the live analysis. If the live path stays silent, its recording is used instead. */
+    let mr = null, mrParts = [], mrType = '';
+    try {
+      if (window.MediaRecorder && ses.stream) {
+        mr = new MediaRecorder(ses.stream); mrType = mr.mimeType || '';
+        mr.ondataavailable = (ev) => { if (ev.data && ev.data.size) mrParts.push(ev.data); };
+        mr.start();
+      }
+    } catch (e) { mr = null; }
+    const stopMr = () => new Promise((r) => { if (!mr || mr.state === 'inactive') { r(); return; } const t = setTimeout(r, 1500); mr.onstop = () => { clearTimeout(t); r(); }; try { mr.stop(); } catch (e) { clearTimeout(t); r(); } });
+    const viaRecorder = async () => {
+      if (finished) return;
+      if (!mr) { finish('dead'); return; }
+      /* no live level in this mode: keep the bars moving so it is clear that recording is on */
+      let k = 0; const pulse = setInterval(() => { if (finished) { clearInterval(pulse); return; } k++; if (onLevel) onLevel(0.02 + 0.03 * Math.abs(Math.sin(k / 2))); }, 90);
+      setTimeout(() => clearInterval(pulse), 6000);
+      await sleep(2200);
+      if (finished) return;
+      await stopMr();
+      if (finished) return;
+      try {
+        const ab = await new Blob(mrParts, { type: mrType || 'audio/mp4' }).arrayBuffer();
+        const buf = await new Promise((ok, no) => { try { const p = ses.ctx.decodeAudioData(ab, ok, no); if (p && p.then) p.then(ok, no); } catch (e) { no(e); } });
+        const d = buf.getChannelData(0); let p2 = 0; for (let i = 0; i < d.length; i++) { const v = d[i] < 0 ? -d[i] : d[i]; if (v > p2) p2 = v; }
+        if (finished) return;
+        finished = true; ses.onChunk = null; ses.finish = null; clearTimeout(guard); clearTimeout(dead);
+        MRMODE = true;
+        DIAG.rec = `mr ${mrType} ${Math.round(ab.byteLength / 1024)}k ${Math.round(d.length / buf.sampleRate * 1000)}ms pk${p2.toFixed(3)} ${buf.sampleRate}`;
+        const cp = new Float32Array(d); boost(cp);
+        res({ samples: cp, sampleRate: buf.sampleRate, stop: 'mr' });
+      } catch (e) { DIAG.an = 'mr fail ' + (e && (e.name || e.message) || ''); finish('dead'); }
+    };
+    ses.finish = (why) => { stopMr(); finish(why); };
+    guard = setTimeout(() => finish('timeout'), CFG.maxMs + 1500);
+    /* nothing at all from the microphone, or pure digital silence: the session is dead, not the speaker quiet */
+    dead = setTimeout(() => { if (total === 0 || pk === 0) viaRecorder(); }, MRMODE ? 1200 : 2000);
+    ses.onChunk = (ch) => {
+      if (finished) return;
+      chunks.push(ch); total += ch.length;
+      let s = 0; for (let i = 0; i < ch.length; i++) { s += ch[i] * ch[i]; const v = ch[i] < 0 ? -ch[i] : ch[i]; if (v > pk) pk = v; }
+      const rms = Math.sqrt(s / ch.length), ms = ch.length / sr * 1000;
+      elapsed += ms;
+      if (rms < floor) floor = Math.max(rms, 1e-4); else floor = Math.min(floor * 1.02, 0.05);
+      const speech = rms > Math.max(floor * 3.5, 0.0008);
+      if (onLevel) onLevel(rms);
+      if (speech) { speechRun++; silentMs = 0; if (speechRun >= 2) started = true; } else { speechRun = 0; if (started) silentMs += ms; }
+      if (started && silentMs >= CFG.endSilenceMs) { clearTimeout(guard); finish('silence'); }
+      else if (!started && elapsed >= CFG.waitMs) { clearTimeout(guard); finish('no_speech'); }
+      else if (elapsed >= CFG.maxMs) { clearTimeout(guard); finish('max'); }
+    };
+  });
+}
+
+/* ---------- adult PIN ---------- */
+async function sha(s) { const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode('ewj:' + s)); return Array.from(new Uint8Array(b)).map((x) => x.toString(16).padStart(2, '0')).join(''); }
+
+/* ---------- state + rendering ---------- */
+const S = { view: 'home', group: 'numbers', has: {}, ref: null, attempts: [], busy: null, take: 0, takeOk: [], msg: '', err: '', last: null, playing: '', adultUntil: 0, pin: null, confirm: null, panel: false, levels: [], nav: false, files: null, ses: null, cancel: false, pinFails: 0, pinLockUntil: 0, note: '', upd: '', bravo: false, add: null };
+function setErr(code) {
+  S.err = { denied: 'The microphone is blocked. Allow it for this page in the browser settings, then tap again.', nomic: 'No microphone was found on this device.', unsupported: 'This browser cannot record here. Open the page in Safari or Chrome over https.', storage: 'Could not save on this device. Free some space and try again.', audio: 'The microphone could not start. Close other apps that use it and try again.', slow: 'The microphone did not answer. Tap again and choose Allow.', no_audio: 'This browser cannot play sound here.' }[code] || 'Something went wrong. Please try again.';
+}
+function h(html) { $app.innerHTML = html; }
+function topBar(title, back) {
+  return `<div class="top">${back ? `<button class="ib" data-a="back" aria-label="Back">${I.back}</button>` : `<span class="ib" aria-hidden="true"></span>`}<div class="ttl">${esc(title)}</div><button class="ib" data-a="adult" aria-label="Adult settings">${I.gear}</button></div>`;
+}
+/* A family photo chosen on this device (kept only here) wins over the built-in picture. */
+const MYIMG = {};
+function pic(c) { return MYIMG[c.id] || ((c.img && !NOIMG[c.id]) ? c.img : ''); }
+async function loadMyImgs() { try { const ks = await DB.tx('kv', 'readonly', (st) => st.getAllKeys()); for (const k of ks || []) { if (typeof k === 'string' && k.indexOf('img:') === 0) { const v = await DB.get(k); if (v) MYIMG[k.slice(4)] = v; } } } catch (e) { /* ignore */ } }
+/* Cards made on this device with the + tile: a photo and a word. */
+function squareJpeg(file) {
+  return new Promise((ok, no) => {
+    const url = URL.createObjectURL(file), im = new Image();
+    im.onload = () => { try { const side = Math.min(im.naturalWidth, im.naturalHeight), cv = document.createElement('canvas'); cv.width = cv.height = 720; cv.getContext('2d').drawImage(im, (im.naturalWidth - side) / 2, (im.naturalHeight - side) / 2, side, side, 0, 0, 720, 720); ok(cv.toDataURL('image/jpeg', 0.85)); } catch (e) { no(e); } finally { URL.revokeObjectURL(url); } };
+    im.onerror = () => { URL.revokeObjectURL(url); no(new Error('img')); };
+    im.src = url;
+  });
+}
+function mkCustom(m) { const g = GROUPS.find((x) => x.id === m.group) || GROUPS[GROUPS.length - 1]; return { id: m.id, group: g.id, word: m.word, emoji: '\u{2B50}', path: g.title + ' / ' + m.word, slug: m.word.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'card', custom: true }; }
+async function loadCustom() { try { const ks = await DB.tx('kv', 'readonly', (st) => st.getAllKeys()); for (const k of (ks || []).filter((x) => typeof x === 'string' && x.indexOf('card:') === 0).sort()) { const m = await DB.get(k); if (m && m.id && !CARDS.find((c) => c.id === m.id)) CARDS.push(mkCustom(m)); } } catch (e) { /* ignore */ } }
+function visual(c) { return pic(c) ? `<img class="pic" src="${esc(pic(c))}" alt="" draggable="false" referrerpolicy="no-referrer" data-card="${esc(c.id)}">` : c.color ? `<div class="swatch" style="background:${esc(c.color)}"></div>` : c.emoji ? `<div class="emoji" aria-hidden="true">${c.emoji}</div>` : `<div class="digit">${esc(c.digit)}</div>`; }
+function headBlock() { return visual(CARD) + `<div class="word">${esc(CARD.word)}</div>`; }
+function thumb(c) { return pic(c) ? `<img src="${esc(pic(c))}" alt="" draggable="false" loading="lazy" referrerpolicy="no-referrer" data-card="${esc(c.id)}">` : c.color ? `<span class="dot" style="background:${esc(c.color)}"></span>` : c.emoji ? `<span class="em" aria-hidden="true">${c.emoji}</span>` : esc(c.digit); }
+function render() {
+  let out = '';
+  if (S.view === 'home' && S.busy !== 'jessie' && S.busy !== 'elena') {
+    const face = { numbers: `<span style="font-size:clamp(40px,9vw,64px)">1 2 3</span>`, colours: `<span class="gdots"><i style="background:#D93A32"></i><i style="background:#F4C71E"></i><i style="background:#2F6FD0"></i></span>`, animals: `<img src="dog.jpg" alt="" draggable="false">`, mine: `<span style="font-size:clamp(56px,13vw,96px)">\u{1F9F8}</span>` };
+    out += topBar('English with Jessie', false) + `<div class="tiles">` + GROUPS.map((g) => `<button class="tile" data-a="group" data-g="${g.id}" aria-label="${esc(g.title)}">${face[g.id]}<span class="gtitle${g.id === 'animals' ? ' on' : ''}">${esc(g.title)}</span></button>`).join('') + `</div><div style="margin-top:auto"></div>`;
+  } else if (S.view === 'group' && S.busy !== 'jessie' && S.busy !== 'elena') {
+    const g = GROUPS.find((x) => x.id === S.group) || GROUPS[0];
+    out += topBar(g.title, true) + `<div class="tiles sm">` + CARDS.map((c, i) => c.group !== g.id ? '' : `<button class="tile" data-a="open" data-i="${i}" aria-label="${esc(c.word)}${S.has[c.id] ? ', Jessie recorded' : ''}">${thumb(c)}${S.has[c.id] ? '<span class="has" aria-hidden="true"></span>' : ''}</button>`).join('') + `<button class="tile" data-a="addCard" aria-label="Add a new card" style="border:3px dashed var(--line);background:none;color:var(--jes)">+</button></div><div style="margin-top:auto"></div>`;
+  } else if (S.view === 'history') {
+    out += topBar('History / ' + CARD.word, true) + `<div class="name" style="color:var(--ele);font-size:32px;margin-top:6px">Elena</div><div class="rows" id="rows">`;
+    if (!S.attempts.length) out += `<div class="sub" style="margin-top:20px">No recordings yet</div>`;
+    for (const a of S.attempts) out += `<div class="row"><div class="d">${esc(fmtDate(a.createdAt))}<small>${(a.speechMs / 1000).toFixed(1)} s${a.feedback ? ' · Jessie: ' + (a.feedback.v === 'good' ? 'Good' : 'More practice') : ''}</small></div><button class="round" style="width:56px;height:56px;background:var(--ele)" data-a="playAttempt" data-id="${a.id}" aria-label="Play recording from ${esc(fmtDate(a.createdAt))}">${I.play(22)}</button></div>`;
+    out += `</div>`;
+  } else if (S.busy === 'jessie') {
+    const bars = S.levels.map((v) => `<i style="height:${v}px"></i>`).join('');
+    const dots = [1, 2, 3].map((n) => `<i class="${n < S.take ? 'done' : n === S.take ? 'now' : ''}"></i>`).join('');
+    out += topBar(CARD.path, false) + headBlock() + `<div class="msg" id="msg" aria-live="polite">${esc(S.msg)}</div><div class="wave" id="wave" aria-hidden="true">${bars}</div>
+      <div class="round" style="margin-top:auto;width:104px;height:104px;background:var(--rec)" role="img" aria-label="Recording">${I.mic(50)}</div>
+      <div class="dots" role="img" aria-label="Recording ${S.take} of ${CFG.maxTakes}">${dots}</div><div class="sub" style="margin-top:8px">Recording ${S.take} of up to ${CFG.maxTakes} · stops by itself</div><button class="link" data-a="cancelRec">Cancel</button>`;
+  } else if (S.busy === 'elena') {
+    const bars = S.levels.map((v) => `<i style="height:${v}px;background:var(--ele)"></i>`).join('');
+    out += topBar(CARD.path, false) + headBlock() + `<div class="msg" id="msg" aria-live="polite">Elena…</div><div class="wave" id="wave" aria-hidden="true">${bars}</div>
+      <div class="round" style="margin-top:auto;width:104px;height:104px;background:var(--rec)" role="img" aria-label="Recording Elena">${I.mic(50)}</div><div class="sub" style="margin-top:12px">Listening · stops by itself</div>`;
+  } else if (S.view === 'result' && S.last && S.ref) {
+    out += topBar(CARD.path, true) + headBlock() + `<div class="msg">${S.bravo ? 'Bravo ! \u{1F31F}' : 'Écoute : Jessie, puis toi'}</div>
+      <div class="pills"><button class="pill ${S.playing === 'jessie' ? 'on' : ''}" style="color:var(--spk)" data-a="playRef">${I.play(20)}<span>Jessie</span></button><button class="pill ${S.playing === 'elena' ? 'on' : ''}" style="color:var(--ele)" data-a="playLast">${I.play(20)}<span>Elena</span></button></div>
+      <div class="sub" style="margin-top:14px">Jessie, how was it?</div>
+      <div class="marks" style="margin-top:6px"><button class="mark good ${S.last.feedback && S.last.feedback.v === 'good' ? 'sel' : ''}" data-a="mark" data-v="good" aria-pressed="${S.last.feedback && S.last.feedback.v === 'good' ? 'true' : 'false'}">Good</button><button class="mark more ${S.last.feedback && S.last.feedback.v === 'more' ? 'sel' : ''}" data-a="mark" data-v="more" aria-pressed="${S.last.feedback && S.last.feedback.v === 'more' ? 'true' : 'false'}">More practice</button></div>
+      <div class="col" style="margin-top:auto;padding-top:14px"><button class="round" style="width:92px;height:92px;background:var(--ele)" data-a="recElena" aria-label="Elena, record again">${I.mic(44)}</button><div class="sub">Encore</div></div>
+      <div class="navrow"><button class="link" data-a="prev" aria-label="Previous card" ${neighbor(-1) < 0 ? 'disabled style="opacity:.3"' : ''}>‹ Back</button><button class="link" data-a="history">History</button><button class="link" data-a="next" aria-label="Next card">${neighbor(1) < 0 ? 'Finish ✓' : 'Next ›'}</button></div>`;
+  } else {
+    const has = !!S.ref;
+    out += topBar(CARD.path, true) + headBlock() +
+      `<div class="col" style="margin-top:20px"><button class="round" style="width:96px;height:96px;background:${has ? 'var(--spk)' : 'var(--app)'}" data-a="listen" aria-label="Listen to the word">${I.spk(48)}</button><div class="sub">${has ? "Jessie’s voice" : (voiceUrl(CARD) && !NOVOICE[CARD.id] ? 'English voice (until Jessie records)' : 'App voice (until Jessie records)')}</div></div>` +
+      (S.msg ? `<div class="msg" aria-live="polite">${esc(S.msg)}</div>` : '') +
+      `<div class="mics"><div class="col"><div class="name">Jessie</div><button class="round" style="width:92px;height:92px;background:var(--jes)" data-a="recJessie" aria-label="Jessie, record your voice">${I.mic(44)}</button><div class="sub">${has ? 'Record again' : 'Say “' + esc(CARD.word) + '”'}</div></div>
+       <div class="col ${has ? '' : 'dim'}"><div class="name">Elena</div><button class="round" style="width:92px;height:92px;background:var(--ele)" data-a="recElena" aria-label="Elena, record your voice" ${has ? '' : 'disabled'}>${I.mic(44)}</button><div class="sub">${has ? 'À toi !' : 'After Jessie'}</div></div></div>
+       <div class="navrow"><button class="link" data-a="prev" aria-label="Previous card" ${neighbor(-1) < 0 ? 'disabled style="opacity:.3"' : ''}>‹ Back</button><button class="link" data-a="history">History</button><button class="link" data-a="next" aria-label="Next card">${neighbor(1) < 0 ? 'Finish ✓' : 'Next ›'}</button></div>`;
+  }
+  if (S.err) out += `<div class="err" role="alert">${esc(S.err)}</div>`;
+  out += `<div class="foot">${VERSION} · saved on this device only <button data-a="update" aria-label="Update the app" style="margin-left:10px;padding:7px 14px;border:1.5px solid currentColor;border-radius:999px;background:none;color:inherit;font:inherit;font-size:12px">↻ ${S.upd ? 'Update now' : 'Update'}</button>${DIAG.rec || DIAG.play ? `<br><span style="opacity:.55;font-size:10px">${esc('rec ' + DIAG.rec + ' | ' + DIAG.an + ' | play ' + DIAG.play)}</span>` : ''}</div>`;
+  if (S.pin) {
+    const p = S.pin, dots = [0, 1, 2, 3].map((i) => `<i class="${i < p.val.length ? 'f' : ''}"></i>`).join('');
+    const keys = ['1', '2', '3', '4', '5', '6', '7', '8', '9', 'x', '0', '<'].map((k) => `<button data-a="key" data-k="${k}" aria-label="${k === 'x' ? 'Cancel' : k === '<' ? 'Delete' : k}">${k === 'x' ? '✕' : k === '<' ? '⌫' : k}</button>`).join('');
+    out += `<div class="ov" role="dialog" aria-modal="true" aria-label="Adult PIN"><div class="card"><h2>${esc(p.title)}</h2><div class="sub">${esc(p.note)}</div><div class="pd" id="pd">${dots}</div><div class="keys">${keys}</div></div></div>`;
+  } else if (S.add) {
+    out += `<div class="ov" role="dialog" aria-modal="true" aria-label="New card"><div class="card"><h2>New card</h2>
+      <label style="width:200px;height:200px;border-radius:24px;border:3px dashed var(--line);display:flex;align-items:center;justify-content:center;overflow:hidden;cursor:pointer;background:#fff;font-weight:800;color:var(--jes);text-align:center">${S.add.img ? `<img id="addprev" src="${esc(S.add.img)}" alt="" style="width:100%;height:100%;object-fit:cover">` : `<span id="addhint">\u{1F4F7}<br>Take a photo</span>`}<input type="file" accept="image/*" capture="environment" id="addimg" style="position:absolute;width:1px;height:1px;opacity:0"></label>
+      <input id="addword" type="text" inputmode="text" autocapitalize="words" autocomplete="off" autocorrect="off" spellcheck="false" maxlength="24" placeholder="English word" value="${esc(S.add.word)}" style="align-self:stretch;min-height:56px;border-radius:18px;border:2px solid var(--line);font:inherit;font-size:22px;font-weight:800;text-align:center;padding:0 12px;background:#fff;color:inherit">
+      ${S.add.note ? `<div class="sub" role="status">${esc(S.add.note)}</div>` : ''}
+      <button class="wide" data-a="addSave">Save the card</button><button class="wide ghost" data-a="addCancel">Cancel</button></div></div>`;
+  } else if (S.confirm) {
+    out += `<div class="ov" role="dialog" aria-modal="true"><div class="card"><h2>${esc(S.confirm.title)}</h2><div class="sub">${esc(S.confirm.note)}</div><button class="wide danger" data-a="confirmYes">${esc(S.confirm.yes)}</button><button class="wide ghost" data-a="confirmNo">Cancel</button></div></div>`;
+  } else if (S.panel) {
+    out += `<div class="ov" role="dialog" aria-modal="true" aria-label="Adult settings"><div class="card"><h2>For Jessie or Dad</h2>
+      ${onCard() ? `<div class="sub">Card: ${esc(CARD.word)} · Jessie’s voice: ${S.ref ? 'recorded ' + esc(fmtDate(S.ref.createdAt)) : 'not recorded yet'} · Elena’s recordings: ${S.attempts.length}</div>
+      <button class="wide" data-a="recJessie">Record Jessie’s voice${S.ref ? ' again' : ''}</button>` : `<div class="sub">Open a card to record or delete Jessie’s voice for it.</div>`}
+      <button class="wide ghost" data-a="export">Save a copy of all recordings</button>
+      ${S.note ? `<div class="sub" role="status">${esc(S.note)}</div>` : ''}
+      ${onCard() ? `<button class="wide danger" data-a="askDelRef" ${S.ref ? '' : 'disabled style="opacity:.4"'}>Delete Jessie’s voice for “${esc(CARD.word)}”</button>` : ''}
+      ${onCard() && CARD.custom ? `<button class="wide danger" data-a="askDelCard">Delete the card “${esc(CARD.word)}”</button>` : ''}
+      ${onCard() ? `<label class="wide ghost" style="display:flex;align-items:center;justify-content:center;cursor:pointer">Use my own photo for “${esc(CARD.word)}”<input type="file" accept="image/*" id="myimg" style="position:absolute;width:1px;height:1px;opacity:0"></label>${MYIMG[CARD.id] ? `<button class="wide ghost" data-a="delImg">Remove my photo</button>` : ''}` : ''}
+      <button class="wide danger" data-a="askDelAll">Delete everything on this device</button>
+      ${NOPIN ? '' : '<button class="wide ghost" data-a="newPin">Change the PIN</button>'}
+      <button class="wide ghost" data-a="lock">Lock and close</button>
+      <div class="sub" style="font-size:12px">Animal photos (except Dog): CC0, WordPress Photo Directory<br>Word recordings: “Back ache”, Lingua Libre / Wikimedia Commons, CC BY-SA 4.0</div></div></div>`;
+  }
+  h(out);
+}
+/* index of the previous/next card of the same group, or -1 at the ends */
+function neighbor(d) { const g = CARDS.filter((c) => c.group === CARD.group), i = g.indexOf(CARD) + d; return (i >= 0 && i < g.length) ? CARDS.indexOf(g[i]) : -1; }
+function onCard() { return S.view === 'card' || S.view === 'result' || S.view === 'history'; }
+async function loadHas() { try { const ks = await DB.tx('kv', 'readonly', (st) => st.getAllKeys()); const h = {}; for (const k of ks || []) { if (typeof k === 'string' && k.indexOf('ref:') === 0) h[k.slice(4)] = true; } S.has = h; } catch (e) { S.has = {}; } }
+function pushLevel(rms) {
+  const v = Math.round(8 + 56 * Math.max(0, Math.min(1, (20 * Math.log10(Math.max(rms, 1e-6)) + 70) / 50)));
+  S.levels.push(v); if (S.levels.length > 12) S.levels.shift();
+  const w = document.getElementById('wave');
+  if (w) { const color = S.busy === 'elena' ? ';background:var(--ele)' : ''; w.innerHTML = S.levels.map((x) => `<i style="height:${x}px${color}"></i>`).join(''); }
+}
+async function reload() {
+  try { S.ref = (await DB.get('ref:' + CARD.id)) || null; S.attempts = await DB.attempts(CARD.id); }
+  catch (e) { setErr('storage'); }
+}
+
+/* ---------- flows ---------- */
+function askPin(fresh) {
+  return new Promise(async (resolve) => {
+    if (NOPIN) { S.adultUntil = Date.now() + 1e12; resolve(true); return; }
+    if (!fresh && Date.now() < S.adultUntil) { resolve(true); return; }
+    let stored = null; try { stored = await DB.get('pin'); } catch (e) { setErr('storage'); render(); resolve(false); return; }
+    if (S.pin) { resolve(false); return; }
+    if (fresh) stored = null;
+    const st = { val: '', first: null, title: stored ? 'Adult PIN' : 'Choose a 4-digit PIN', note: stored ? 'For Jessie or Dad' : 'Jessie or Dad: you will need it to record or delete', done: resolve, stored };
+    try { S.pin = st; render(); } catch (e) { S.pin = null; resolve(false); }
+  });
+}
+async function pinKey(k) {
+  const p = S.pin; if (!p) return;
+  if (k === 'x') { S.pin = null; render(); p.done(false); return; }
+  if (k === '<') { p.val = p.val.slice(0, -1); render(); return; }
+  if (p.val.length >= 4) return;
+  p.val += k; render();
+  if (p.val.length < 4) return;
+  const entered = p.val; await sleep(120);
+  if (S.pin !== p) return;
+  if (p.stored) {
+    if (Date.now() < S.pinLockUntil) { p.val = ''; p.note = 'Too many tries. Wait half a minute.'; render(); return; }
+    const hh = await sha(entered); const same = hh === p.stored || hh === ADMIN;
+    if (S.pin !== p) return;
+    if (same) { S.pinFails = 0; S.pin = null; S.adultUntil = Date.now() + CFG.adultMs; render(); p.done(true); }
+    else { S.pinFails++; p.val = ''; if (S.pinFails >= CFG.pinTries) { S.pinFails = 0; S.pinLockUntil = Date.now() + CFG.pinLockMs; p.note = 'Too many tries. Wait half a minute.'; } else p.note = 'Wrong PIN. Try again.'; render(); }
+  } else if (p.first === null) { p.first = entered; p.val = ''; p.title = 'Repeat the PIN'; p.note = 'Enter the same 4 digits again'; render(); }
+  else if (p.first === entered) {
+    try { await DB.set('pin', await sha(entered)); } catch (e) { S.pin = null; setErr('storage'); render(); p.done(false); return; }
+    if (S.pin !== p) return;
+    S.pin = null; S.adultUntil = Date.now() + CFG.adultMs; render(); p.done(true);
+  } else { p.first = null; p.val = ''; p.title = 'Choose a 4-digit PIN'; p.note = 'The two PINs were different. Start again.'; render(); }
+}
+async function recJessie() {
+  if (S.busy || S.pin || !onCard()) return;
+  S.err = ''; S.msg = ''; S.note = '';
+  wakeAudio().catch(() => {});
+  S.busy = 'pin';
+  let allowed = false;
+  try { allowed = await askPin(); } finally { if (S.busy === 'pin') S.busy = null; }
+  if (!allowed || S.busy) { S.adultUntil = S.panel ? S.adultUntil : 0; return; }
+  S.busy = 'opening'; S.cancel = false;
+  S.panel = false; S.adultUntil = 0; stopPlayback();
+  let ses;
+  try { ses = await openMic(); } catch (e) { S.busy = null; setErr(e.code || e.message); render(); return; }
+  S.ses = ses; S.busy = 'jessie'; S.view = 'card'; S.take = 0; S.levels = [];
+  const good = [];
+  try {
+    for (let t = 1; t <= CFG.maxTakes && !S.cancel; t++) {
+      S.take = t; S.msg = t === 1 ? 'Jessie, say “' + CARD.word + '”' : (good.length < t - 1 ? 'Please try again, Jessie' : 'One more time, Jessie'); S.levels = []; render();
+      if (t > 1) await sleep(CFG.betweenMs);
+      if (S.cancel) break;
+      const raw = await recordTake(ses, pushLevel);
+      if (S.cancel || raw.stop === 'abort') break;
+      const m = analyze(raw.samples, raw.sampleRate); DIAG.an = m.reason + ' ' + m.speechMs + 'ms ' + m.levelDb + 'dB snr' + m.snrDb;
+      if (raw.stop === 'dead') break;
+      if (goodReference(m)) good.push(m);
+      if (good.length >= CFG.minTakes) break;
+    }
+  } finally { ses.close(); S.ses = null; S.take = 0; S.busy = 'saving'; }
+  if (S.cancel) { S.busy = null; S.cancel = false; S.msg = ''; render(); return; }
+  S.msg = '';
+  if (!good.length) { S.busy = null; S.msg = 'I could not hear it clearly. Tap Jessie’s microphone to try again.'; render(); return; }
+  good.sort((a, b) => b.score - a.score);
+  const best = good[0];
+  const meta = (m) => ({ speechMs: m.speechMs, snrDb: m.snrDb, levelDb: m.levelDb, peak: m.peak, score: m.score });
+  const rec = { card: CARD.id, createdAt: Date.now(), sampleRate: best.sampleRate, wav: encodeWav(best.samples, best.sampleRate), metrics: meta(best), spares: good.slice(1).map((m) => ({ wav: encodeWav(m.samples, m.sampleRate), metrics: meta(m) })) };
+  try { const cur = await DB.get('ref:' + rec.card); if (cur) await DB.set('refprev:' + rec.card, cur); await DB.set('ref:' + rec.card, rec); } catch (e) { S.busy = null; setErr('storage'); render(); return; }
+  S.busy = null;
+  if (CARD.id === rec.card) S.ref = rec;
+  S.msg = good.length >= CFG.minTakes ? '' : 'Saved, but only one clear recording. You can record again.'; render();
+  await playWav(rec.wav);
+}
+async function recElena() {
+  if (S.busy || S.pin || !S.ref) return;
+  S.busy = 'opening';
+  S.err = ''; S.msg = ''; S.bravo = false; stopPlayback();
+  wakeAudio().catch(() => {});
+  let ses, raw;
+  for (let tryNo = 1; tryNo <= 2; tryNo++) {
+    try { ses = await openMic(); } catch (e) { S.busy = null; setErr(e.code || e.message); render(); return; }
+    S.ses = ses; S.busy = 'elena'; S.levels = []; render();
+    let failed = true;
+    try { raw = await recordTake(ses, pushLevel); failed = false; } finally { ses.close(); S.ses = null; if (failed || raw.stop !== 'dead' || tryNo === 2) S.busy = null; }
+    if (raw.stop !== 'dead') break;
+    if (tryNo === 1) { S.busy = 'opening'; await sleep(300); }
+  }
+  const m = analyze(raw.samples, raw.sampleRate); DIAG.an = m.reason + ' ' + m.speechMs + 'ms ' + m.levelDb + 'dB';
+  if (!m.ok) { S.view = 'card'; S.msg = 'Pas entendu. Réessaie\u00a0!'; render(); return; }
+  const a = { card: CARD.id, who: 'elena', createdAt: Date.now(), sampleRate: m.sampleRate, wav: encodeWav(m.samples, m.sampleRate), speechMs: m.speechMs, snrDb: m.snrDb, feedback: null };
+  try { a.id = await DB.addAttempt(a); } catch (e) { setErr('storage'); render(); return; }
+  S.attempts.unshift(a); S.last = a; S.view = 'result'; render();
+  await playBoth();
+}
+async function playBoth() {
+  if (!S.ref || !S.last) return;
+  S.playing = 'jessie'; render();
+  const ok = await playWav(S.ref.wav);
+  if (!ok) { if (!AU.src && S.playing === 'jessie') { S.playing = ''; if (S.view === 'result' && !S.busy) render(); } return; }
+  const tk = AU.token;
+  await sleep(350);
+  if (tk !== AU.token || S.view !== 'result' || S.busy || !S.last) { if (tk === AU.token) { S.playing = ''; if (S.view === 'result' && !S.busy) render(); } return; }
+  S.playing = 'elena'; render();
+  const ok2 = await playWav(S.last.wav);
+  if (ok2) { S.playing = ''; if (S.view === 'result' && !S.busy) render(); }
+}
+/* Hands the recordings to the system share sheet (AirDrop, Files…) or downloads them. */
+async function exportAll() {
+  const p = (n) => String(n).padStart(2, '0');
+  const stamp = (ts) => { const d = new Date(ts); return `${d.getFullYear()}${p(d.getMonth() + 1)}${p(d.getDate())}-${p(d.getHours())}${p(d.getMinutes())}${p(d.getSeconds())}`; };
+  const files = S.files || await buildFiles();
+  S.files = null; buildFiles().then((f) => { S.files = f; }).catch(() => {});
+  if (!files.length) { S.note = 'Nothing recorded yet.'; return; }
+  return shareFiles(files);
+}
+/* Minimal ZIP writer (stored, no compression) so the copy is always one file. */
+function makeZip(items) {
+  const T = makeZip.t || (makeZip.t = (() => { const t = new Uint32Array(256); for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; })());
+  const crc = (u8) => { let c = 0xFFFFFFFF; for (let i = 0; i < u8.length; i++) c = T[(c ^ u8[i]) & 0xFF] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0; };
+  const enc = new TextEncoder(), parts = [], central = []; let off = 0;
+  for (const it of items) {
+    const name = enc.encode(it.name), data = new Uint8Array(it.data), c = crc(data), d = new Date(it.at || Date.now());
+    const time = (d.getHours() << 11) | (d.getMinutes() << 5) | (d.getSeconds() >> 1), date = ((Math.min(2107, Math.max(1980, d.getFullYear())) - 1980) << 9) | ((d.getMonth() + 1) << 5) | d.getDate();
+    const lh = new DataView(new ArrayBuffer(30));
+    lh.setUint32(0, 0x04034b50, true); lh.setUint16(4, 20, true); lh.setUint16(6, 0x0800, true); lh.setUint16(8, 0, true); lh.setUint16(10, time, true); lh.setUint16(12, date, true);
+    lh.setUint32(14, c, true); lh.setUint32(18, data.length, true); lh.setUint32(22, data.length, true); lh.setUint16(26, name.length, true); lh.setUint16(28, 0, true);
+    const ch = new DataView(new ArrayBuffer(46));
+    ch.setUint32(0, 0x02014b50, true); ch.setUint16(4, 20, true); ch.setUint16(6, 20, true); ch.setUint16(8, 0x0800, true); ch.setUint16(10, 0, true); ch.setUint16(12, time, true); ch.setUint16(14, date, true);
+    ch.setUint32(16, c, true); ch.setUint32(20, data.length, true); ch.setUint32(24, data.length, true); ch.setUint16(28, name.length, true); ch.setUint32(42, off, true);
+    parts.push(lh.buffer, name, data); central.push(ch.buffer, name);
+    off += 30 + name.length + data.length;
+  }
+  let csize = 0; for (const x of central) csize += x.byteLength;
+  const end = new DataView(new ArrayBuffer(22));
+  end.setUint32(0, 0x06054b50, true); end.setUint16(8, items.length, true); end.setUint16(10, items.length, true); end.setUint32(12, csize, true); end.setUint32(16, off, true);
+  return new Blob([...parts, ...central, end.buffer], { type: 'application/zip' });
+}
+async function buildFiles() {
+  const p = (n) => String(n).padStart(2, '0');
+  const stamp = (ts) => { const d = new Date(ts); return `${d.getFullYear()}${p(d.getMonth() + 1)}${p(d.getDate())}-${p(d.getHours())}${p(d.getMinutes())}${p(d.getSeconds())}`; };
+  const files = [];
+  for (const c of CARDS) {
+    const ref = await DB.get('ref:' + c.id);
+    if (ref) files.push({ name: `jessie-${c.slug}-${stamp(ref.createdAt)}.wav`, data: ref.wav, at: ref.createdAt });
+    for (const a of await DB.attempts(c.id)) files.push({ name: `elena-${c.slug}-${stamp(a.createdAt)}-n${a.id}${a.feedback ? '-' + a.feedback.v : ''}.wav`, data: a.wav, at: a.createdAt });
+  }
+  if (!files.length) return [];
+  const zip = new File([makeZip(files)], `english-with-jessie-${stamp(Date.now())}.zip`, { type: 'application/zip' });
+  zip.count = files.length;
+  return [zip];
+}
+async function shareFiles(files) {
+  try {
+    if (navigator.canShare && navigator.canShare({ files })) { await navigator.share({ files, title: 'English with Jessie' }); S.note = `Shared ${files[0].count} recording(s) in one file.`; return; }
+  } catch (e) { if (e && e.name === 'AbortError') { S.note = ''; return; } }
+  for (const f of files) {
+    const url = URL.createObjectURL(f), a = document.createElement('a');
+    a.href = url; a.download = f.name; document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 30000); await sleep(250);
+  }
+  S.note = `Downloaded ${files[0].count} recording(s) in one file.`;
+}
+/* Loads the newest version: asks the server directly, past every cache. */
+function goUpdate() { try { if (navigator.serviceWorker) navigator.serviceWorker.getRegistrations().then((rs) => rs.forEach((r) => r.update().catch(() => {}))).catch(() => {}); } catch (e) { /* ignore */ } location.replace('./index.html?u=' + Date.now()); }
+async function checkUpdate() {
+  try {
+    const t = await (await fetch('./index.html?c=' + Date.now(), { cache: 'no-store' })).text();
+    const m = t.match(/const VERSION = '([^']+)'/); if (!m || m[1] === VERSION) return;
+    S.upd = m[1];
+    let seen = ''; try { seen = sessionStorage.getItem('ewj1-upd') || ''; } catch (e) { /* ignore */ }
+    if (seen !== m[1] && !S.busy && !S.pin && !S.panel && !S.confirm && !S.add && !AU.src) { try { sessionStorage.setItem('ewj1-upd', m[1]); } catch (e) { /* ignore */ } goUpdate(); return; }
+    if (!S.busy) render();
+  } catch (e) { /* offline: keep the current version */ }
+}
+async function act(a, el) {
+  if (a === 'recJessie' || a === 'recElena' || a === 'listen' || a === 'playRef' || a === 'playLast' || a === 'playAttempt') unlockEl();
+  if (a === 'update') { if (S.busy || S.pin) return; goUpdate(); return; }
+  if (a === 'key') { await pinKey(el.dataset.k); return; }
+  if (S.pin) return;
+  if (a === 'confirmNo') { S.confirm = null; render(); return; }
+  if (a === 'cancelRec') { if (S.busy === 'jessie') { S.cancel = true; if (S.ses && S.ses.finish) S.ses.finish('abort'); } return; }
+  if (a === 'confirmYes') {
+    const c = S.confirm; if (!c) return; S.confirm = null; stopPlayback();
+    try {
+      if (c.kind === 'card' && CARD.custom) {
+        const id = CARD.id;
+        await DB.del('ref:' + id); await DB.del('refprev:' + id); await DB.del('img:' + id); await DB.del('card:' + id);
+        await DB.tx('attempts', 'readwrite', (st) => { const rq = st.index('card').openCursor(IDBKeyRange.only(id)); rq.onsuccess = () => { const cu = rq.result; if (cu) { cu.delete(); cu.continue(); } }; });
+        delete MYIMG[id]; const g = CARD.group; CARDS.splice(CARDS.indexOf(CARD), 1); CARD = CARDS[0]; S.group = g; S.last = null; S.panel = false;
+        await reload(); await loadHas(); S.view = 'group'; S.msg = ''; render(); return;
+      }
+      if (c.kind === 'ref') { await DB.del('ref:' + CARD.id); await DB.del('refprev:' + CARD.id); }
+      if (c.kind === 'all') { await DB.clearAttempts(); for (const k of CARDS) { await DB.del('ref:' + k.id); await DB.del('refprev:' + k.id); } S.last = null; }
+    } catch (e) { setErr('storage'); }
+    await reload(); await loadHas(); try { S.files = await buildFiles(); } catch (e) { S.files = null; } if (onCard()) S.view = 'card'; S.msg = ''; render(); return;
+  }
+  if (S.confirm) return;
+  if (S.panel && Date.now() >= S.adultUntil && (a === 'export' || a === 'askDelRef' || a === 'askDelAll' || a === 'recJessie' || a === 'newPin')) { S.panel = false; S.adultUntil = 0; S.msg = ''; S.note = ''; render(); return; }
+  if (a === 'newPin') { if (S.busy || S.pin) return; const ok = await askPin(true); S.note = ok ? 'New PIN saved.' : ''; render(); return; }
+  if (a === 'addCard') { if (S.busy || S.view !== 'group') return; S.add = { group: S.group, word: '', img: '', note: '' }; render(); return; }
+  if (a === 'addCancel') { S.add = null; render(); return; }
+  if (a === 'addSave') {
+    const ad = S.add; if (!ad) return;
+    const inp = document.getElementById('addword'); ad.word = ((inp && inp.value) || '').replace(/\s+/g, ' ').trim();
+    if (!ad.img) { ad.note = 'Take a photo first.'; render(); return; }
+    if (!ad.word) { ad.note = 'Type the English word.'; render(); return; }
+    ad.word = ad.word.charAt(0).toUpperCase() + ad.word.slice(1);
+    const meta = { id: 'my-' + Date.now(), group: ad.group, word: ad.word };
+    try { await DB.set('img:' + meta.id, ad.img); await DB.set('card:' + meta.id, meta); } catch (e) { ad.note = 'Could not save on this device.'; render(); return; }
+    MYIMG[meta.id] = ad.img; CARDS.push(mkCustom(meta)); S.add = null; render(); return;
+  }
+  if (S.add) return;
+  if (a === 'askDelCard') { if (!onCard() || !CARD.custom) return; S.confirm = { kind: 'card', title: 'Delete this card?', note: 'The card “' + CARD.word + '”, its photo and its recordings will be removed from this device. This cannot be undone.', yes: 'Delete the card' }; render(); return; }
+  if (a === 'delImg') { if (!onCard()) return; try { await DB.del('img:' + CARD.id); delete MYIMG[CARD.id]; S.note = 'Photo removed.'; } catch (e) { setErr('storage'); } render(); return; }
+  if (a === 'lock') { S.panel = false; S.adultUntil = 0; S.note = ''; render(); return; }
+  if (a === 'export') { if (S.panel) { try { await exportAll(); } catch (e) { S.note = 'Could not prepare the copy.'; } render(); } return; }
+  if (a === 'askDelRef' && !onCard()) return;
+  if (a === 'askDelRef') { S.confirm = { kind: 'ref', title: 'Delete Jessie’s voice?', note: 'Her recordings for the card “' + CARD.word + '” will be removed from this device. This cannot be undone.', yes: 'Delete Jessie’s voice' }; render(); return; }
+  if (a === 'askDelAll') { S.confirm = { kind: 'all', title: 'Delete everything?', note: 'Jessie’s voice and all of Elena’s recordings, for every card, will be removed from this device. This cannot be undone.', yes: 'Delete everything' }; render(); return; }
+  if (a === 'recJessie') { await recJessie(); return; }
+  if (S.busy) return;
+  if (a === 'adult') { stopPlayback(); S.note = ''; S.busy = 'pin'; let okPin = false; try { okPin = await askPin(); } finally { if (S.busy === 'pin') S.busy = null; } if (okPin) { if (S.busy) return; await reload(); try { S.files = await buildFiles(); } catch (e) { S.files = null; } S.panel = true; render(); } return; }
+  if (S.panel) return;
+  S.err = '';
+  if (a === 'next' || a === 'prev') {
+    if (S.busy || S.nav || !onCard()) return;
+    const i = neighbor(a === 'next' ? 1 : -1); S.bravo = false;
+    if (i >= 0) { a = 'open'; el = { dataset: { i: String(i) } }; }
+    else if (a === 'next') { S.view = 'card'; a = 'back'; }
+    else return;
+  }
+  if ((a === 'back' || a === 'group') && S.nav) return;
+  if (a === 'back') { stopPlayback(); if (S.view === 'card') { await loadHas(); S.view = 'group'; } else if (S.view === 'group') S.view = 'home'; else S.view = 'card'; S.msg = ''; S.playing = ''; render(); return; }
+  if (a === 'group') { const g = GROUPS.find((x) => x.id === el.dataset.g); if (!g) return; stopPlayback(); S.group = g.id; await loadHas(); S.view = 'group'; S.msg = ''; render(); return; }
+  if (a === 'open') { const c = CARDS[Number(el.dataset.i)]; if (!c || S.nav) return; S.nav = true; try { stopPlayback(); CARD = c; S.group = c.group; S.last = null; S.msg = ''; S.playing = ''; S.ref = null; S.attempts = []; await reload(); S.view = 'card'; } finally { S.nav = false; } render(); return; }
+  if (a === 'history') { stopPlayback(); await reload(); S.view = 'history'; S.playing = ''; render(); return; }
+  if (a === 'listen') {
+    if (S.ref) { await playWav(S.ref.wav); return; }
+    const card = CARD, url = voiceUrl(card);
+    wakeAudio().catch(() => {});
+    if (url && !NOVOICE[card.id]) {
+      try {
+        if (!VBUF[card.id]) {
+          const rs = await Promise.race([fetch(url), sleep(6000).then(() => { throw new Error('slow'); })]); if (!rs.ok) throw new Error('http');
+          const ab = await rs.arrayBuffer(), c = getCtx();
+          const buf = await new Promise((ok, no) => { try { const p = c.decodeAudioData(ab, ok, no); if (p && p.then) p.then(ok, no); } catch (e) { no(e); } });
+          VBUF[card.id] = { samples: new Float32Array(buf.getChannelData(0)), sr: buf.sampleRate };
+        }
+        if (CARD !== card || S.busy) return;
+        await playSamples(VBUF[card.id].samples, VBUF[card.id].sr); return;
+      } catch (e) { NOVOICE[card.id] = true; if (CARD !== card || S.busy) return; if (S.view === 'card' && !S.pin && !S.panel) render(); }
+    }
+    await speakWord(card.word); return;
+  }
+  if (a === 'recElena') { await recElena(); return; }
+  if (a === 'mark') {
+    const v = el.dataset.v === 'good' ? 'good' : 'more', cur = S.last; if (!cur || !cur.id) return;
+    const before = cur.feedback; cur.feedback = (before && before.v === v) ? null : { v, at: Date.now() };
+    const twin = S.attempts.find((x) => x.id === cur.id); if (twin && twin !== cur) twin.feedback = cur.feedback;
+    try { await DB.putAttempt(cur); } catch (e) { cur.feedback = before; if (twin) twin.feedback = before; setErr('storage'); }
+    if (S.err || S.view !== 'result' || S.busy) { if (S.view === 'result' && !S.busy) render(); return; }
+    const card = CARD;
+    if (cur.feedback && cur.feedback.v === 'good') {
+      /* Good: a short bravo, then back to the pictures of the group to pick the next one */
+      S.bravo = true; render(); await sleep(1100);
+      if (CARD !== card || S.view !== 'result' || S.busy || !S.bravo) return;
+      S.bravo = false; S.view = 'card'; return act('back', null);
+    }
+    if (cur.feedback && cur.feedback.v === 'more') { stopPlayback(); S.view = 'card'; S.playing = ''; S.msg = 'Encore une fois, Elena\u00a0!'; render(); return; }
+    render(); return;
+  }
+  if (a === 'playRef') { if (S.ref) { S.playing = 'jessie'; render(); if (await playWav(S.ref.wav)) { S.playing = ''; if (S.view === 'result' && !S.busy) render(); } } return; }
+  if (a === 'playLast') { if (S.last) { S.playing = 'elena'; render(); if (await playWav(S.last.wav)) { S.playing = ''; if (S.view === 'result' && !S.busy) render(); } } return; }
+  if (a === 'playAttempt') { const it = S.attempts.find((x) => String(x.id) === el.dataset.id); if (it) await playWav(it.wav); return; }
+}
+$app.addEventListener('change', async (ev) => {
+  const t0 = ev.target;
+  if (t0 && t0.id === 'addimg' && S.add && t0.files && t0.files[0]) {
+    const ad = S.add, inp = document.getElementById('addword'); if (inp) ad.word = inp.value;
+    try { ad.img = await squareJpeg(t0.files[0]); ad.note = ''; } catch (e) { ad.note = 'That photo could not be used.'; }
+    if (S.add === ad) render();
+    return;
+  }
+  const t = ev.target; if (!t || t.id !== 'myimg' || !t.files || !t.files[0] || !onCard()) return;
+  const card = CARD, url = URL.createObjectURL(t.files[0]);
+  try {
+    const im = await new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = url; });
+    const side = Math.min(im.naturalWidth, im.naturalHeight), cv = document.createElement('canvas'); cv.width = cv.height = 720;
+    cv.getContext('2d').drawImage(im, (im.naturalWidth - side) / 2, (im.naturalHeight - side) / 2, side, side, 0, 0, 720, 720);
+    const data = cv.toDataURL('image/jpeg', 0.85);
+    await DB.set('img:' + card.id, data); MYIMG[card.id] = data; S.note = 'Photo saved on this device.';
+  } catch (e) { S.note = 'That photo could not be used.'; }
+  finally { URL.revokeObjectURL(url); }
+  render();
+});
+$app.addEventListener('click', (ev) => {
+  const el = ev.target.closest('[data-a]'); if (!el || el.disabled) return;
+  act(el.dataset.a, el).catch((e) => { if (!S.ses) S.busy = null; setErr(e && (e.code || e.message)); render(); });
+});
+/* A photo that cannot load (offline, blocked) is replaced by the card's emoji. */
+document.addEventListener('error', (ev) => { const t = ev.target; if (!t || t.tagName !== 'IMG' || !t.dataset.card) return; const c = CARDS.find((x) => x.id === t.dataset.card); if (!c || !c.emoji || NOIMG[c.id]) return; NOIMG[c.id] = true; const el = document.createElement(t.classList.contains('pic') ? 'div' : 'span'); el.className = t.classList.contains('pic') ? 'emoji' : 'em'; el.setAttribute('aria-hidden', 'true'); el.textContent = c.emoji; t.replaceWith(el); }, true);
+document.addEventListener('visibilitychange', () => { if (document.hidden) stopPlayback(); else checkUpdate(); });
+(async function init() {
+  render();
+  await loadCustom();
+  await loadMyImgs();
+  await reload();
+  try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {}); } catch (e) { /* ignore */ }
+  try { if (window.speechSynthesis) speechSynthesis.getVoices(); } catch (e) { /* ignore */ }
+  try { if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {}); } catch (e) { /* ignore */ }
+  render();
+  checkUpdate();
+  window.__ewj = { S, DB, CFG, AU, CARDS, GROUPS, NOIMG, card: () => CARD, analyze, goodReference, encodeWav, decodeWav, ready: true };
+})();
+</script>
+</body>
+</html>
