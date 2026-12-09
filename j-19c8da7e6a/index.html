@@ -88,7 +88,7 @@ button:disabled{cursor:default}
 <script>
 'use strict';
 /* English with Jessie — card "3" beta. Everything stays on this device (IndexedDB). No network calls. */
-const VERSION = 'beta 0.15';
+const VERSION = 'beta 0.16';
 const NOPIN = true;
 const ADMIN = '0261e16727c900aa3339337e5d352a7635bfc291d82dcf26b93560db54ef58fe';
 /* Animal photos other than the dog: CC0, WordPress Photo Directory (wordpress.org/photos). Loaded from its image server; the emoji is the fallback. */
@@ -234,7 +234,7 @@ function analyze(x, sr) {
 function goodReference(m) { return m.ok && m.speechMs <= 4000 && m.snrDb >= 12 && m.clipped < 0.002 && m.levelDb > -62 && !m.cutStart; }
 
 /* ---------- audio: context, playback, recording ---------- */
-const AU = { ctx: null, src: null, token: 0, done: null };
+const AU = { ctx: null, src: null, token: 0, done: null, el: null, elBusy: false };
 const DIAG = { rec: '', play: '', an: '' };
 let MRMODE = false;
 function getCtx() {
@@ -251,9 +251,10 @@ async function playSamples(samples, sr) {
   const my = AU.token;
   audioSession('playback');
   let c = await wakeAudio();
-  if (c.state !== 'running') { try { const pr = c.close(); if (pr && pr.catch) pr.catch(() => {}); } catch (e) { /* ignore */ } AU.ctx = null; c = await wakeAudio(); }
+  for (let i = 0; i < 2 && c.state !== 'running' && my === AU.token; i++) { await sleep(250); c = await wakeAudio(); }
   DIAG.play = c.state;
   if (my !== AU.token) return false;
+  if (c.state !== 'running' && AU.el) { DIAG.play = c.state + '>el'; return playViaEl(samples, sr, my); }
   let peak = 0; for (let i = 0; i < samples.length; i++) { const v = Math.abs(samples[i]); if (v > peak) peak = v; }
   const buf = c.createBuffer(1, Math.max(1, samples.length), sr);
   buf.getChannelData(0).set(samples);
@@ -270,6 +271,23 @@ async function playSamples(samples, sr) {
     timer = setTimeout(() => done(true), (samples.length / sr) * 1000 + 1500);
   });
 }
+/* Second way to play, for when the audio context will not start: a plain audio element that was unlocked by the last tap. */
+const SILENT = 'data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQAAAAA=';
+function unlockEl() { try { if (!AU.el) { AU.el = new Audio(); AU.el.preload = 'auto'; } if (AU.el.paused && !AU.elBusy) { AU.el.src = SILENT; const p = AU.el.play(); if (p && p.catch) p.catch(() => {}); } } catch (e) { /* ignore */ } }
+function playViaEl(samples, sr, my) {
+  return new Promise((res) => {
+    let p = 0; for (let i = 0; i < samples.length; i++) { const v = Math.abs(samples[i]); if (v > p) p = v; }
+    const k = p > 0 ? Math.min(150, 0.9 / p) : 1, y = new Float32Array(samples.length); for (let i = 0; i < y.length; i++) y[i] = samples[i] * k;
+    const url = URL.createObjectURL(new Blob([encodeWav(y, sr)], { type: 'audio/wav' })), el = AU.el;
+    let fin = false, timer = 0;
+    const done = (ok) => { if (fin) return; fin = true; clearTimeout(timer); AU.elBusy = false; el.onended = null; el.onerror = null; try { el.pause(); } catch (e) { /* ignore */ } URL.revokeObjectURL(url); if (AU.done === done) AU.done = null; res(ok !== false && my === AU.token); };
+    AU.done = done; AU.elBusy = true;
+    el.onended = () => done(true); el.onerror = () => done(false);
+    el.src = url;
+    try { const pr = el.play(); if (pr && pr.catch) pr.catch(() => { DIAG.play += '!'; done(false); }); } catch (e) { done(false); return; }
+    timer = setTimeout(() => done(true), (samples.length / sr) * 1000 + 1500);
+  });
+}
 function playWav(wav) { const d = decodeWav(wav); return playSamples(d.samples, d.sampleRate); }
 function speakWord(text) {
   return new Promise((res) => {
@@ -279,9 +297,9 @@ function speakWord(text) {
       const u = new SpeechSynthesisUtterance(text); u.lang = 'en-GB'; u.rate = 0.85;
       const v = speechSynthesis.getVoices().find((x) => /^en[-_]GB/i.test(x.lang));
       if (v) u.voice = v;
-      u.onend = () => res(true); u.onerror = () => res(false);
-      speechSynthesis.speak(u);
-      setTimeout(() => res(true), 4000);
+      let t = 0; u.onend = () => { clearTimeout(t); res(true); }; u.onerror = () => { clearTimeout(t); res(false); };
+      setTimeout(() => { try { speechSynthesis.speak(u); } catch (e) { res(false); } }, 60);
+      t = setTimeout(() => res(true), 4000);
     } catch (e) { res(false); }
   });
 }
@@ -336,15 +354,18 @@ async function openMic() {
   };
   return ses;
 }
+/* iPad can deliver the microphone at a few percent of full level. Bring a quiet take up to a normal level before it is judged and saved. */
+function boost(x) { let p = 0; for (let i = 0; i < x.length; i++) { const v = x[i] < 0 ? -x[i] : x[i]; if (v > p) p = v; } if (p > 0.001 && p < 0.3) { const k = 0.5 / p; for (let i = 0; i < x.length; i++) x[i] *= k; } return p; }
 /* Records one take; stops by itself after speech + silence, or on timeout. */
 function recordTake(ses, onLevel) {
   return new Promise((res) => {
     const sr = ses.sampleRate, chunks = [];
-    let total = 0, floor = 0.002, started = false, speechRun = 0, silentMs = 0, elapsed = 0, finished = false, pk = 0, dead = 0;
+    let total = 0, floor = 0.001, started = false, speechRun = 0, silentMs = 0, elapsed = 0, finished = false, pk = 0, dead = 0;
     const finish = (why) => {
       if (finished) return; finished = true; ses.onChunk = null; ses.finish = null; clearTimeout(guard); clearTimeout(dead); stopMr();
       const tr = ses.track; DIAG.rec = `${why} n${chunks.length} pk${pk.toFixed(3)} ${ses.ctx ? ses.ctx.state : '?'} ${sr} ${tr ? (tr.muted ? 'muted' : 'live') + '/' + tr.readyState : 'notrack'}`;
       const all = new Float32Array(total); let o = 0; for (const ch of chunks) { all.set(ch, o); o += ch.length; }
+      boost(all);
       res({ samples: all, sampleRate: sr, stop: why });
     };
     let guard = 0;
@@ -376,7 +397,8 @@ function recordTake(ses, onLevel) {
         finished = true; ses.onChunk = null; ses.finish = null; clearTimeout(guard); clearTimeout(dead);
         MRMODE = true;
         DIAG.rec = `mr ${mrType} ${Math.round(ab.byteLength / 1024)}k ${Math.round(d.length / buf.sampleRate * 1000)}ms pk${p2.toFixed(3)} ${buf.sampleRate}`;
-        res({ samples: new Float32Array(d), sampleRate: buf.sampleRate, stop: 'mr' });
+        const cp = new Float32Array(d); boost(cp);
+        res({ samples: cp, sampleRate: buf.sampleRate, stop: 'mr' });
       } catch (e) { DIAG.an = 'mr fail ' + (e && (e.name || e.message) || ''); finish('dead'); }
     };
     ses.finish = (why) => { stopMr(); finish(why); };
@@ -390,7 +412,7 @@ function recordTake(ses, onLevel) {
       const rms = Math.sqrt(s / ch.length), ms = ch.length / sr * 1000;
       elapsed += ms;
       if (rms < floor) floor = Math.max(rms, 1e-4); else floor = Math.min(floor * 1.02, 0.05);
-      const speech = rms > Math.max(floor * 3.5, 0.0015);
+      const speech = rms > Math.max(floor * 3.5, 0.0008);
       if (onLevel) onLevel(rms);
       if (speech) { speechRun++; silentMs = 0; if (speechRun >= 2) started = true; } else { speechRun = 0; if (started) silentMs += ms; }
       if (started && silentMs >= CFG.endSilenceMs) { clearTimeout(guard); finish('silence'); }
@@ -665,6 +687,7 @@ async function checkUpdate() {
   } catch (e) { /* offline: keep the current version */ }
 }
 async function act(a, el) {
+  if (a === 'recJessie' || a === 'recElena' || a === 'listen' || a === 'playRef' || a === 'playLast' || a === 'playAttempt') unlockEl();
   if (a === 'update') { if (S.busy || S.pin) return; goUpdate(); return; }
   if (a === 'key') { await pinKey(el.dataset.k); return; }
   if (S.pin) return;
