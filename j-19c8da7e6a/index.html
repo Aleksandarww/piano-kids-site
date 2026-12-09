@@ -88,7 +88,7 @@ button:disabled{cursor:default}
 <script>
 'use strict';
 /* English with Jessie — card "3" beta. Everything stays on this device (IndexedDB). No network calls. */
-const VERSION = 'beta 0.13';
+const VERSION = 'beta 0.14';
 const NOPIN = true;
 const ADMIN = '0261e16727c900aa3339337e5d352a7635bfc291d82dcf26b93560db54ef58fe';
 /* Animal photos other than the dog: CC0, WordPress Photo Directory (wordpress.org/photos). Loaded from its image server; the emoji is the fallback. */
@@ -361,6 +361,9 @@ function recordTake(ses, onLevel) {
     const viaRecorder = async () => {
       if (finished) return;
       if (!mr) { finish('dead'); return; }
+      /* no live level in this mode: keep the bars moving so it is clear that recording is on */
+      let k = 0; const pulse = setInterval(() => { if (finished) { clearInterval(pulse); return; } k++; if (onLevel) onLevel(0.02 + 0.03 * Math.abs(Math.sin(k / 2))); }, 90);
+      setTimeout(() => clearInterval(pulse), 6000);
       await sleep(2200);
       if (finished) return;
       await stopMr();
@@ -401,7 +404,7 @@ function recordTake(ses, onLevel) {
 async function sha(s) { const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode('ewj:' + s)); return Array.from(new Uint8Array(b)).map((x) => x.toString(16).padStart(2, '0')).join(''); }
 
 /* ---------- state + rendering ---------- */
-const S = { view: 'home', group: 'numbers', has: {}, ref: null, attempts: [], busy: null, take: 0, takeOk: [], msg: '', err: '', last: null, playing: '', adultUntil: 0, pin: null, confirm: null, panel: false, levels: [], nav: false, files: null, ses: null, cancel: false, pinFails: 0, pinLockUntil: 0, note: '' };
+const S = { view: 'home', group: 'numbers', has: {}, ref: null, attempts: [], busy: null, take: 0, takeOk: [], msg: '', err: '', last: null, playing: '', adultUntil: 0, pin: null, confirm: null, panel: false, levels: [], nav: false, files: null, ses: null, cancel: false, pinFails: 0, pinLockUntil: 0, note: '', upd: '' };
 function setErr(code) {
   S.err = { denied: 'The microphone is blocked. Allow it for this page in the browser settings, then tap again.', nomic: 'No microphone was found on this device.', unsupported: 'This browser cannot record here. Open the page in Safari or Chrome over https.', storage: 'Could not save on this device. Free some space and try again.', audio: 'The microphone could not start. Close other apps that use it and try again.', slow: 'The microphone did not answer. Tap again and choose Allow.', no_audio: 'This browser cannot play sound here.' }[code] || 'Something went wrong. Please try again.';
 }
@@ -452,7 +455,7 @@ function render() {
        <button class="link" data-a="history">History</button>`;
   }
   if (S.err) out += `<div class="err" role="alert">${esc(S.err)}</div>`;
-  out += `<div class="foot">${VERSION} · saved on this device only${DIAG.rec || DIAG.play ? `<br><span style="opacity:.55;font-size:10px">${esc('rec ' + DIAG.rec + ' | ' + DIAG.an + ' | play ' + DIAG.play)}</span>` : ''}</div>`;
+  out += `<div class="foot">${VERSION} · saved on this device only <button data-a="update" aria-label="Update the app" style="margin-left:10px;padding:7px 14px;border:1.5px solid currentColor;border-radius:999px;background:none;color:inherit;font:inherit;font-size:12px">↻ ${S.upd ? 'Update now' : 'Update'}</button>${DIAG.rec || DIAG.play ? `<br><span style="opacity:.55;font-size:10px">${esc('rec ' + DIAG.rec + ' | ' + DIAG.an + ' | play ' + DIAG.play)}</span>` : ''}</div>`;
   if (S.pin) {
     const p = S.pin, dots = [0, 1, 2, 3].map((i) => `<i class="${i < p.val.length ? 'f' : ''}"></i>`).join('');
     const keys = ['1', '2', '3', '4', '5', '6', '7', '8', '9', 'x', '0', '<'].map((k) => `<button data-a="key" data-k="${k}" aria-label="${k === 'x' ? 'Cancel' : k === '<' ? 'Delete' : k}">${k === 'x' ? '✕' : k === '<' ? '⌫' : k}</button>`).join('');
@@ -649,7 +652,20 @@ async function shareFiles(files) {
   }
   S.note = `Downloaded ${files[0].count} recording(s) in one file.`;
 }
+/* Loads the newest version: asks the server directly, past every cache. */
+function goUpdate() { try { if (navigator.serviceWorker) navigator.serviceWorker.getRegistrations().then((rs) => rs.forEach((r) => r.update().catch(() => {}))).catch(() => {}); } catch (e) { /* ignore */ } location.replace('./index.html?u=' + Date.now()); }
+async function checkUpdate() {
+  try {
+    const t = await (await fetch('./index.html?c=' + Date.now(), { cache: 'no-store' })).text();
+    const m = t.match(/const VERSION = '([^']+)'/); if (!m || m[1] === VERSION) return;
+    S.upd = m[1];
+    let seen = ''; try { seen = sessionStorage.getItem('ewj-upd') || ''; } catch (e) { /* ignore */ }
+    if (seen !== m[1] && !S.busy && !S.pin && !S.panel && !S.confirm && !AU.src) { try { sessionStorage.setItem('ewj-upd', m[1]); } catch (e) { /* ignore */ } goUpdate(); return; }
+    if (!S.busy) render();
+  } catch (e) { /* offline: keep the current version */ }
+}
 async function act(a, el) {
+  if (a === 'update') { if (S.busy || S.pin) return; goUpdate(); return; }
   if (a === 'key') { await pinKey(el.dataset.k); return; }
   if (S.pin) return;
   if (a === 'confirmNo') { S.confirm = null; render(); return; }
@@ -699,7 +715,7 @@ $app.addEventListener('click', (ev) => {
 });
 /* A photo that cannot load (offline, blocked) is replaced by the card's emoji. */
 document.addEventListener('error', (ev) => { const t = ev.target; if (!t || t.tagName !== 'IMG' || !t.dataset.card) return; const c = CARDS.find((x) => x.id === t.dataset.card); if (!c || !c.emoji || NOIMG[c.id]) return; NOIMG[c.id] = true; const el = document.createElement(t.classList.contains('pic') ? 'div' : 'span'); el.className = t.classList.contains('pic') ? 'emoji' : 'em'; el.setAttribute('aria-hidden', 'true'); el.textContent = c.emoji; t.replaceWith(el); }, true);
-document.addEventListener('visibilitychange', () => { if (document.hidden) stopPlayback(); });
+document.addEventListener('visibilitychange', () => { if (document.hidden) stopPlayback(); else checkUpdate(); });
 (async function init() {
   render();
   await reload();
@@ -707,6 +723,7 @@ document.addEventListener('visibilitychange', () => { if (document.hidden) stopP
   try { if (window.speechSynthesis) speechSynthesis.getVoices(); } catch (e) { /* ignore */ }
   try { if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {}); } catch (e) { /* ignore */ }
   render();
+  checkUpdate();
   window.__ewj = { S, DB, CFG, AU, CARDS, GROUPS, NOIMG, card: () => CARD, analyze, goodReference, encodeWav, decodeWav, ready: true };
 })();
 </script>
