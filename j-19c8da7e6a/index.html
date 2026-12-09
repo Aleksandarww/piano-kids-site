@@ -88,7 +88,7 @@ button:disabled{cursor:default}
 <script>
 'use strict';
 /* English with Jessie — card "3" beta. Everything stays on this device (IndexedDB). No network calls. */
-const VERSION = 'beta 0.14';
+const VERSION = 'beta 0.15';
 const NOPIN = true;
 const ADMIN = '0261e16727c900aa3339337e5d352a7635bfc291d82dcf26b93560db54ef58fe';
 /* Animal photos other than the dog: CC0, WordPress Photo Directory (wordpress.org/photos). Loaded from its image server; the emoji is the fallback. */
@@ -203,8 +203,8 @@ function analyze(x, sr) {
   const res = { ok: false, reason: 'no_speech', samples: null, sampleRate: sr, speechMs: 0, snrDb: 0, peak: 0, clipped: 0, levelDb: -99, score: -99 };
   if (nf < 5) return res;
   const sorted = Array.from(rms).sort((a, b) => a - b);
-  const floor = Math.max(sorted[Math.floor(nf * 0.1)], 1e-4);
-  const thr = Math.max(floor * 3, 0.006);
+  const floor = Math.max(sorted[Math.floor(nf * 0.1)], 5e-5);
+  const thr = Math.max(floor * 3, 0.0012);
   let first = -1, last = -1, run = 0;
   for (let i = 0; i < nf; i++) {
     if (rms[i] > thr) { run++; if (run >= 3) { if (first < 0) first = i - 2; last = i; } } else run = 0;
@@ -213,7 +213,7 @@ function analyze(x, sr) {
   let sp = 0, spN = 0, no = 0, noN = 0;
   for (let i = 0; i < nf; i++) { if (i >= first && i <= last) { if (rms[i] > thr) { sp += rms[i] * rms[i]; spN++; } } else { no += rms[i] * rms[i]; noN++; } }
   const speechRms = Math.sqrt(sp / Math.max(1, spN));
-  const noiseRms = noN >= 5 ? Math.max(Math.sqrt(no / noN), 1e-4) : floor;
+  const noiseRms = noN >= 5 ? Math.max(Math.sqrt(no / noN), 5e-5) : floor;
   const pad = Math.round(sr * CFG.padMs / 1000);
   const a = Math.max(0, first * fl - pad), b = Math.min(x.length, (last + 1) * fl + pad);
   let peak = 0, clip = 0;
@@ -231,7 +231,7 @@ function analyze(x, sr) {
   return res;
 }
 /* Stricter gate for the teacher's reference voice. */
-function goodReference(m) { return m.ok && m.speechMs <= 4000 && m.snrDb >= 12 && m.clipped < 0.002 && m.levelDb > -40 && !m.cutStart; }
+function goodReference(m) { return m.ok && m.speechMs <= 4000 && m.snrDb >= 12 && m.clipped < 0.002 && m.levelDb > -62 && !m.cutStart; }
 
 /* ---------- audio: context, playback, recording ---------- */
 const AU = { ctx: null, src: null, token: 0, done: null };
@@ -258,7 +258,7 @@ async function playSamples(samples, sr) {
   const buf = c.createBuffer(1, Math.max(1, samples.length), sr);
   buf.getChannelData(0).set(samples);
   const src = c.createBufferSource(), g = c.createGain();
-  g.gain.value = peak > 0 ? Math.min(8, 0.9 / peak) : 1;
+  g.gain.value = peak > 0 ? Math.min(150, 0.9 / peak) : 1;
   src.buffer = buf; src.connect(g); g.connect(c.destination);
   AU.src = src;
   return new Promise((res) => {
@@ -297,7 +297,7 @@ async function openMic() {
   let workletReady = null;
   let stream;
   try {
-    const want = navigator.mediaDevices.getUserMedia({ audio: { channelCount: 1, echoCancellation: false, noiseSuppression: true, autoGainControl: true }, video: false });
+    const want = navigator.mediaDevices.getUserMedia({ audio: { channelCount: 1, echoCancellation: true, noiseSuppression: true, autoGainControl: true }, video: false });
     let late = false, timer = 0;
     const limit = new Promise((_, rej) => { timer = setTimeout(() => { late = true; const e = new Error('timeout'); e.name = 'TimeoutError'; rej(e); }, CFG.micWaitMs); });
     try { stream = await Promise.race([want, limit]); }
@@ -340,7 +340,7 @@ async function openMic() {
 function recordTake(ses, onLevel) {
   return new Promise((res) => {
     const sr = ses.sampleRate, chunks = [];
-    let total = 0, floor = 0.004, started = false, speechRun = 0, silentMs = 0, elapsed = 0, finished = false, pk = 0, dead = 0;
+    let total = 0, floor = 0.002, started = false, speechRun = 0, silentMs = 0, elapsed = 0, finished = false, pk = 0, dead = 0;
     const finish = (why) => {
       if (finished) return; finished = true; ses.onChunk = null; ses.finish = null; clearTimeout(guard); clearTimeout(dead); stopMr();
       const tr = ses.track; DIAG.rec = `${why} n${chunks.length} pk${pk.toFixed(3)} ${ses.ctx ? ses.ctx.state : '?'} ${sr} ${tr ? (tr.muted ? 'muted' : 'live') + '/' + tr.readyState : 'notrack'}`;
@@ -390,7 +390,7 @@ function recordTake(ses, onLevel) {
       const rms = Math.sqrt(s / ch.length), ms = ch.length / sr * 1000;
       elapsed += ms;
       if (rms < floor) floor = Math.max(rms, 1e-4); else floor = Math.min(floor * 1.02, 0.05);
-      const speech = rms > Math.max(floor * 3.5, 0.008);
+      const speech = rms > Math.max(floor * 3.5, 0.0015);
       if (onLevel) onLevel(rms);
       if (speech) { speechRun++; silentMs = 0; if (speechRun >= 2) started = true; } else { speechRun = 0; if (started) silentMs += ms; }
       if (started && silentMs >= CFG.endSilenceMs) { clearTimeout(guard); finish('silence'); }
@@ -479,7 +479,7 @@ function render() {
 function onCard() { return S.view === 'card' || S.view === 'result' || S.view === 'history'; }
 async function loadHas() { try { const ks = await DB.tx('kv', 'readonly', (st) => st.getAllKeys()); const h = {}; for (const k of ks || []) { if (typeof k === 'string' && k.indexOf('ref:') === 0) h[k.slice(4)] = true; } S.has = h; } catch (e) { S.has = {}; } }
 function pushLevel(rms) {
-  const v = Math.max(8, Math.min(64, Math.round(8 + rms * 700)));
+  const v = Math.round(8 + 56 * Math.max(0, Math.min(1, (20 * Math.log10(Math.max(rms, 1e-6)) + 70) / 50)));
   S.levels.push(v); if (S.levels.length > 12) S.levels.shift();
   const w = document.getElementById('wave');
   if (w) { const color = S.busy === 'elena' ? ';background:var(--ele)' : ''; w.innerHTML = S.levels.map((x) => `<i style="height:${x}px${color}"></i>`).join(''); }
