@@ -47,6 +47,7 @@ button:disabled{cursor:default}
 .name{font-size:22px;font-weight:800}
 .mics{margin-top:auto;align-self:stretch;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;padding-top:12px}
 .dim{opacity:.35}
+.navrow{display:flex;justify-content:space-between;align-items:center;width:100%;max-width:520px;margin:0 auto}
 .link{margin-top:10px;min-height:48px;border:0;background:none;font-size:18px;font-weight:800;color:var(--jes);padding:0 16px}
 .msg{margin-top:14px;font-size:clamp(18px,3.2vh,26px);font-weight:800;text-align:center;min-height:30px}
 .wave{margin-top:12px;height:68px;display:flex;align-items:center;gap:7px}
@@ -88,7 +89,7 @@ button:disabled{cursor:default}
 <script>
 'use strict';
 /* English with Jessie — card "3" beta. Everything stays on this device (IndexedDB). No network calls. */
-const VERSION = 'beta 0.16';
+const VERSION = 'beta 0.17';
 const NOPIN = true;
 const ADMIN = '0261e16727c900aa3339337e5d352a7635bfc291d82dcf26b93560db54ef58fe';
 /* Animal photos other than the dog: CC0, WordPress Photo Directory (wordpress.org/photos). Loaded from its image server; the emoji is the fallback. */
@@ -197,6 +198,21 @@ function frameRms(x, sr) {
   for (let i = 0; i < nf; i++) { let s = 0; const o = i * fl; for (let j = 0; j < fl; j++) { const a = x[o + j]; s += a * a; } out[i] = Math.sqrt(s / fl); }
   return { rms: out, fl };
 }
+/* Cleans a take: removes low rumble and turns the background down between and around the sounds of the word. */
+function clean(x, sr, noise) {
+  const n = x.length, y = new Float32Array(n);
+  const rc = 1 / (2 * Math.PI * 90), dt = 1 / sr, al = rc / (rc + dt);
+  let py = 0, px = 0;
+  for (let i = 0; i < n; i++) { const v = al * (py + x[i] - px); px = x[i]; py = v; y[i] = v; }
+  const fl = Math.max(1, Math.round(sr * 0.01)), nf = Math.ceil(n / fl), g = new Float32Array(nf), open = Math.max(noise * 3, 1e-5);
+  for (let f = 0; f < nf; f++) { let e = 0, c = 0; for (let i = f * fl; i < Math.min(n, (f + 1) * fl); i++) { e += y[i] * y[i]; c++; } const r = Math.sqrt(e / Math.max(1, c)) / open; g[f] = r >= 1 ? 1 : Math.max(0.08, r * r); }
+  /* let the gate open a little early and close slowly, so word beginnings and endings are not clipped */
+  for (let f = nf - 2; f >= 0; f--) g[f] = Math.max(g[f], g[f + 1] * 0.7);
+  for (let f = 1; f < nf; f++) g[f] = Math.max(g[f], g[f - 1] * 0.85);
+  let cur = g[0];
+  for (let i = 0; i < n; i++) { const t = g[Math.min(nf - 1, Math.floor(i / fl))]; cur += (t - cur) * 0.002; y[i] *= cur; }
+  return y;
+}
 /* Finds the spoken part, trims silence around it and measures how clean the take is. */
 function analyze(x, sr) {
   const { rms, fl } = frameRms(x, sr), nf = rms.length;
@@ -218,7 +234,7 @@ function analyze(x, sr) {
   const a = Math.max(0, first * fl - pad), b = Math.min(x.length, (last + 1) * fl + pad);
   let peak = 0, clip = 0;
   for (let i = a; i < b; i++) { const v = Math.abs(x[i]); if (v > peak) peak = v; if (v >= 0.985) clip++; }
-  res.samples = x.slice(a, b);
+  res.samples = clean(x.slice(a, b), sr, noiseRms);
   res.speechMs = Math.round((last - first + 1) * CFG.frameMs);
   res.snrDb = Math.round(20 * Math.log10(speechRms / noiseRms) * 10) / 10;
   res.peak = Math.round(peak * 1000) / 1000;
@@ -426,7 +442,7 @@ function recordTake(ses, onLevel) {
 async function sha(s) { const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode('ewj:' + s)); return Array.from(new Uint8Array(b)).map((x) => x.toString(16).padStart(2, '0')).join(''); }
 
 /* ---------- state + rendering ---------- */
-const S = { view: 'home', group: 'numbers', has: {}, ref: null, attempts: [], busy: null, take: 0, takeOk: [], msg: '', err: '', last: null, playing: '', adultUntil: 0, pin: null, confirm: null, panel: false, levels: [], nav: false, files: null, ses: null, cancel: false, pinFails: 0, pinLockUntil: 0, note: '', upd: '' };
+const S = { view: 'home', group: 'numbers', has: {}, ref: null, attempts: [], busy: null, take: 0, takeOk: [], msg: '', err: '', last: null, playing: '', adultUntil: 0, pin: null, confirm: null, panel: false, levels: [], nav: false, files: null, ses: null, cancel: false, pinFails: 0, pinLockUntil: 0, note: '', upd: '', bravo: false };
 function setErr(code) {
   S.err = { denied: 'The microphone is blocked. Allow it for this page in the browser settings, then tap again.', nomic: 'No microphone was found on this device.', unsupported: 'This browser cannot record here. Open the page in Safari or Chrome over https.', storage: 'Could not save on this device. Free some space and try again.', audio: 'The microphone could not start. Close other apps that use it and try again.', slow: 'The microphone did not answer. Tap again and choose Allow.', no_audio: 'This browser cannot play sound here.' }[code] || 'Something went wrong. Please try again.';
 }
@@ -461,12 +477,12 @@ function render() {
     out += topBar(CARD.path, false) + headBlock() + `<div class="msg" id="msg" aria-live="polite">Elena…</div><div class="wave" id="wave" aria-hidden="true">${bars}</div>
       <div class="round" style="margin-top:auto;width:104px;height:104px;background:var(--rec)" role="img" aria-label="Recording Elena">${I.mic(50)}</div><div class="sub" style="margin-top:12px">Listening · stops by itself</div>`;
   } else if (S.view === 'result' && S.last && S.ref) {
-    out += topBar(CARD.path, true) + headBlock() + `<div class="msg">Écoute : Jessie, puis toi</div>
+    out += topBar(CARD.path, true) + headBlock() + `<div class="msg">${S.bravo ? 'Bravo ! \u{1F31F}' : 'Écoute : Jessie, puis toi'}</div>
       <div class="pills"><button class="pill ${S.playing === 'jessie' ? 'on' : ''}" style="color:var(--spk)" data-a="playRef">${I.play(20)}<span>Jessie</span></button><button class="pill ${S.playing === 'elena' ? 'on' : ''}" style="color:var(--ele)" data-a="playLast">${I.play(20)}<span>Elena</span></button></div>
       <div class="sub" style="margin-top:14px">Jessie, how was it?</div>
       <div class="marks" style="margin-top:6px"><button class="mark good ${S.last.feedback && S.last.feedback.v === 'good' ? 'sel' : ''}" data-a="mark" data-v="good" aria-pressed="${S.last.feedback && S.last.feedback.v === 'good' ? 'true' : 'false'}">Good</button><button class="mark more ${S.last.feedback && S.last.feedback.v === 'more' ? 'sel' : ''}" data-a="mark" data-v="more" aria-pressed="${S.last.feedback && S.last.feedback.v === 'more' ? 'true' : 'false'}">More practice</button></div>
       <div class="col" style="margin-top:auto;padding-top:14px"><button class="round" style="width:92px;height:92px;background:var(--ele)" data-a="recElena" aria-label="Elena, record again">${I.mic(44)}</button><div class="sub">Encore</div></div>
-      <button class="link" data-a="history">History</button>`;
+      <div class="navrow"><button class="link" data-a="prev" aria-label="Previous card" ${neighbor(-1) < 0 ? 'disabled style="opacity:.3"' : ''}>‹ Back</button><button class="link" data-a="history">History</button><button class="link" data-a="next" aria-label="Next card">${neighbor(1) < 0 ? 'Finish ✓' : 'Next ›'}</button></div>`;
   } else {
     const has = !!S.ref;
     out += topBar(CARD.path, true) + headBlock() +
@@ -474,7 +490,7 @@ function render() {
       (S.msg ? `<div class="msg" aria-live="polite">${esc(S.msg)}</div>` : '') +
       `<div class="mics"><div class="col"><div class="name">Jessie</div><button class="round" style="width:92px;height:92px;background:var(--jes)" data-a="recJessie" aria-label="Jessie, record your voice">${I.mic(44)}</button><div class="sub">${has ? 'Record again' : 'Say “' + esc(CARD.word) + '”'}</div></div>
        <div class="col ${has ? '' : 'dim'}"><div class="name">Elena</div><button class="round" style="width:92px;height:92px;background:var(--ele)" data-a="recElena" aria-label="Elena, record your voice" ${has ? '' : 'disabled'}>${I.mic(44)}</button><div class="sub">${has ? 'À toi !' : 'After Jessie'}</div></div></div>
-       <button class="link" data-a="history">History</button>`;
+       <div class="navrow"><button class="link" data-a="prev" aria-label="Previous card" ${neighbor(-1) < 0 ? 'disabled style="opacity:.3"' : ''}>‹ Back</button><button class="link" data-a="history">History</button><button class="link" data-a="next" aria-label="Next card">${neighbor(1) < 0 ? 'Finish ✓' : 'Next ›'}</button></div>`;
   }
   if (S.err) out += `<div class="err" role="alert">${esc(S.err)}</div>`;
   out += `<div class="foot">${VERSION} · saved on this device only <button data-a="update" aria-label="Update the app" style="margin-left:10px;padding:7px 14px;border:1.5px solid currentColor;border-radius:999px;background:none;color:inherit;font:inherit;font-size:12px">↻ ${S.upd ? 'Update now' : 'Update'}</button>${DIAG.rec || DIAG.play ? `<br><span style="opacity:.55;font-size:10px">${esc('rec ' + DIAG.rec + ' | ' + DIAG.an + ' | play ' + DIAG.play)}</span>` : ''}</div>`;
@@ -498,6 +514,8 @@ function render() {
   }
   h(out);
 }
+/* index of the previous/next card of the same group, or -1 at the ends */
+function neighbor(d) { const i = CARDS.indexOf(CARD) + d; return (i >= 0 && i < CARDS.length && CARDS[i].group === CARD.group) ? i : -1; }
 function onCard() { return S.view === 'card' || S.view === 'result' || S.view === 'history'; }
 async function loadHas() { try { const ks = await DB.tx('kv', 'readonly', (st) => st.getAllKeys()); const h = {}; for (const k of ks || []) { if (typeof k === 'string' && k.indexOf('ref:') === 0) h[k.slice(4)] = true; } S.has = h; } catch (e) { S.has = {}; } }
 function pushLevel(rms) {
@@ -588,7 +606,7 @@ async function recJessie() {
 async function recElena() {
   if (S.busy || S.pin || !S.ref) return;
   S.busy = 'opening';
-  S.err = ''; S.msg = ''; stopPlayback();
+  S.err = ''; S.msg = ''; S.bravo = false; stopPlayback();
   wakeAudio().catch(() => {});
   let ses, raw;
   for (let tryNo = 1; tryNo <= 2; tryNo++) {
@@ -714,6 +732,13 @@ async function act(a, el) {
   if (a === 'adult') { stopPlayback(); S.note = ''; S.busy = 'pin'; let okPin = false; try { okPin = await askPin(); } finally { if (S.busy === 'pin') S.busy = null; } if (okPin) { if (S.busy) return; await reload(); try { S.files = await buildFiles(); } catch (e) { S.files = null; } S.panel = true; render(); } return; }
   if (S.panel) return;
   S.err = '';
+  if (a === 'next' || a === 'prev') {
+    if (S.busy || S.nav || !onCard()) return;
+    const i = neighbor(a === 'next' ? 1 : -1); S.bravo = false;
+    if (i >= 0) { a = 'open'; el = { dataset: { i: String(i) } }; }
+    else if (a === 'next') { S.view = 'card'; a = 'back'; }
+    else return;
+  }
   if ((a === 'back' || a === 'group') && S.nav) return;
   if (a === 'back') { stopPlayback(); if (S.view === 'card') { await loadHas(); S.view = 'group'; } else if (S.view === 'group') S.view = 'home'; else S.view = 'card'; S.msg = ''; S.playing = ''; render(); return; }
   if (a === 'group') { const g = GROUPS.find((x) => x.id === el.dataset.g); if (!g) return; stopPlayback(); S.group = g.id; await loadHas(); S.view = 'group'; S.msg = ''; render(); return; }
@@ -726,7 +751,16 @@ async function act(a, el) {
     const before = cur.feedback; cur.feedback = (before && before.v === v) ? null : { v, at: Date.now() };
     const twin = S.attempts.find((x) => x.id === cur.id); if (twin && twin !== cur) twin.feedback = cur.feedback;
     try { await DB.putAttempt(cur); } catch (e) { cur.feedback = before; if (twin) twin.feedback = before; setErr('storage'); }
-    if (S.view === 'result' && !S.busy) render(); return;
+    if (S.err || S.view !== 'result' || S.busy) { if (S.view === 'result' && !S.busy) render(); return; }
+    const card = CARD;
+    if (cur.feedback && cur.feedback.v === 'good') {
+      /* Good: a short bravo, then on to the next card */
+      S.bravo = true; render(); await sleep(1100);
+      if (CARD !== card || S.view !== 'result' || S.busy || !S.bravo) return;
+      S.bravo = false; return act('next', null);
+    }
+    if (cur.feedback && cur.feedback.v === 'more') { stopPlayback(); S.view = 'card'; S.playing = ''; S.msg = 'Encore une fois, Elena\u00a0!'; render(); return; }
+    render(); return;
   }
   if (a === 'playRef') { if (S.ref) { S.playing = 'jessie'; render(); if (await playWav(S.ref.wav)) { S.playing = ''; if (S.view === 'result' && !S.busy) render(); } } return; }
   if (a === 'playLast') { if (S.last) { S.playing = 'elena'; render(); if (await playWav(S.last.wav)) { S.playing = ''; if (S.view === 'result' && !S.busy) render(); } } return; }
