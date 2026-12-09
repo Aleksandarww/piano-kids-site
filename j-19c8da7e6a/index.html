@@ -88,7 +88,7 @@ button:disabled{cursor:default}
 <script>
 'use strict';
 /* English with Jessie — card "3" beta. Everything stays on this device (IndexedDB). No network calls. */
-const VERSION = 'beta 0.12';
+const VERSION = 'beta 0.13';
 const NOPIN = true;
 const ADMIN = '0261e16727c900aa3339337e5d352a7635bfc291d82dcf26b93560db54ef58fe';
 /* Animal photos other than the dog: CC0, WordPress Photo Directory (wordpress.org/photos). Loaded from its image server; the emoji is the fallback. */
@@ -236,6 +236,7 @@ function goodReference(m) { return m.ok && m.speechMs <= 4000 && m.snrDb >= 12 &
 /* ---------- audio: context, playback, recording ---------- */
 const AU = { ctx: null, src: null, token: 0, done: null };
 const DIAG = { rec: '', play: '', an: '' };
+let MRMODE = false;
 function getCtx() {
   if (!AU.ctx) { const C = window.AudioContext || window.webkitAudioContext; if (!C) throw new Error('no_audio'); AU.ctx = new C(); }
   return AU.ctx;
@@ -291,8 +292,8 @@ async function openMic() {
   audioSession('play-and-record');
   /* A new audio context for every microphone session: on iOS a context that has already played or recorded can deliver silence the second time. */
   const C = window.AudioContext || window.webkitAudioContext; if (!C) { const e = new Error('audio'); e.code = 'audio'; throw e; }
-  const c = new C(); try { const pr = c.resume(); if (pr && pr.catch) pr.catch(() => {}); } catch (e) { /* ignore */ }
-  const dropCtx = () => { try { const pr = c.close(); if (pr && pr.catch) pr.catch(() => {}); } catch (e) { /* ignore */ } };
+  let c = null;
+  const dropCtx = () => { if (!c) return; try { const pr = c.close(); if (pr && pr.catch) pr.catch(() => {}); } catch (e) { /* ignore */ } };
   let workletReady = null;
   let stream;
   try {
@@ -303,9 +304,11 @@ async function openMic() {
     finally { clearTimeout(timer); if (late) want.then((st) => st.getTracks().forEach((t) => t.stop())).catch(() => {}); }
   }
   catch (err) { dropCtx(); audioSession('playback'); const e = new Error('mic'); e.code = (err && (err.name === 'NotAllowedError' || err.name === 'SecurityError')) ? 'denied' : (err && err.name === 'TimeoutError') ? 'slow' : 'nomic'; throw e; }
+  /* iOS: the context must be created after the microphone is open, otherwise it can run without ever delivering sound. */
+  try { c = new C(); const pr = c.resume(); if (pr && pr.catch) pr.catch(() => {}); } catch (e) { stream.getTracks().forEach((t) => { try { t.stop(); } catch (e2) { /* ignore */ } }); audioSession('playback'); const e3 = new Error('audio'); e3.code = 'audio'; throw e3; }
   const killStream = () => { stream.getTracks().forEach((t) => { try { t.stop(); } catch (e) { /* ignore */ } }); dropCtx(); audioSession('playback'); };
   let src, mute, node = null;
-  const ses = { sampleRate: c.sampleRate, onChunk: null, closed: false, finish: null, ctx: c, track: stream.getAudioTracks()[0] || null };
+  const ses = { sampleRate: c.sampleRate, onChunk: null, closed: false, finish: null, ctx: c, stream, track: stream.getAudioTracks()[0] || null };
   try {
   if (c.state !== 'running') { try { await Promise.race([c.resume(), sleep(1500)]); } catch (e) { /* ignore */ } }
   src = c.createMediaStreamSource(stream); mute = c.createGain(); mute.gain.value = 0;
@@ -339,16 +342,44 @@ function recordTake(ses, onLevel) {
     const sr = ses.sampleRate, chunks = [];
     let total = 0, floor = 0.004, started = false, speechRun = 0, silentMs = 0, elapsed = 0, finished = false, pk = 0, dead = 0;
     const finish = (why) => {
-      if (finished) return; finished = true; ses.onChunk = null; ses.finish = null; clearTimeout(guard); clearTimeout(dead);
+      if (finished) return; finished = true; ses.onChunk = null; ses.finish = null; clearTimeout(guard); clearTimeout(dead); stopMr();
       const tr = ses.track; DIAG.rec = `${why} n${chunks.length} pk${pk.toFixed(3)} ${ses.ctx ? ses.ctx.state : '?'} ${sr} ${tr ? (tr.muted ? 'muted' : 'live') + '/' + tr.readyState : 'notrack'}`;
       const all = new Float32Array(total); let o = 0; for (const ch of chunks) { all.set(ch, o); o += ch.length; }
       res({ samples: all, sampleRate: sr, stop: why });
     };
     let guard = 0;
-    ses.finish = finish;
+    /* Backup: the system recorder runs next to the live analysis. If the live path stays silent, its recording is used instead. */
+    let mr = null, mrParts = [], mrType = '';
+    try {
+      if (window.MediaRecorder && ses.stream) {
+        mr = new MediaRecorder(ses.stream); mrType = mr.mimeType || '';
+        mr.ondataavailable = (ev) => { if (ev.data && ev.data.size) mrParts.push(ev.data); };
+        mr.start();
+      }
+    } catch (e) { mr = null; }
+    const stopMr = () => new Promise((r) => { if (!mr || mr.state === 'inactive') { r(); return; } const t = setTimeout(r, 1500); mr.onstop = () => { clearTimeout(t); r(); }; try { mr.stop(); } catch (e) { clearTimeout(t); r(); } });
+    const viaRecorder = async () => {
+      if (finished) return;
+      if (!mr) { finish('dead'); return; }
+      await sleep(2200);
+      if (finished) return;
+      await stopMr();
+      if (finished) return;
+      try {
+        const ab = await new Blob(mrParts, { type: mrType || 'audio/mp4' }).arrayBuffer();
+        const buf = await new Promise((ok, no) => { try { const p = ses.ctx.decodeAudioData(ab, ok, no); if (p && p.then) p.then(ok, no); } catch (e) { no(e); } });
+        const d = buf.getChannelData(0); let p2 = 0; for (let i = 0; i < d.length; i++) { const v = d[i] < 0 ? -d[i] : d[i]; if (v > p2) p2 = v; }
+        if (finished) return;
+        finished = true; ses.onChunk = null; ses.finish = null; clearTimeout(guard); clearTimeout(dead);
+        MRMODE = true;
+        DIAG.rec = `mr ${mrType} ${Math.round(ab.byteLength / 1024)}k ${Math.round(d.length / buf.sampleRate * 1000)}ms pk${p2.toFixed(3)} ${buf.sampleRate}`;
+        res({ samples: new Float32Array(d), sampleRate: buf.sampleRate, stop: 'mr' });
+      } catch (e) { DIAG.an = 'mr fail ' + (e && (e.name || e.message) || ''); finish('dead'); }
+    };
+    ses.finish = (why) => { stopMr(); finish(why); };
     guard = setTimeout(() => finish('timeout'), CFG.maxMs + 1500);
     /* nothing at all from the microphone, or pure digital silence: the session is dead, not the speaker quiet */
-    dead = setTimeout(() => { if (total === 0 || pk === 0) finish('dead'); }, 2000);
+    dead = setTimeout(() => { if (total === 0 || pk === 0) viaRecorder(); }, MRMODE ? 1200 : 2000);
     ses.onChunk = (ch) => {
       if (finished) return;
       chunks.push(ch); total += ch.length;
