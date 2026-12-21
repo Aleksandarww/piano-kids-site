@@ -9,7 +9,7 @@ Konstante za izmenu na jednom mestu: BASE, APP_ID, EMAIL.
 import html, json, os, re
 
 BASE = 'https://pianoluna.app'          # promeniti kad domen bude kupljen (canonical u v1 stranicama)
-NOINDEX = True  # dok vlasnik ne kaže "objavi": nema Google-a
+NOINDEX = False  # dok vlasnik ne kaže "objavi": nema Google-a
 SITEMAP_BASE = 'https://aleksandarww.github.io/piano-kids-site'  # sitemap.xml i robots.txt: adresa koja STVARNO postoji; zameniti jednim redom kad domen proradi
 APP_ID = '6817922269'                   # App Store ID (src/diploma/model.ts u aplikaciji)
 APP_URL = f'https://apps.apple.com/app/id{APP_ID}'

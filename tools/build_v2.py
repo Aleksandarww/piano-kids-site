@@ -10,7 +10,7 @@ import v2_guides as G
 # ====== JEDNA PROMENLJIVA ZA ADRESU SAJTA: zameniti ovde kad domen pianoluna.app bude kupljen ======
 BASE_URL = 'https://pianoluna.app'
 # v2 je pregled: dok vlasnik ne kaže "objavi", stranice imaju noindex. Pri objavi: NOINDEX = False i ponovo pokrenuti.
-NOINDEX = True
+NOINDEX = False
 DATE = '2026-12-05'
 
 E = html.escape
