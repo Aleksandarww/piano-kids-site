@@ -27,7 +27,7 @@ N = {
   how=[('Observer', 'La touche à jouer s’allume.'), ('Jouer', 'Le doigt est indiqué. La note prend vie.'), ('Comprendre', 'L’aide disparaît progressivement, jusqu’à lire les notes.')],
   how_alt=['Le clavier : la touche Do est allumée', 'Le clavier : les doigts 5 et 3 sont indiqués, la note sonne', 'La portée en clé de sol : les notes à lire, sans leur nom'],
   sub_s='Pour iPhone et iPad. La touche à jouer s’allume : on appuie. Dès 4 ans avec un parent, et pour les adultes.',
-  blocks=[('Apprendre', '20 leçons, la maison des notes et 24 niveaux de doigts : une touche à la fois.'), ('Jouer', '17 chansons à 5 niveaux, et 10 niveaux de constellations à allumer.'), ('À deux', 'Le duo en 10 niveaux : l’un joue, l’autre répète.')],
+  blocks=[('Apprendre', '20 leçons, la maison des notes et 24 niveaux de doigts : une touche à la fois.'), ('Jouer', '17 chansons à 5 niveaux, et 10 niveaux de constellations à allumer.'), ('À deux', 'Le duo en 10 niveaux : l’un joue, l’autre répète.'), ('Avec votre piano numérique', 'Reliez un piano compatible Bluetooth MIDI : vous jouez sur ses touches et l’application suit vos notes. Jusqu’à 5 profils.')],
   free_s='Gratuit pour toujours : leçons 1 à 9, 4 chansons et les premiers niveaux de chaque activité.', trial_s='7 jours d’essai sur l’annuel, renouvellement automatique, résiliable à tout moment.', cancel_l='Comment résilier ?', fine='Ce site n’utilise ni cookies, ni outil de mesure d’audience. Piano Luna est une initiation ludique ; elle ne remplace pas un professeur de piano.',
   free_k='Gratuit', plan_trial='7 jours d’essai gratuit sur les formules annuelles',
   device_alt='Piano Luna sur un iPhone',
@@ -40,7 +40,7 @@ N = {
   how=[('Watch', 'The key to play lights up.'), ('Play', 'The finger is shown. The note comes alive.'), ('Understand', 'The help fades step by step, until your child reads the notes.')],
   how_alt=['The keyboard: the C key is lit', 'The keyboard: fingers 5 and 3 are shown, the note sounds', 'The treble clef staff with the notes to play'],
   sub_s='For iPhone and iPad. The key to play lights up: you press it. From age 4 with a parent, and for adults.',
-  blocks=[('Learn', '20 lessons, the Note House and 24 finger levels: one key at a time.'), ('Play', '17 songs with 5 levels each, and 10 constellation levels to light up.'), ('Together', 'A 10-level duet: one plays, the other repeats.')],
+  blocks=[('Learn', '20 lessons, the Note House and 24 finger levels: one key at a time.'), ('Play', '17 songs with 5 levels each, and 10 constellation levels to light up.'), ('Together', 'A 10-level duet: one plays, the other repeats.'), ('With your digital piano', 'Connect a Bluetooth MIDI piano: play its keys and the app follows your notes. Up to 5 profiles.')],
   free_s='Free forever: lessons 1 to 9, 4 songs and the first levels of every activity.', trial_s='7-day trial on the annual plan, automatic renewal, cancel any time.', cancel_l='How to cancel?', fine='This website uses no cookies and no analytics. Piano Luna is a playful introduction; it does not replace a piano teacher.',
   free_k='Free', plan_trial='7 days free trial on the annual plans',
   device_alt='Piano Luna on an iPhone',
@@ -53,7 +53,7 @@ N = {
   how=[('Posmatraj', 'Dirka koju treba svirati zasvetli.'), ('Sviraj', 'Prst je označen. Nota oživi.'), ('Razumi', 'Pomoć postepeno nestaje, dok dete ne počne da čita note.')],
   how_alt=['Klavijatura: dirka Do je upaljena', 'Klavijatura: prsti 5 i 3 su označeni, nota svira', 'Notni sistem sa ključem sol i notama za sviranje'],
   sub_s='Za iPhone i iPad. Dirka koju treba odsvirati zasvetli: pritisneš je. Od 4 godine uz roditelja i za odrasle.',
-  blocks=[('Učenje', '20 lekcija, Kuća nota i 24 nivoa za prste: jedna po jedna dirka.'), ('Igra', '17 pesmica sa po 5 nivoa i 10 nivoa sazvežđa koja se pale.'), ('Udvoje', 'Duo sa 10 nivoa: jedan svira, drugi ponavlja.')],
+  blocks=[('Učenje', '20 lekcija, Kuća nota i 24 nivoa za prste: jedna po jedna dirka.'), ('Igra', '15 pesmica sa po 5 nivoa i 10 nivoa sazvežđa koja se pale.'), ('Udvoje', 'Duo sa 10 nivoa: jedan svira, drugi ponavlja.'), ('Uz vaš digitalni klavir', 'Povežite klavir koji podržava Bluetooth MIDI: svirate na njegovim dirkama, a aplikacija prati note. Do 5 profila.')],
   free_s='Besplatno zauvek: lekcije 1 do 9, 4 pesmice i prvi nivoi svake aktivnosti.', trial_s='7 dana probe na godišnjem paketu, automatsko obnavljanje, otkazivanje bilo kada.', cancel_l='Kako otkazati?', fine='Ovaj sajt ne koristi kolačiće ni analitiku. Piano Luna je zabavan uvod u sviranje; ne zamenjuje učitelja klavira.',
   free_k='Besplatno', plan_trial='7 dana besplatno na godišnjim paketima',
   device_alt='Piano Luna na iPhone-u',
@@ -95,7 +95,7 @@ FAQ = {
   ('Do I need to create an account?', 'No. There is no sign-up and no login. Only buying a subscription goes through Apple’s App Store.', None, None),
   ('Does it work without internet?', 'Yes. All the content is inside the app, which works in airplane mode. Only buying or restoring a subscription needs a connection.', None, None),
   ('Can a parent and a child play together?', 'Yes. The “Echo for two” duet has 10 levels: one plays a short phrase, the other repeats it, then you swap roles. Levels 1 to 3 are free.', None, None),
-  ('How much does the subscription cost?', '“L’essentiel”: €27.90 a year or €4.99 a month. “Tout le piano”: €34.90 a year or €5.99 a month. 7 days free trial on the annual plans, automatic renewal, cancel at any time. Prices for France; the App Store shows the price in your currency.', None, None),
+  ('How much does the subscription cost?', '“The essentials”: €27.90 a year or €4.99 a month. “The whole piano”: €34.90 a year or €5.99 a month. 7 days free trial on the annual plans, automatic renewal, cancel at any time. Prices for France; the App Store shows the price in your currency.', None, None),
  ],
  'sr': [
   ('Od koliko godina se može koristiti Piano Luna?', 'Od 4 godine, uz roditelja. Piano Luna je i za odrasle početnike: put je isti, od dirke koja zasvetli do čitanja nota.', None, None),
@@ -104,7 +104,7 @@ FAQ = {
   ('Da li treba napraviti nalog?', 'Ne. Nema registracije ni prijave. Samo kupovina pretplate ide preko Apple App Store-a.', None, None),
   ('Radi li bez interneta?', 'Da. Sav sadržaj je u aplikaciji, koja radi i u režimu rada u avionu. Samo kupovina ili vraćanje pretplate traži vezu.', None, None),
   ('Može li se svirati udvoje, roditelj i dete?', 'Da. Duo „Eho za dvoje“ ima 10 nivoa: jedan svira kratku frazu, drugi je ponovi, pa zamene uloge. Nivoi 1 do 3 su besplatni.', None, None),
-  ('Koliko košta pretplata?', '„L’essentiel“: 27,90 € godišnje ili 4,99 € mesečno. „Tout le piano“: 34,90 € godišnje ili 5,99 € mesečno. 7 dana besplatne probe na godišnjim paketima, automatsko obnavljanje, otkazivanje bilo kada. Cene važe za Francusku; App Store prikazuje cenu u vašoj valuti.', None, None),
+  ('Koliko košta pretplata?', '„Osnovno“: 27,90 € godišnje ili 4,99 € mesečno. „Ceo klavir“: 34,90 € godišnje ili 5,99 € mesečno. 7 dana besplatne probe na godišnjim paketima, automatsko obnavljanje, otkazivanje bilo kada. Cene važe za Francusku; App Store prikazuje cenu u vašoj valuti.', None, None),
  ],
 }
 
@@ -151,8 +151,8 @@ OG_ALT = 'Luna, la lune du piano, au-dessus d’un clavier / Luna above a piano 
 
 def home_jsonld(lang):
     names = {'fr': ('Gratuit', 'L’essentiel (annuel)', 'L’essentiel (mensuel)', 'Tout le piano (annuel)', 'Tout le piano (mensuel)'),
-             'en': ('Free', 'L’essentiel (yearly)', 'L’essentiel (monthly)', 'Tout le piano (yearly)', 'Tout le piano (monthly)'),
-             'sr': ('Besplatno', 'L’essentiel (godišnje)', 'L’essentiel (mesečno)', 'Tout le piano (godišnje)', 'Tout le piano (mesečno)')}[lang]
+             'en': ('Free', 'The essentials (yearly)', 'The essentials (monthly)', 'The whole piano (yearly)', 'The whole piano (monthly)'),
+             'sr': ('Besplatno', 'Osnovno (godišnje)', 'Osnovno (mesečno)', 'Ceo klavir (godišnje)', 'Ceo klavir (mesečno)')}[lang]
     offers = [{'@type': 'Offer', 'name': names[0], 'price': '0', 'priceCurrency': 'EUR', 'url': APP_URL}]
     for nm, pr in zip(names[1:], [('27.90', 'P1Y', 'ANN'), ('4.99', 'P1M', 'MON'), ('34.90', 'P1Y', 'ANN'), ('5.99', 'P1M', 'MON')]):
         offers.append({'@type': 'Offer', 'name': nm, 'price': pr[0], 'priceCurrency': 'EUR', 'url': APP_URL,
@@ -263,7 +263,7 @@ def llms():
          '- Public : enfants dès 4 ans avec un parent ; adultes débutants.',
          '- Langues de l’application : français, anglais, serbe.',
          '- Contenu : 20 leçons ; 17 chansons à 5 niveaux ; jeu de constellations en 10 niveaux ; 24 niveaux de doigts ; duo « Écho à deux » en 10 niveaux ; la maison des notes ; Ma mélodie.',
-         '- Sans publicité, sans compte, aucune donnée collectée ; fonctionne sans Internet (seul l’achat d’un abonnement demande une connexion).', '',
+         '- Sans publicité, sans compte, jusqu’à 5 profils ; se connecte à un piano numérique Bluetooth MIDI ; statistiques d’utilisation seulement avec votre accord ; fonctionne sans Internet (seul l’achat d’un abonnement demande une connexion).', '',
          '## Prix', '', '- Gratuit pour commencer : ' + G.FREE + '.',
          '- L’essentiel : 27,90 € par an ou 4,99 € par mois.',
          '- Tout le piano : 34,90 € par an ou 5,99 € par mois.',
@@ -350,7 +350,7 @@ def page(lang):
         f'<h3>{E(h)}</h3><p>{E(p)}</p></li>' for i, (h, p) in enumerate(n['how']))
     # tri bloka: (snimak ili None, indeks alt teksta u t['shots'])
     cards = ''
-    for (h, p), (sh, ai) in zip(n['blocks'], (('03', 1), (None, 0), ('05', 2))):
+    for (h, p), (sh, ai) in zip(n['blocks'], (('03', 1), (None, 0), ('05', 2), (None, 0))):
         img = (shot(sh) + ' loading="lazy"></picture>') if sh else ''
         cards += (f'<li class="{"has-img" if sh else "no-img"}">{img}<div class="in"><h3>{E(h)}</h3><p>{E(p)}</p></div></li>')
     # cene: sve se računa u kodu (godišnje/12 na 2 decimale; ušteda zaokružena NADOLE na ceo procenat)

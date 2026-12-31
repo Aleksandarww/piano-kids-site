@@ -8,7 +8,7 @@
 - Public : enfants dès 4 ans avec un parent ; adultes débutants.
 - Langues de l’application : français, anglais, serbe.
 - Contenu : 20 leçons ; 17 chansons à 5 niveaux ; jeu de constellations en 10 niveaux ; 24 niveaux de doigts ; duo « Écho à deux » en 10 niveaux ; la maison des notes ; Ma mélodie.
-- Sans publicité, sans compte, aucune donnée collectée ; fonctionne sans Internet (seul l’achat d’un abonnement demande une connexion).
+- Sans publicité, sans compte, jusqu’à 5 profils ; se connecte à un piano numérique Bluetooth MIDI ; statistiques d’utilisation seulement avec votre accord ; fonctionne sans Internet (seul l’achat d’un abonnement demande une connexion).
 
 ## Prix
 
@@ -31,7 +31,7 @@
 - [Piano pour débutants, adultes compris](https://pianoluna.app/piano-debutant/) : Apprendre le piano en débutant à tout âge : un plan simple en quatre étapes, des séances courtes, et comment Piano Luna accompagne aussi les adultes.
 - [Jouer à deux, parent et enfant](https://pianoluna.app/piano-parent-enfant/) : Jouer du piano à deux, parent et enfant : jeu d’écho, rôles, difficulté croissante et conseils pour garder le plaisir. Avec le duo de Piano Luna.
 - [Apprendre les notes : portée et clé de sol](https://pianoluna.app/apprendre-les-notes/) : Comprendre la portée, la clé de sol, les notes sur les lignes et entre les lignes, et la durée des notes. Un guide simple pour débutants et enfants.
-- [Application de piano sans publicité](https://pianoluna.app/application-piano-sans-publicite/) : Ce que signifient « sans publicité, sans compte, sans Internet » pour Piano Luna : aucune donnée collectée, achats confirmés par Apple, espace parents protégé.
+- [Application de piano sans publicité](https://pianoluna.app/application-piano-sans-publicite/) : Ce que signifient « sans publicité, sans compte, sans Internet » pour Piano Luna : statistiques seulement avec votre accord, achats confirmés par Apple, espace parents protégé.
 - [Piano Luna est-elle gratuite ?](https://pianoluna.app/application-piano-gratuite/) : Piano Luna est gratuite pour commencer : leçons 1 à 9, 4 chansons et les premiers niveaux de chaque activité. Ce que l’abonnement ajoute, sans pression.
 
 ## Contact

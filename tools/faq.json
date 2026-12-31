@@ -101,7 +101,7 @@
     "q": "Internet, compte, achats",
     "blocks": [
      {
-      "p": "Aucun besoin d’Internet ni de compte pour jouer (seul l’abonnement passe par l’App Store d’Apple, qui demande une connexion). Aucune publicité, et l’application ne collecte aucune donnée. Voir la politique de confidentialité.",
+      "p": "Aucun besoin d’Internet ni de compte pour jouer (seul l’abonnement passe par l’App Store d’Apple, qui demande une connexion). Aucune publicité. Des statistiques d’utilisation ne sont envoyées qu’avec votre accord. Voir la politique de confidentialité.",
       "link": "politique de confidentialité"
      }
     ]
@@ -220,7 +220,7 @@
     "q": "A song is locked",
     "blocks": [
      {
-      "p": "Songs open as your child plays the lessons: the padlock shows the lesson after which the song opens. To open everything at once: Parents area → “Unlock all”. A padlock with no number (“Full version”) means the content is part of the subscription (“L’essentiel” or “Tout le piano”): tap it and the offers open. Every purchase is confirmed in Apple’s window (Face ID, Touch ID or the Apple Account password)."
+      "p": "Songs open as your child plays the lessons: the padlock shows the lesson after which the song opens. To open everything at once: Parents area → “Unlock all”. A padlock with no number (“Full version”) means the content is part of the subscription (“The essentials” or “The whole piano”): tap it and the offers open. Every purchase is confirmed in Apple’s window (Face ID, Touch ID or the Apple Account password)."
      }
     ]
    },
@@ -265,14 +265,14 @@
     "q": "Internet, account, purchases",
     "blocks": [
      {
-      "p": "No internet connection or account needed to play (only the subscription goes through Apple’s App Store, which needs a connection). No ads, and the app collects no data. See the privacy policy.",
+      "p": "No internet connection or account needed to play (only the subscription goes through Apple’s App Store, which needs a connection). No ads. Usage statistics are sent only with your consent. See the privacy policy.",
       "link": "privacy policy"
      }
     ]
    },
    {
     "id": "subscription",
-    "q": "Subscription: “L’essentiel” or “Tout le piano”",
+    "q": "Subscription: “The essentials” or “The whole piano”",
     "blocks": [
      {
       "p": "Free forever: lessons 1 to 9, The Note House (chapters 1 and 2), 4 songs and 1 Christmas song, game levels 1 to 3, right-hand fingers, duo 1 to 3, My melody level 1."
@@ -280,12 +280,12 @@
      {
       "ul": [
        {
-        "b": "L’essentiel",
+        "b": "The essentials",
         "t": "(monthly or yearly): the whole path, all 17 songs, the game and the fingers (not Duo levels 4 to 10 or My melody levels 2 and 3); The Note House: chapters 1 and 2 (free)."
        },
        {
-        "b": "Tout le piano",
-        "t": "(monthly or yearly): everything in L’essentiel, plus the full Duo (levels 4 to 10) and My melody levels 2 and 3, and the whole Note House."
+        "b": "The whole piano",
+        "t": "(monthly or yearly): everything in The essentials, plus the full Duo (levels 4 to 10) and My melody levels 2 and 3, and the whole Note House."
        }
       ]
      },
@@ -299,7 +299,7 @@
       "ul": [
        {
         "b": "Change plan",
-        "t": ": Parents area → Subscription. Switching to “Tout le piano” is immediate (Apple refunds the unused part); switching to “L’essentiel” takes effect at the next renewal."
+        "t": ": Parents area → Subscription. Switching to “The whole piano” is immediate (Apple refunds the unused part); switching to “The essentials” takes effect at the next renewal."
        },
        {
         "b": "When the subscription ends",
@@ -384,7 +384,7 @@
     "q": "Pesmica je zaključana",
     "blocks": [
      {
-      "p": "Pesmice se otvaraju kako dete prelazi lekcije: na katancu piše posle koje lekcije se pesmica otvara. Da otvorite sve odjednom: Za roditelje → „Otključaj sve“. Katanac bez broja („Puna verzija“) znači da je to deo pretplate („L’essentiel“ ili „Tout le piano“): dodirnite ga i otvoriće se ponuda. Svaka kupovina se potvrđuje u Apple prozoru (Face ID, Touch ID ili lozinka Apple naloga)."
+      "p": "Pesmice se otvaraju kako dete prelazi lekcije: na katancu piše posle koje lekcije se pesmica otvara. Da otvorite sve odjednom: Za roditelje → „Otključaj sve“. Katanac bez broja („Puna verzija“) znači da je to deo pretplate („Osnovno“ ili „Ceo klavir“): dodirnite ga i otvoriće se ponuda. Svaka kupovina se potvrđuje u Apple prozoru (Face ID, Touch ID ili lozinka Apple naloga)."
      }
     ]
    },
@@ -429,14 +429,14 @@
     "q": "Internet, nalog, kupovina",
     "blocks": [
      {
-      "p": "Za sviranje nisu potrebni ni internet ni nalog (samo pretplata ide preko Apple App Store-a, kome treba veza). Bez reklama, i aplikacija ne prikuplja nikakve podatke. Pogledajte politiku privatnosti.",
+      "p": "Za sviranje nisu potrebni ni internet ni nalog (samo pretplata ide preko Apple App Store-a, kojem treba veza). Bez reklama. Statistika korišćenja se šalje samo uz vaš pristanak. Pogledajte politiku privatnosti.",
       "link": "politiku privatnosti"
      }
     ]
    },
    {
     "id": "subscription",
-    "q": "Pretplata: „L’essentiel“ ili „Tout le piano“",
+    "q": "Pretplata: „Osnovno“ ili „Ceo klavir“",
     "blocks": [
      {
       "p": "Zauvek besplatno: lekcije 1 do 9, Kuća nota (poglavlja 1 i 2), 4 pesmice i 1 božićna, igra nivoi 1 do 3, prsti desne ruke, duo 1 do 3, Moja melodija nivo 1."
@@ -444,12 +444,12 @@
      {
       "ul": [
        {
-        "b": "L’essentiel",
+        "b": "Osnovno",
         "t": "(mesečno ili godišnje): cela staza, svih 15 pesmica, igra i prsti (bez dua (nivoi 4–10) i bez Moje melodije (nivoi 2 i 3)); Kuća nota: poglavlja 1 i 2 (besplatna)."
        },
        {
-        "b": "Tout le piano",
-        "t": "(mesečno ili godišnje): sve iz L’essentiel, plus ceo duo (nivoi 4 do 10) i Moja melodija nivoi 2 i 3, i cela Kuća nota."
+        "b": "Ceo klavir",
+        "t": "(mesečno ili godišnje): sve iz paketa Osnovno, plus ceo duo (nivoi 4 do 10) i Moja melodija nivoi 2 i 3, i cela Kuća nota."
        }
       ]
      },
@@ -463,7 +463,7 @@
       "ul": [
        {
         "b": "Promena paketa",
-        "t": ": Za roditelje → Pretplata. Prelazak na „Tout le piano“ važi odmah (Apple vraća neiskorišćeni deo); prelazak na „L’essentiel“ važi od sledeće obnove."
+        "t": ": Za roditelje → Pretplata. Prelazak na „Ceo klavir“ važi odmah (Apple vraća neiskorišćeni deo); prelazak na „Osnovno“ važi od sledeće obnove."
        },
        {
         "b": "Kad pretplata istekne",
