@@ -10,7 +10,7 @@ import html, json, os, re
 
 BASE = 'https://pianoluna.app'          # promeniti kad domen bude kupljen (canonical u v1 stranicama)
 NOINDEX = False  # dok vlasnik ne kaže "objavi": nema Google-a
-SITEMAP_BASE = 'https://aleksandarww.github.io/piano-kids-site'  # sitemap.xml i robots.txt: adresa koja STVARNO postoji; zameniti jednim redom kad domen proradi
+SITEMAP_BASE = BASE  # sitemap.xml i robots.txt: adresa koja STVARNO postoji; zameniti jednim redom kad domen proradi
 APP_ID = '6817922269'                   # App Store ID (src/diploma/model.ts u aplikaciji)
 APP_URL = f'https://apps.apple.com/app/id{APP_ID}'
 EMAIL = 'contact@pianoluna.app'
@@ -39,7 +39,7 @@ T = {
   h1='Apprendre le piano, une touche à la fois',
   sub='Pour iPhone et iPad. La touche à jouer s’allume : on appuie. Pour les enfants dès 4 ans avec un parent, et pour les adultes. L’aide diminue peu à peu, jusqu’à la lecture des notes.',
   dl='Télécharger sur l’App Store',
-  priceline='Gratuit pour commencer. <span>Abonnement facultatif : 27,99 € ou 34,99 € par an, 7 jours d’essai gratuit.</span>',
+  priceline='Gratuit pour commencer. <span>Abonnement facultatif : 27,90 € ou 34,90 € par an, 7 jours d’essai gratuit.</span>',
   luna_alt='Luna, la lune du piano, fait un signe de la main',
   shots_h='Dans l’application',
   shots=[('01', 'L’écran d’accueil : le clavier, les activités, un cercle doré pour savoir où commencer.', 'L’écran d’accueil de Piano Luna : un clavier coloré sous un ciel étoilé et la rangée des activités'),
@@ -56,8 +56,8 @@ T = {
         ('Espace parents', 'Protégé par un appui de 3 secondes : progrès, réglages, langue (français, anglais, serbe), voix du narrateur.')],
   price_h='Prix',
   plans=[('Gratuit', 'pour toujours', '', 'Leçons 1 à 9, 4 chansons, jeu niveaux 1 à 3, doigts main droite, duo 1 à 3, Ma mélodie niveau 1, maison des notes chapitres 1 et 2.'),
-         ('L’essentiel', '', '27,99 € <small>par an</small><br><small>ou 2,99 € par mois</small>', 'Tout le parcours (20 leçons), les 17 chansons, le jeu et les doigts.'),
-         ('Tout le piano', '', '34,99 € <small>par an</small><br><small>ou 4,99 € par mois</small>', 'Tout L’essentiel, plus le duo complet, Ma mélodie niveaux 2 et 3 et toute la maison des notes.')],
+         ('L’essentiel', '', '27,90 € <small>par an</small><br><small>ou 4,99 € par mois</small>', 'Tout le parcours (20 leçons), les 17 chansons, le jeu et les doigts.'),
+         ('Tout le piano', '', '34,90 € <small>par an</small><br><small>ou 5,99 € par mois</small>', 'Tout L’essentiel, plus le duo complet, Ma mélodie niveaux 2 et 3 et toute la maison des notes.')],
   price_note='<strong>7 jours d’essai gratuit</strong> sur les formules annuelles (un essai par compte Apple). Renouvellement automatique. Prix pour la France ; l’App Store affiche le prix dans votre devise. De nouvelles chansons et leçons sont ajoutées régulièrement.',
   cancel_b='Résilier en 30 secondes',
   cancel='Réglages de l’iPhone → votre nom (compte Apple) → Abonnements → Piano Luna → Annuler l’abonnement, au plus tard 24 h avant la fin de la période. Supprimer l’application n’annule pas l’abonnement.',
@@ -103,7 +103,7 @@ T = {
   h1='Learn piano, one key at a time',
   sub='For iPhone and iPad. The key to play lights up: you press it. For children from age 4 with a parent, and for adults. The help fades out step by step, until you read the notes.',
   dl='Download on the App Store',
-  priceline='Free to start. <span>Optional subscription: €27.99 or €34.99 a year, 7 days free trial.</span>',
+  priceline='Free to start. <span>Optional subscription: €27.90 or €34.90 a year, 7 days free trial.</span>',
   luna_alt='Luna, the piano moon, waving',
   shots_h='Inside the app',
   shots=[('01', 'The home screen: the keyboard, the activities, a golden circle showing where to start.', 'The Piano Luna home screen: a colored keyboard under a starry sky and a row of activities'),
@@ -120,8 +120,8 @@ T = {
         ('Parents area', 'Protected by a 3-second press: progress, settings, language (French, English, Serbian), narrator voice.')],
   price_h='Price',
   plans=[('Free', 'forever', '', 'Lessons 1 to 9, 4 songs, game levels 1 to 3, right-hand fingers, duet 1 to 3, My melody level 1, Note House chapters 1 and 2.'),
-         ('L’essentiel', '', '€27.99 <small>a year</small><br><small>or €2.99 a month</small>', 'The whole path (20 lessons), all 17 songs, the game and the fingers.'),
-         ('Tout le piano', '', '€34.99 <small>a year</small><br><small>or €4.99 a month</small>', 'Everything in L’essentiel, plus the full duet, My melody levels 2 and 3 and the whole Note House.')],
+         ('L’essentiel', '', '€27.90 <small>a year</small><br><small>or €4.99 a month</small>', 'The whole path (20 lessons), all 17 songs, the game and the fingers.'),
+         ('Tout le piano', '', '€34.90 <small>a year</small><br><small>or €5.99 a month</small>', 'Everything in L’essentiel, plus the full duet, My melody levels 2 and 3 and the whole Note House.')],
   price_note='<strong>7 days free trial</strong> on the annual plans (one trial per Apple account). Renews automatically. Prices for France; the App Store shows the price in your currency. New songs and lessons are added regularly.',
   cancel_b='Cancel in 30 seconds',
   cancel='iPhone Settings → your name (Apple Account) → Subscriptions → Piano Luna → Cancel Subscription, at least 24 hours before the end of the period. Deleting the app does not cancel the subscription.',
@@ -167,7 +167,7 @@ T = {
   h1='Uči klavir, jednu dirku po dirku',
   sub='Za iPhone i iPad. Dirka koju treba odsvirati zasvetli: pritisneš je. Za decu od 4 godine uz roditelja i za odrasle. Pomoć se postepeno smanjuje, sve do čitanja nota.',
   dl='Preuzmi na App Store-u',
-  priceline='Besplatno za početak. <span>Neobavezna pretplata: 27,99 € ili 34,99 € godišnje, 7 dana besplatno.</span>',
+  priceline='Besplatno za početak. <span>Neobavezna pretplata: 27,90 € ili 34,90 € godišnje, 7 dana besplatno.</span>',
   luna_alt='Luna, mesec sa klavira, maše rukom',
   shots_h='U aplikaciji',
   shots=[('01', 'Početni ekran: klavijatura, aktivnosti i zlatni krug koji pokazuje odakle da se krene.', 'Početni ekran Piano Lune: šarena klavijatura pod zvezdanim nebom i red aktivnosti'),
@@ -184,8 +184,8 @@ T = {
         ('Za roditelje', 'Zaštićeno pritiskom od 3 sekunde: napredak, podešavanja, jezik (francuski, engleski, srpski), glas naratora.')],
   price_h='Cena',
   plans=[('Besplatno', 'zauvek', '', 'Lekcije 1 do 9, 4 pesmice, igra nivoi 1 do 3, prsti desna ruka, duo 1 do 3, Moja melodija nivo 1, Kuća nota poglavlja 1 i 2.'),
-         ('L’essentiel', '', '27,99 € <small>godišnje</small><br><small>ili 2,99 € mesečno</small>', 'Ceo put (20 lekcija), svih 17 pesmica, igra i prsti.'),
-         ('Tout le piano', '', '34,99 € <small>godišnje</small><br><small>ili 4,99 € mesečno</small>', 'Sve iz paketa L’essentiel, plus ceo duo, Moja melodija nivoi 2 i 3 i cela Kuća nota.')],
+         ('L’essentiel', '', '27,90 € <small>godišnje</small><br><small>ili 4,99 € mesečno</small>', 'Ceo put (20 lekcija), svih 17 pesmica, igra i prsti.'),
+         ('Tout le piano', '', '34,90 € <small>godišnje</small><br><small>ili 5,99 € mesečno</small>', 'Sve iz paketa L’essentiel, plus ceo duo, Moja melodija nivoi 2 i 3 i cela Kuća nota.')],
   price_note='<strong>7 dana besplatno</strong> na godišnjim paketima (jedna proba po Apple nalogu). Obnavlja se automatski. Cene važe za Francusku; App Store prikazuje cenu u vašoj valuti. Nove pesmice i lekcije se dodaju redovno.',
   cancel_b='Otkazivanje za 30 sekundi',
   cancel='iPhone Podešavanja → vaše ime (Apple ID) → Pretplate → Piano Luna → Otkaži pretplatu, najkasnije 24 h pre kraja perioda. Brisanje aplikacije ne otkazuje pretplatu.',
@@ -281,7 +281,7 @@ def head(lang, slug, title, desc, extra=''):
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-{'<meta name="robots" content="noindex, nofollow">' if NOINDEX else ''}
+{'<meta name="robots" content="noindex, nofollow">' if NOINDEX else '<meta name="robots" content="index, follow, max-image-preview:large">'}
 <title>{E(title)}</title>
 <meta name="description" content="{E(desc)}">
 <link rel="canonical" href="{canon(lang, slug)}">
@@ -362,9 +362,9 @@ def jsonld(lang):
         'image': BASE + '/assets/og.jpg',
         'inLanguage': ['fr', 'en', 'sr-Latn'],
         'offers': {'@type': 'Offer', 'price': '0', 'priceCurrency': 'EUR',
-                   'description': {'fr': 'Gratuit ; abonnements intégrés : 27,99 € ou 34,99 € par an.',
-                                   'en': 'Free; in-app subscriptions: €27.99 or €34.99 a year.',
-                                   'sr': 'Besplatno; pretplate u aplikaciji: 27,99 € ili 34,99 € godišnje.'}[lang]},
+                   'description': {'fr': 'Gratuit ; abonnements intégrés : 27,90 € ou 34,90 € par an.',
+                                   'en': 'Free; in-app subscriptions: €27.90 or €34.90 a year.',
+                                   'sr': 'Besplatno; pretplate u aplikaciji: 27,90 € ili 34,90 € godišnje.'}[lang]},
         'publisher': {'@type': 'Organization', 'name': 'Piano Luna'},
     }
     return '<script type="application/ld+json">' + json.dumps(data, ensure_ascii=False) + '</script>\n'
