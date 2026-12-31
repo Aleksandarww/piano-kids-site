@@ -10,7 +10,7 @@ import v2_guides as G
 # ====== JEDNA PROMENLJIVA ZA ADRESU SAJTA: zameniti ovde kad domen pianoluna.app bude kupljen ======
 BASE_URL = 'https://pianoluna.app'
 # v2 je pregled: dok vlasnik ne kaže "objavi", stranice imaju noindex. Pri objavi: NOINDEX = False i ponovo pokrenuti.
-NOINDEX = False
+NOINDEX = True
 DATE = '2026-12-05'
 
 E = html.escape
@@ -25,7 +25,7 @@ N = {
   trust=[('Sans publicité', 'Toute l’attention reste sur la musique.'), ('Un espace parents dédié', 'Gardez le contrôle des réglages.'), ('Sans compte', 'Pas de chat ni de messagerie.'), ('Même sans Internet', 'Apprenez où que vous soyez.')],
   how_h='De la première touche à la lecture des notes.', how_sub='Une méthode progressive, au rythme de votre enfant.',
   how=[('Observer', 'La touche à jouer s’allume.'), ('Jouer', 'Le doigt est indiqué. La note prend vie.'), ('Comprendre', 'L’aide disparaît progressivement, jusqu’à lire les notes.')],
-  how_alt=['Le clavier : la touche Do est allumée', 'Le clavier : les doigts 5 et 3 sont indiqués, la note sonne', 'La portée en clé de sol, avec les notes à jouer'],
+  how_alt=['Le clavier : la touche Do est allumée', 'Le clavier : les doigts 5 et 3 sont indiqués, la note sonne', 'La portée en clé de sol : les notes à lire, sans leur nom'],
   sub_s='Pour iPhone et iPad. La touche à jouer s’allume : on appuie. Dès 4 ans avec un parent, et pour les adultes.',
   blocks=[('Apprendre', '20 leçons, la maison des notes et 24 niveaux de doigts : une touche à la fois.'), ('Jouer', '17 chansons à 5 niveaux, et 10 niveaux de constellations à allumer.'), ('À deux', 'Le duo en 10 niveaux : l’un joue, l’autre répète.')],
   free_s='Gratuit pour toujours : leçons 1 à 9, 4 chansons et les premiers niveaux de chaque activité.', trial_s='7 jours d’essai sur l’annuel, renouvellement automatique, résiliable à tout moment.', cancel_l='Comment résilier ?', fine='Ce site n’utilise ni cookies, ni outil de mesure d’audience. Piano Luna est une initiation ludique ; elle ne remplace pas un professeur de piano.',
@@ -86,7 +86,7 @@ FAQ = {
   ('Faut-il créer un compte ?', 'Non. Il n’y a ni inscription ni connexion. Seul l’achat d’un abonnement passe par l’App Store d’Apple.', None, None),
   ('Fonctionne-t-elle sans Internet ?', 'Oui. Tout le contenu est inclus dans l’application, qui fonctionne en mode avion. Seul l’achat ou la restauration d’un abonnement demande une connexion.', None, None),
   ('Peut-on jouer à deux, parent et enfant ?', 'Oui. Le duo « Écho à deux » compte 10 niveaux : l’un joue une courte phrase, l’autre la répète, puis on change les rôles. Les niveaux 1 à 3 sont gratuits.', 'piano-parent-enfant', 'Jouer à deux'),
-  ('Combien coûte l’abonnement ?', '« L’essentiel » : 27,99 € par an ou 2,99 € par mois. « Tout le piano » : 34,99 € par an ou 4,99 € par mois. 7 jours d’essai gratuit sur les formules annuelles, renouvellement automatique, résiliable à tout moment. Prix pour la France ; l’App Store affiche le prix dans votre devise.', None, None),
+  ('Combien coûte l’abonnement ?', '« L’essentiel » : 27,90 € par an ou 4,99 € par mois. « Tout le piano » : 34,90 € par an ou 5,99 € par mois. 7 jours d’essai gratuit sur les formules annuelles, renouvellement automatique, résiliable à tout moment. Prix pour la France ; l’App Store affiche le prix dans votre devise.', None, None),
  ],
  'en': [
   ('How old do you have to be to use Piano Luna?', 'From age 4, with a parent. Piano Luna is also for adult beginners: the path is the same, from the key that lights up to reading the notes.', None, None),
@@ -95,7 +95,7 @@ FAQ = {
   ('Do I need to create an account?', 'No. There is no sign-up and no login. Only buying a subscription goes through Apple’s App Store.', None, None),
   ('Does it work without internet?', 'Yes. All the content is inside the app, which works in airplane mode. Only buying or restoring a subscription needs a connection.', None, None),
   ('Can a parent and a child play together?', 'Yes. The “Echo for two” duet has 10 levels: one plays a short phrase, the other repeats it, then you swap roles. Levels 1 to 3 are free.', None, None),
-  ('How much does the subscription cost?', '“L’essentiel”: €27.99 a year or €2.99 a month. “Tout le piano”: €34.99 a year or €4.99 a month. 7 days free trial on the annual plans, automatic renewal, cancel at any time. Prices for France; the App Store shows the price in your currency.', None, None),
+  ('How much does the subscription cost?', '“L’essentiel”: €27.90 a year or €4.99 a month. “Tout le piano”: €34.90 a year or €5.99 a month. 7 days free trial on the annual plans, automatic renewal, cancel at any time. Prices for France; the App Store shows the price in your currency.', None, None),
  ],
  'sr': [
   ('Od koliko godina se može koristiti Piano Luna?', 'Od 4 godine, uz roditelja. Piano Luna je i za odrasle početnike: put je isti, od dirke koja zasvetli do čitanja nota.', None, None),
@@ -104,7 +104,7 @@ FAQ = {
   ('Da li treba napraviti nalog?', 'Ne. Nema registracije ni prijave. Samo kupovina pretplate ide preko Apple App Store-a.', None, None),
   ('Radi li bez interneta?', 'Da. Sav sadržaj je u aplikaciji, koja radi i u režimu rada u avionu. Samo kupovina ili vraćanje pretplate traži vezu.', None, None),
   ('Može li se svirati udvoje, roditelj i dete?', 'Da. Duo „Eho za dvoje“ ima 10 nivoa: jedan svira kratku frazu, drugi je ponovi, pa zamene uloge. Nivoi 1 do 3 su besplatni.', None, None),
-  ('Koliko košta pretplata?', '„L’essentiel“: 27,99 € godišnje ili 2,99 € mesečno. „Tout le piano“: 34,99 € godišnje ili 4,99 € mesečno. 7 dana besplatne probe na godišnjim paketima, automatsko obnavljanje, otkazivanje bilo kada. Cene važe za Francusku; App Store prikazuje cenu u vašoj valuti.', None, None),
+  ('Koliko košta pretplata?', '„L’essentiel“: 27,90 € godišnje ili 4,99 € mesečno. „Tout le piano“: 34,90 € godišnje ili 5,99 € mesečno. 7 dana besplatne probe na godišnjim paketima, automatsko obnavljanje, otkazivanje bilo kada. Cene važe za Francusku; App Store prikazuje cenu u vašoj valuti.', None, None),
  ],
 }
 
@@ -121,6 +121,16 @@ def ld(obj):
     s = json.dumps(obj, ensure_ascii=False)
     json.loads(s)  # provera
     return '<script type="application/ld+json">' + s.replace('</', '<\\/') + '</script>\n'
+
+
+TRIAL = {'fr': ('7 jours gratuits', 'avec l’abonnement annuel, résiliable à tout moment'),
+         'en': ('7 days free', 'with the yearly plan, cancel anytime'),
+         'sr': ('7 dana besplatno', 'uz godišnju pretplatu, otkaži kad hoćeš')}
+
+
+def trial_line(lang, cls=''):
+    b, s = TRIAL[lang]
+    return f'<p class="trial{cls}"><strong>{E(b)}</strong> <span>{E(s)}</span></p>'
 
 
 def robots():
@@ -144,7 +154,7 @@ def home_jsonld(lang):
              'en': ('Free', 'L’essentiel (yearly)', 'L’essentiel (monthly)', 'Tout le piano (yearly)', 'Tout le piano (monthly)'),
              'sr': ('Besplatno', 'L’essentiel (godišnje)', 'L’essentiel (mesečno)', 'Tout le piano (godišnje)', 'Tout le piano (mesečno)')}[lang]
     offers = [{'@type': 'Offer', 'name': names[0], 'price': '0', 'priceCurrency': 'EUR', 'url': APP_URL}]
-    for nm, pr in zip(names[1:], [('27.99', 'P1Y', 'ANN'), ('2.99', 'P1M', 'MON'), ('34.99', 'P1Y', 'ANN'), ('4.99', 'P1M', 'MON')]):
+    for nm, pr in zip(names[1:], [('27.90', 'P1Y', 'ANN'), ('4.99', 'P1M', 'MON'), ('34.90', 'P1Y', 'ANN'), ('5.99', 'P1M', 'MON')]):
         offers.append({'@type': 'Offer', 'name': nm, 'price': pr[0], 'priceCurrency': 'EUR', 'url': APP_URL,
                        'priceSpecification': {'@type': 'UnitPriceSpecification', 'price': pr[0], 'priceCurrency': 'EUR', 'billingDuration': pr[1], 'unitCode': pr[2]}})
     app = {'@context': 'https://schema.org', '@type': 'MobileApplication', 'name': 'Piano Luna',
@@ -255,8 +265,8 @@ def llms():
          '- Contenu : 20 leçons ; 17 chansons à 5 niveaux ; jeu de constellations en 10 niveaux ; 24 niveaux de doigts ; duo « Écho à deux » en 10 niveaux ; la maison des notes ; Ma mélodie.',
          '- Sans publicité, sans compte, aucune donnée collectée ; fonctionne sans Internet (seul l’achat d’un abonnement demande une connexion).', '',
          '## Prix', '', '- Gratuit pour commencer : ' + G.FREE + '.',
-         '- L’essentiel : 27,99 € par an ou 2,99 € par mois.',
-         '- Tout le piano : 34,99 € par an ou 4,99 € par mois.',
+         '- L’essentiel : 27,90 € par an ou 4,99 € par mois.',
+         '- Tout le piano : 34,90 € par an ou 5,99 € par mois.',
          '- 7 jours d’essai gratuit sur les formules annuelles ; renouvellement automatique ; résiliable à tout moment (prix pour la France).', '',
          '## Pages', '',
          f'- [Accueil (français)]({BASE_URL}/) · [English]({BASE_URL}/en/) · [Srpski]({BASE_URL}/sr/)',
@@ -344,7 +354,7 @@ def page(lang):
         img = (shot(sh) + ' loading="lazy"></picture>') if sh else ''
         cards += (f'<li class="{"has-img" if sh else "no-img"}">{img}<div class="in"><h3>{E(h)}</h3><p>{E(p)}</p></div></li>')
     # cene: sve se računa u kodu (godišnje/12 na 2 decimale; ušteda zaokružena NADOLE na ceo procenat)
-    PLAN_EUR = ((27.99, 2.99), (34.99, 4.99))
+    PLAN_EUR = ((27.90, 4.99), (34.90, 5.99))
     def eur(x):
         v = f'{x:.2f}'
         return f'€{v}' if lang == 'en' else v.replace('.', ',') + ' €'
@@ -362,7 +372,7 @@ def page(lang):
         best = i == 1
         plans += (f'<div class="plan{" best" if best else ""}">' + (f'<span class="ribbon">{E(PER["best"])}</span>' if best else '') +
                   f'<h3>{E(name)}</h3>'
-                  f'<div class="yr"><div class="p">{eur(round(yr / 12, 2))} <small>{E(PER["mo"])}</small>'
+                  f'<div class="yr"><div class="p">{eur(int(yr * 100 / 12 + 0.5) / 100)} <small>{E(PER["mo"])}</small>'
                   f'<span class="save">{E(PER["save"].format(s=sv))}</span></div>'
                   f'<span class="tag">{E(PER["billed"].format(p=eur(yr)))} · {E(PER["trial"])}</span></div>'
                   f'<div class="mo"><div class="p">{eur(mo)} <small>{E(PER["mo"])}</small></div>'
@@ -370,7 +380,7 @@ def page(lang):
                   f'<p>{E(desc)}</p></div>')
     plans = (f'<input type="radio" name="per" id="per-y" class="per-in" checked>'
              f'<input type="radio" name="per" id="per-m" class="per-in">'
-             f'<div class="per" role="group"><label for="per-y">{E(PER["y"])} <em>−{max(saves)} %</em></label><label for="per-m">{E(PER["m"])}</label></div>'
+             f'<div class="per" role="group"><label for="per-y">{E(PER["y"])} <em>−{min(saves)} %</em></label><label for="per-m">{E(PER["m"])}</label></div>'
              f'<div class="plans">{plans}</div>')
     print(lang, 'ušteda', saves, [round(y / 12, 2) for y, _ in PLAN_EUR])
     plan_free = f'<p class="free">{E(n["free_s"])}</p>'
@@ -421,6 +431,7 @@ def page(lang):
 <div class="titlerow">{luna}<h1>{E(t['h1'])}</h1></div>
 <p class="sub">{E(n['sub_s'])}</p>
 <div class="cta">{badge}</div>
+{trial_line(lang)}
 <p class="priceline">{t['priceline']}</p>
 </div>
 {device}
@@ -432,6 +443,7 @@ def page(lang):
 <section class="sec how"><div class="wrap"><h2>{E(n['how_h'])}</h2><p class="lead">{E(n['how_sub'])}</p><ol class="cols3">{how}</ol></div></section>
 <section class="sec inside"><div class="wrap"><h2>{E(t['feat_h'])}</h2><ul class="cards">{cards}</ul></div></section>
 <section class="sec price" id="prix"><div class="wrap"><h2>{E(t['price_h'])}</h2>
+{trial_line(lang, ' big')}
 {free_box}
 {plans}
 {trial}
@@ -468,13 +480,16 @@ def main():
         base = '/v2/' + (rel_dir + '/' if rel_dir else '')
         d = os.path.join(B.ROOT, rel_dir) if rel_dir else B.ROOT
         os.makedirs(d, exist_ok=True)
-        open(os.path.join(d, 'index.html'), 'w', encoding='utf-8').write(html.replace('<head>', f'<head>\n<base href="{base}">', 1))
+        open(os.path.join(d, 'index.html'), 'w', encoding='utf-8').write(html.replace('<head>', f'<head>\n<base href="{base}">', 1)
+              .replace('content="noindex, nofollow"', 'content="index, follow, max-image-preview:large"', 1)
+              .replace('href="#main"', f'href="/{rel_dir + "/" if rel_dir else ""}#main"'))
     for lang in B.LANGS:
         root_copy(B.DIR[lang], page(lang))
     for g in G.GUIDES:
         root_copy(g['slug'], guide_page(g))
     open(os.path.join(B.ROOT, 'v2', 'llms.txt'), 'w', encoding='utf-8').write(llms())
     open(os.path.join(B.ROOT, 'v2', 'sitemap.xml'), 'w', encoding='utf-8').write(sitemap())
+    open(os.path.join(B.ROOT, 'sitemap.xml'), 'w', encoding='utf-8').write(sitemap())
     print('ok v2')
 
 
