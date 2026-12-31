@@ -23,3 +23,11 @@ Nikad ne pisati da klavir nije potreban. Bez lažnih snimaka i recenzija. Slike 
 - [ ] Lektura novih rečenica (klavir i profili na početnoj, vodič „sans publicité“).
 - [ ] Prvi commit grane (usklađeni generatori, ispravke cena u `llms.txt`) važi i pre 1.4.1.
 - [ ] Grana `claude/privatnost-140` je zastarela: ne spajati.
+
+## 2027: pripremljeno na grani `claude/sajt-2027` (od `claude/sajt-141`, ne spajati pre izlaska 1.4.1)
+- [ ] `python3 tools/build_testers.py` posle oba generatora. Stranice `/testers/`, `/en/testers/`, `/sr/testers/` (noindex, van menija).
+- [ ] Pre objave stranice: offer code (1 godina, bez produženja) postoji i probano je jedno aktiviranje; lektura FR/EN/SR; politika dopunjena odeljkom o zahtevima (aplikacioni repo, `docs/2027/PRAVNO.md`).
+- [ ] Android: tek kad je Google Play stranica javna, upisati `PLAY_URL` u `tools/build_v2.py`; tada uskladiti i tekstove „iPhone i iPad“, `llms.txt`, JSON-LD i politiku.
+
+## Hitno, nezavisno od 1.4.1
+Grana `claude/sajt-cene` (od `main`): stare cene u `llms.txt` i „17 pesmica“ na srpskoj početnoj (tačno je 15). Može na `main` kad vlasnik kaže.

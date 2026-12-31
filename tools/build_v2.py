@@ -15,6 +15,19 @@ DATE = '2026-12-05'
 
 E = html.escape
 T, APP_URL, EMAIL = B.T, B.APP_URL, B.EMAIL
+
+# Google Play: ostaje None dok Android verzija nije JAVNA (plan 4.6). Kad bude, upisati adresu stranice
+# i ponovo pokrenuti oba generatora; dugme se tada pojavi pored App Store dugmeta. Nema „uskoro“.
+PLAY_URL = None
+PLAY_BADGE = {'fr': ('Disponible sur', 'Google Play'), 'en': ('Get it on', 'Google Play'), 'sr': ('Preuzmi na', 'Google Play')}
+
+
+def play_badge(lang):
+    if not PLAY_URL:
+        return ''
+    a, b = PLAY_BADGE[lang]
+    return (f'<a class="badge" href="{PLAY_URL}" aria-label="{a} {b}">'
+            f'<span class="b1">{a}</span><span class="b2">{b}</span></a>')
 KEY = B.KEYCOL  # Fa..Mi (7 boja)
 
 # --- novi tekstovi (sve što se ne nalazi u build.py) ---
@@ -240,7 +253,7 @@ def guide_page(g):
 <main id="main" class="wrap article">
 {fig}
 {secs}
-<aside class="about-box"><p>{E(ABOUT['fr'])}</p><div class="cta">{badge}</div>
+<aside class="about-box"><p>{E(ABOUT['fr'])}</p><div class="cta">{badge}{play_badge('fr')}</div>
 <p class="priceline2"><strong>Gratuit pour commencer</strong> : {E(G.FREE)}. Abonnement facultatif.</p></aside>
 <section class="related"><h2>À lire aussi</h2><ul>{rel}</ul><p><a href="../">Piano Luna : présentation</a> · <a href="../../faq/">Questions fréquentes</a></p></section>
 </main>
@@ -430,7 +443,7 @@ def page(lang):
 <div class="txt">
 <div class="titlerow">{luna}<h1>{E(t['h1'])}</h1></div>
 <p class="sub">{E(n['sub_s'])}</p>
-<div class="cta">{badge}</div>
+<div class="cta">{badge}{play_badge(lang)}</div>
 {trial_line(lang)}
 <p class="priceline">{t['priceline']}</p>
 </div>
@@ -447,7 +460,7 @@ def page(lang):
 {free_box}
 {plans}
 {trial}
-<div class="cta cta-b">{badge}</div>
+<div class="cta cta-b">{badge}{play_badge(lang)}</div>
 </div></section>
 {faq_html}
 <section class="sec small"><div class="wrap">{fine}</div></section>
