@@ -53,7 +53,7 @@ N = {
   how=[('Posmatraj', 'Dirka koju treba svirati zasvetli.'), ('Sviraj', 'Prst je označen. Nota oživi.'), ('Razumi', 'Pomoć postepeno nestaje, dok dete ne počne da čita note.')],
   how_alt=['Klavijatura: dirka Do je upaljena', 'Klavijatura: prsti 5 i 3 su označeni, nota svira', 'Notni sistem sa ključem sol i notama za sviranje'],
   sub_s='Za iPhone i iPad. Dirka koju treba odsvirati zasvetli: pritisneš je. Od 4 godine uz roditelja i za odrasle.',
-  blocks=[('Učenje', '20 lekcija, Kuća nota i 24 nivoa za prste: jedna po jedna dirka.'), ('Igra', '17 pesmica sa po 5 nivoa i 10 nivoa sazvežđa koja se pale.'), ('Udvoje', 'Duo sa 10 nivoa: jedan svira, drugi ponavlja.')],
+  blocks=[('Učenje', '20 lekcija, Kuća nota i 24 nivoa za prste: jedna po jedna dirka.'), ('Igra', '15 pesmica sa po 5 nivoa i 10 nivoa sazvežđa koja se pale.'), ('Udvoje', 'Duo sa 10 nivoa: jedan svira, drugi ponavlja.')],
   free_s='Besplatno zauvek: lekcije 1 do 9, 4 pesmice i prvi nivoi svake aktivnosti.', trial_s='7 dana probe na godišnjem paketu, automatsko obnavljanje, otkazivanje bilo kada.', cancel_l='Kako otkazati?', fine='Ovaj sajt ne koristi kolačiće ni analitiku. Piano Luna je zabavan uvod u sviranje; ne zamenjuje učitelja klavira.',
   free_k='Besplatno', plan_trial='7 dana besplatno na godišnjim paketima',
   device_alt='Piano Luna na iPhone-u',
